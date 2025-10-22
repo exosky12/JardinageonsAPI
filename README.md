@@ -26,3 +26,4 @@ Toute la documentation technique et le suivi du développement sont disponibles 
 © Jardinageons — Projet étudiant IUT Clermont-Ferrand
 
 </div>
+
