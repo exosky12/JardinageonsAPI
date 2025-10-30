@@ -8,3 +8,39 @@
 /dataSources.local.xml
 .idea/
 .git/
+
+# Build Folders
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Rider IDE
+.idea/
+
+# Dotnet packages
+*.nupkg
+*.snupkg
+packages/
+
+# Publish output
+*.publish/
+publish/
+
+# Logs
+*.log
+logs/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# ASP.NET Temporary files
+App_Data/Temp/
+App_Data/Logs/
+
