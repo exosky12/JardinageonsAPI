@@ -43,4 +43,4 @@ Thumbs.db
 # ASP.NET Temporary files
 App_Data/Temp/
 App_Data/Logs/
-
+*.db
