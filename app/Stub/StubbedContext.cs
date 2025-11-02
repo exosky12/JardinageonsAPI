@@ -1,17 +1,22 @@
-using Domain.Entities.Entities;
-using Infrastructure.EF.DbContexts;
+using Entities;
+using EF.DbContexts;
 using Microsoft.EntityFrameworkCore;
 
 namespace Stub;
 
 public class StubbedContext : JardinageonsDbContext
 {
+    public StubbedContext(DbContextOptions<JardinageonsDbContext> options)
+        : base(options)
+    {
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
-        modelBuilder.Entity<Seed>().HasData(
-            new Seed
+        modelBuilder.Entity<SeedEntity>().HasData(
+            new SeedEntity
             {
                 Id = 1,
                 Name = "Tomato",
@@ -21,7 +26,7 @@ public class StubbedContext : JardinageonsDbContext
                 VegetableId = null,
                 ExpiryDate = new DateTime(2027, 2, 2)
             },
-            new Seed
+            new SeedEntity
             {
                 Id = 2,
                 Name = "Carrot",
@@ -33,5 +38,4 @@ public class StubbedContext : JardinageonsDbContext
             }
         );
     }
-    
 }

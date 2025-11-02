@@ -1,0 +1,38 @@
+using Entities;
+using Models;
+
+namespace Services.Extensions
+{
+    public static class SeedExtensions
+    {
+        public static SeedModel ToModel(this SeedEntity entity)
+            => new SeedModel
+            {
+                Id = entity.Id,
+                Name = entity.Name,
+                Quantity = entity.Quantity,
+                GerminationTime = entity.Germinationtime,
+                Description = entity.Description,
+                VegetableId = entity.VegetableId,
+                ExpiryDate = entity.ExpiryDate
+            };
+
+        public static IEnumerable<SeedModel> ToModels(this IEnumerable<SeedEntity> entities)
+            => entities.Select(e => e.ToModel());
+
+        public static SeedEntity ToEntity(this SeedModel model)
+            => new SeedEntity
+            {
+                Id = model.Id,
+                Name = model.Name,
+                Quantity = model.Quantity,
+                Germinationtime = model.GerminationTime,
+                Description = model.Description,
+                VegetableId = model.VegetableId,
+                ExpiryDate = model.ExpiryDate
+            };
+
+        public static IEnumerable<SeedEntity> ToEntities(this IEnumerable<SeedModel> models)
+            => models.Select(m => m.ToEntity());
+    }
+}
