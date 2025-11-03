@@ -1,4 +1,6 @@
-namespace Patterns.Interfaces
+namespace Patterns.Interfaces;
+
+public class IUnitOfWork
 {
-    public interface IUnitOfWork { }
+    
 }
