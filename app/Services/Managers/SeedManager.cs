@@ -1,5 +1,5 @@
 using Entities;
-using EF.DbContexts;
+using EntityFramework.DbContexts;
 using Microsoft.EntityFrameworkCore;
 using Shared.Enums;
 

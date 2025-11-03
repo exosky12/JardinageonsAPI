@@ -1,4 +1,4 @@
-using EF.DbContexts;
+using EntityFramework.DbContexts;
 using Microsoft.EntityFrameworkCore;
 using Stub;
 

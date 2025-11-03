@@ -11,7 +11,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\EF\EF.csproj" />
+      <ProjectReference Include="..\EntityFramework\EntityFramework.csproj" />
       <ProjectReference Include="..\Stub\Stub.csproj" />
     </ItemGroup>
 

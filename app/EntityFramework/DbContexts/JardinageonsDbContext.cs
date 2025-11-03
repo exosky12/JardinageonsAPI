@@ -1,11 +1,16 @@
 using Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace EF.DbContexts
+namespace EntityFramework.DbContexts
 {
     public class JardinageonsDbContext : DbContext
     {
         public DbSet<SeedEntity> Seeds { get; set; }
+
+        public JardinageonsDbContext()
+        {
+            
+        }
 
         public JardinageonsDbContext(DbContextOptions<JardinageonsDbContext> options)
             : base(options)

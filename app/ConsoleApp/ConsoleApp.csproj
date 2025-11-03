@@ -7,4 +7,9 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\EntityFramework\EntityFramework.csproj" />
+      <ProjectReference Include="..\Stub\Stub.csproj" />
+    </ItemGroup>
+
 </Project>

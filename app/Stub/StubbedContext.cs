@@ -1,5 +1,5 @@
 using Entities;
-using EF.DbContexts;
+using EntityFramework.DbContexts;
 using Microsoft.EntityFrameworkCore;
 
 namespace Stub;
@@ -9,6 +9,11 @@ public class StubbedContext : JardinageonsDbContext
     public StubbedContext(DbContextOptions<JardinageonsDbContext> options)
         : base(options)
     {
+    }
+
+    public StubbedContext(): base()
+    {
+        
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
