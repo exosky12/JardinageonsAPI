@@ -15,4 +15,8 @@
       <ProjectReference Include="..\Stub\Stub.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Controllers\" />
+    </ItemGroup>
+
 </Project>
