@@ -42,5 +42,25 @@ public class StubbedContext : JardinageonsDbContext
                 ExpiryDate = new DateTime(2027, 2, 2)
             }
         );
+
+        modelBuilder.Entity<GardenEntity>().HasData(
+           new GardenEntity
+           {
+               Id = 1,
+               Name = "Jardin1",
+               Canvas_JSON = "jardinVide1"
+
+           },
+           new GardenEntity
+           {
+               Id = 2,
+               Name = "Jardin2",
+               Canvas_JSON = "jardinVide2"
+
+
+           }
+
+       );
+        
     }
 }
