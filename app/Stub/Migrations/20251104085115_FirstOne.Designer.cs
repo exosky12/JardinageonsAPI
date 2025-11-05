@@ -11,8 +11,8 @@ using Stub;
 namespace Stub.Migrations
 {
     [DbContext(typeof(StubbedContext))]
-    [Migration("20251103093204_test")]
-    partial class test
+    [Migration("20251104085115_FirstOne")]
+    partial class FirstOne
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

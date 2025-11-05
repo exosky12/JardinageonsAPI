@@ -9,7 +9,6 @@ namespace EntityFramework.DbContexts
 
         public JardinageonsDbContext()
         {
-            
         }
 
         public JardinageonsDbContext(DbContextOptions<JardinageonsDbContext> options)
@@ -21,8 +20,7 @@ namespace EntityFramework.DbContexts
         {
             if (!options.IsConfigured)
             {
-                var root = Directory.GetCurrentDirectory();
-                var dbPath = Path.Combine(root, "jardinageons.db");
+                var dbPath = Path.Combine(AppContext.BaseDirectory, "jardinageons.db");
                 options.UseSqlite($"Data Source={dbPath}");
             }
         }

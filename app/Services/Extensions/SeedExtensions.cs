@@ -1,5 +1,6 @@
 using Entities;
 using Models;
+using DTOs;
 
 namespace Services.Extensions
 {
@@ -34,5 +35,21 @@ namespace Services.Extensions
 
         public static IEnumerable<SeedEntity> ToEntities(this IEnumerable<SeedModel> models)
             => models.Select(m => m.ToEntity());
+
+
+        public static SeedDto ToDTO(this SeedModel model)
+            => new SeedDto
+            {
+                Id = model.Id,
+                Name = model.Name,
+                Quantity = model.Quantity,
+                Germinationtime = model.GerminationTime,
+                Description = model.Description,
+                VegetableId = model.VegetableId,
+                ExpiryDate = model.ExpiryDate
+            };
+
+        public static IEnumerable<SeedDto> ToDTOs(this IEnumerable<SeedModel> models)
+            => models.Select(m => m.ToDTO());
     }
 }

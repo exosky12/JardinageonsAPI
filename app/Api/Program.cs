@@ -1,26 +1,59 @@
 using EntityFramework.DbContexts;
-using Microsoft.EntityFrameworkCore;
+using Patterns.Repositories;
+using Services.Managers;
+using NLog;
+using NLog.Web;
 using Stub;
+
+var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Logging.ClearProviders();
+builder.Host.UseNLog();
+
+builder.Services.AddControllers();
+builder.Services.AddOpenApiDocument(options =>
+{
+    options.PostProcess = document =>
+    {
+        document.Info = new NSwag.OpenApiInfo
+        {
+            Version = "v1",
+            Title = "My API Title",
+            Description = "My API Description",
+            TermsOfService = "https://terms.of.service.fr/",
+            Contact = new NSwag.OpenApiContact
+            {
+                Name = "Code Lord",
+                Url = "https://code.lord.fr"
+            },
+            License = new NSwag.OpenApiLicense
+            {
+                Name = "Code Lord",
+                Url = "https://license.fr"
+            }
+        };
+    };
+});
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<JardinageonsDbContext>(
-);
+builder.Services.AddDbContext<JardinageonsDbContext, StubbedContext>();
+builder.Services.AddScoped<SeedManager>();
+builder.Services.AddScoped<SeedDtoRepository>();
 
 
 var app = builder.Build();
 
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseOpenApi();
+    app.UseSwaggerUi();
 }
 
 app.UseHttpsRedirection();
+
+app.MapControllers();
 
 app.Run();

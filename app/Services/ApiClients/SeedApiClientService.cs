@@ -8,7 +8,7 @@ namespace Services.ApiClients;
 public class SeedApiClientService
 {
     private readonly HttpClient _client;
-    private readonly string _baseUrl = @"https://localhost:5024/seeds";
+    private readonly string _baseUrl = @"https://localhost:7228/seeds";
     
     static string RouteGetAllSeeds => "{0}/all?criterium={1}&index={2}&count={3}";
     static string RouteGetSeedById => "{0}/{1}";

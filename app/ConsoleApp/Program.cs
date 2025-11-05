@@ -1,7 +1,4 @@
-﻿// See https://aka.ms/new-console-template for more information
-
-using EntityFramework.DbContexts;
-using Stub;
+﻿using Stub;
 
 Console.WriteLine("Hello, World!");
 
