@@ -13,7 +13,6 @@ public class StubbedContext : JardinageonsDbContext
 
     public StubbedContext(): base()
     {
-        
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
