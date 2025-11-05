@@ -36,7 +36,7 @@ push-dotnet-image:
   extends: .build-and-push-docker-image
   stage: push
   variables:
-    DOCKERFILE_RELATIVE_PATH: .
+    DOCKERFILE_RELATIVE_PATH: .dockerfile
     DOCKERFILE_CONTEXT_PATH: .
     DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api
     DESTINATION_REGISTRY_IMAGE_VERSION: main
@@ -44,7 +44,6 @@ push-dotnet-image:
   rules:
     - when: manual
     - if: '$CI_COMMIT_BRANCH == "main"'
-    
 
 deploy-my-pod:
   extends: .deploy-image
