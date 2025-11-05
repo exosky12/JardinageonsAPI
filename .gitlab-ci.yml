@@ -55,7 +55,7 @@ deploy-my-pod:
     NAMESPACE_TOKEN: $DEPLOY_TOKEN
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
     CONTAINER_CPU: 0.2
-    CONTAINER_RAM: 400
+    CONTAINER_RAM: 400M
   allow_failure: true
   rules:
     - when: manual
