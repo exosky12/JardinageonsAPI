@@ -21,8 +21,7 @@ namespace EntityFramework.DbContexts
         {
             if (!options.IsConfigured)
             {
-                var dbPath = Path.Combine(AppContext.BaseDirectory, "jardinageons.db");
-                options.UseSqlite($"Data Source={dbPath}");
+                options.UseNpgsql(@"host=localhost;database=postgres;user id=postgres;password=jardinageons;");
             }
         }
     }

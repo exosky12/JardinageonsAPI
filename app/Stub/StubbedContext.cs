@@ -28,7 +28,7 @@ public class StubbedContext : JardinageonsDbContext
                 Germinationtime = 7,
                 Description = "A juicy red tomato seed.",
                 VegetableId = null,
-                ExpiryDate = new DateTime(2027, 2, 2)
+                ExpiryDate = new DateTime(2025, 11, 5, 10, 41, 32, DateTimeKind.Utc)
             },
             new SeedEntity
             {
@@ -38,16 +38,16 @@ public class StubbedContext : JardinageonsDbContext
                 Germinationtime = 10,
                 Description = "A crunchy orange carrot seed.",
                 VegetableId = null,
-                ExpiryDate = new DateTime(2027, 2, 2)
-            },
-            new HarvestEntity
-            {
-                Id = 1,
-                HarvestTime = new DateTime(2024, 5, 1, 8, 30, 0),
-                Description = "test harvest",
-                Quantity = 5,
-                VegetableId = null,
+                ExpiryDate = new DateTime(2025, 11, 5, 10, 41, 32, DateTimeKind.Utc)
             }
+            // new HarvestEntity
+            // {
+            //     Id = 1,
+            //     HarvestTime = new DateTime(2024, 5, 1),
+            //     Description = "test harvest",
+            //     Quantity = 5,
+            //     VegetableId = null,
+            // }
         );
     }
 }

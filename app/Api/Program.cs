@@ -1,4 +1,5 @@
 using EntityFramework.DbContexts;
+using Microsoft.EntityFrameworkCore;
 using Patterns.Repositories;
 using Services.Managers;
 using NLog;
@@ -8,6 +9,13 @@ using Stub;
 var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
 
 var builder = WebApplication.CreateBuilder(args);
+
+var options = new DbContextOptionsBuilder<JardinageonsDbContext>()
+    .UseNpgsql(@"host=localhost;database=postgres;user id=postgres;password=1234;")
+    .Options;
+var context = new JardinageonsDbContext(options); 
+
+await context.Database.EnsureCreatedAsync();
 
 builder.Logging.ClearProviders();
 builder.Host.UseNLog();
