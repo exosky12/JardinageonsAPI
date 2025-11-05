@@ -1,8 +1,13 @@
 stages:
   - build
   - tests
+  - docs
   - push
   - deploy
+
+volumes:
+  - name: docs
+    temp: {}
 
 build:
   stage: build
@@ -12,6 +17,9 @@ build:
     - dotnet restore Jardinageons.sln
     - dotnet build Jardinageons.sln -c Release --no-restore
     - dotnet publish Jardinageons.sln -c Release --no-restore -o $CI_PROJECT_DIR/build/release
+  artifacts:
+    paths:
+      - build/release
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
@@ -22,6 +30,38 @@ tests:
     - cd app/
     - dotnet restore Jardinageons.sln
     - dotnet test Jardinageons.sln
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+docs:
+  stage: docs
+  image: mcr.microsoft.com/dotnet/sdk:9.0
+  dependencies:
+    - build
+  script:
+    - cd app/
+    - dotnet new tool-manifest
+    - dotnet tool install NSwag.ConsoleCore
+    - dotnet nswag aspnetcore2openapi /assembly:$CI_PROJECT_DIR/build/release/Jardinageons.dll /output:/docs/swagger.json
+  volumes:
+    - name: docs
+      path: /docs
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+deploy-docs:
+  stage: deploy
+  image: hub.codefirst.iut.uca.fr/thomas.bellembois/codefirst-docdeployer
+  volumes:
+    - name: docs
+      path: /docs
+  script:
+    - /entrypoint.sh
+  environment:
+    NODOXYGEN: "true"
+    NODOCUSAURUS: "true"
+  needs:
+    - docs
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
@@ -50,7 +90,6 @@ deploy-my-pod:
   stage: deploy
   variables:
     CONTAINER_NAME: jardinageons
-    # CONTAINER_ENV_VAR_VAR_1: TODO # Variable d'environnement supplémentaire utilisée à l'exécution
     CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api:main
     NAMESPACE_TOKEN: $DEPLOY_TOKEN
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons

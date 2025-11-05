@@ -7,6 +7,7 @@ using Stub;
 
 namespace Services.Managers;
 
+// public class SeedManager : ISeedRepository<SeedEntity>, IDisposable 
 public class SeedManager : IDisposable 
 {
     private readonly JardinageonsDbContext _context;

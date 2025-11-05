@@ -3,6 +3,7 @@ using Patterns.Repositories;
 using Services.Managers;
 using NLog;
 using NLog.Web;
+using NSwag;
 using Stub;
 
 var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
@@ -35,6 +36,7 @@ builder.Services.AddOpenApiDocument(options =>
                 Url = "https://license.fr"
             }
         };
+        document.Servers.Add(new OpenApiServer() { Url = $"https://codefirst.iut.uca.fr/kubernetes/iut-inf63-projets-etudiants-jardinageons/jardinageons/" });
     };
 });
 builder.Services.AddOpenApi();
