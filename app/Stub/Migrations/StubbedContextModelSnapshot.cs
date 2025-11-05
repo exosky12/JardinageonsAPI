@@ -17,6 +17,39 @@ namespace Stub.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.10");
 
+            modelBuilder.Entity("Entities.GardenEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Canvas_JSON")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Gardens");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Canvas_JSON = "jardinVide1",
+                            Name = "Jardin1"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Canvas_JSON = "jardinVide2",
+                            Name = "Jardin2"
+                        });
+                });
+
             modelBuilder.Entity("Entities.SeedEntity", b =>
                 {
                     b.Property<long>("Id")

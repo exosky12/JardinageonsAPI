@@ -56,7 +56,7 @@ public class SeedApiClientService
         return result;
     }
     
-    public async Task<SeedDto?> GetNounoursById(long id, params string[] includeProperties)
+    public async Task<SeedDto?> GetSeedById(long id, params string[] includeProperties)
     {
         string route = string.Format(RouteGetSeedById, _baseUrl, id);
         SeedDto? result = await GetFromRoute<SeedDto>(route);

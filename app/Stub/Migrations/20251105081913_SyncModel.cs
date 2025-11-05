@@ -8,11 +8,25 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Stub.Migrations
 {
     /// <inheritdoc />
-    public partial class FirstOne : Migration
+    public partial class SyncModel : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.CreateTable(
+                name: "Gardens",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Name = table.Column<string>(type: "TEXT", nullable: false),
+                    Canvas_JSON = table.Column<string>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Gardens", x => x.Id);
+                });
+
             migrationBuilder.CreateTable(
                 name: "Seeds",
                 columns: table => new
@@ -32,6 +46,15 @@ namespace Stub.Migrations
                 });
 
             migrationBuilder.InsertData(
+                table: "Gardens",
+                columns: new[] { "Id", "Canvas_JSON", "Name" },
+                values: new object[,]
+                {
+                    { 1L, "jardinVide1", "Jardin1" },
+                    { 2L, "jardinVide2", "Jardin2" }
+                });
+
+            migrationBuilder.InsertData(
                 table: "Seeds",
                 columns: new[] { "Id", "Description", "ExpiryDate", "Germinationtime", "Name", "Quantity", "VegetableId" },
                 values: new object[,]
@@ -44,6 +67,9 @@ namespace Stub.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "Gardens");
+
             migrationBuilder.DropTable(
                 name: "Seeds");
         }

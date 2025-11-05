@@ -7,6 +7,8 @@ namespace EntityFramework.DbContexts
     {
         public DbSet<SeedEntity> Seeds { get; set; }
 
+        public DbSet<GardenEntity> Gardens { get; set; }
+
         public JardinageonsDbContext()
         {
         }
@@ -20,8 +22,7 @@ namespace EntityFramework.DbContexts
         {
             if (!options.IsConfigured)
             {
-                var dbPath = Path.Combine(AppContext.BaseDirectory, "jardinageons.db");
-                options.UseSqlite($"Data Source={dbPath}");
+                options.UseSqlite($"Data Source=jardinageons.db");
             }
         }
     }

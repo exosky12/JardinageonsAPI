@@ -5,7 +5,9 @@ using NLog;
 using NLog.Web;
 using Stub;
 
-var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
+//var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
+
+var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetLogger("nlog.config");
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,8 +41,10 @@ builder.Services.AddOpenApiDocument(options =>
 builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<JardinageonsDbContext, StubbedContext>();
-builder.Services.AddScoped<SeedManager>();
-builder.Services.AddScoped<SeedDtoRepository>();
+builder.Services.AddTransient<SeedManager>();
+builder.Services.AddTransient<SeedDtoRepository>();
+builder.Services.AddTransient<GardenManager>();
+builder.Services.AddTransient<GardenDtoRepository>();
 
 
 var app = builder.Build();
