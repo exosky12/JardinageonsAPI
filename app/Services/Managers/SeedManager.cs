@@ -1,13 +1,14 @@
 using Entities;
 using EntityFramework.DbContexts;
 using Microsoft.EntityFrameworkCore;
+using Models;
 using Shared;
 using Shared.Enums;
 using Stub;
 
 namespace Services.Managers;
 
-public class SeedManager : IDisposable 
+public class SeedManager : IDisposable //IHarvestRepository<HarvestModel>
 {
     private readonly JardinageonsDbContext _context;
 

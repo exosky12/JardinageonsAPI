@@ -39,6 +39,14 @@ public class StubbedContext : JardinageonsDbContext
                 Description = "A crunchy orange carrot seed.",
                 VegetableId = null,
                 ExpiryDate = new DateTime(2027, 2, 2)
+            },
+            new HarvestEntity
+            {
+                Id = 1,
+                HarvestTime = new DateTime(2024, 5, 1, 8, 30, 0),
+                Description = "test harvest",
+                Quantity = 5,
+                VegetableId = null,
             }
         );
     }
