@@ -4,10 +4,6 @@ stages:
   - push
   - deploy
 
-default:
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-
 build:
   stage: build
   image: mcr.microsoft.com/dotnet/sdk:9.0
@@ -16,6 +12,8 @@ build:
     - dotnet restore Jardinageons.sln
     - dotnet build Jardinageons.sln -c Release --no-restore
     - dotnet publish Jardinageons.sln -c Release --no-restore -o $CI_PROJECT_DIR/build/release
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
 
 tests:
   stage: tests
@@ -24,6 +22,8 @@ tests:
     - cd app/
     - dotnet restore Jardinageons.sln
     - dotnet test Jardinageons.sln
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
 
 include:
   - project: "IUT_INF63/generic-ci"
@@ -43,6 +43,8 @@ push-dotnet-image:
   allow_failure: true
   rules:
     - when: manual
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    
 
 deploy-my-pod:
   extends: .deploy-image
@@ -56,3 +58,4 @@ deploy-my-pod:
   allow_failure: true
   rules:
     - when: manual
+    - if: '$CI_COMMIT_BRANCH == "main"'
