@@ -49,7 +49,7 @@ deploy-my-pod:
   extends: .deploy-image
   stage: deploy
   variables:
-    CONTAINER_NAME: Jardinageons
+    CONTAINER_NAME: jardinageons
     # CONTAINER_ENV_VAR_VAR_1: TODO # Variable d'environnement supplémentaire utilisée à l'exécution
     CONTAINER_IMAGE_PATH: .
     NAMESPACE_TOKEN: $DEPLOY_TOKEN
