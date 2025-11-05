@@ -5,10 +5,6 @@ stages:
   - push
   - deploy
 
-volumes:
-  - name: docs
-    temp: {}
-
 build:
   stage: build
   image: mcr.microsoft.com/dotnet/sdk:9.0
@@ -42,28 +38,23 @@ docs:
     - cd app/
     - dotnet new tool-manifest
     - dotnet tool install NSwag.ConsoleCore
-    - dotnet nswag aspnetcore2openapi /assembly:$CI_PROJECT_DIR/build/release/Jardinageons.dll /output:/docs/swagger.json
-  volumes:
-    - name: docs
-      path: /docs
+    - dotnet nswag aspnetcore2openapi /assembly:$CI_PROJECT_DIR/build/release/Jardinageons.dll /output:swagger.json
+  artifacts:
+    paths:
+      - swagger.json
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
 deploy-docs:
   stage: deploy
   image: hub.codefirst.iut.uca.fr/thomas.bellembois/codefirst-docdeployer
-  volumes:
-    - name: docs
-      path: /docs
+  dependencies:
+    - docs
   script:
     - /entrypoint.sh
-  environment:
+  variables:
     NODOXYGEN: "true"
     NODOCUSAURUS: "true"
-  needs:
-    - docs
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
 
 include:
   - project: "IUT_INF63/generic-ci"
