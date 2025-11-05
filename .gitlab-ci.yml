@@ -51,7 +51,7 @@ deploy-my-pod:
   variables:
     CONTAINER_NAME: jardinageons
     # CONTAINER_ENV_VAR_VAR_1: TODO # Variable d'environnement supplémentaire utilisée à l'exécution
-    CONTAINER_IMAGE_PATH: .
+    CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api:main
     NAMESPACE_TOKEN: $DEPLOY_TOKEN
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
   allow_failure: true
