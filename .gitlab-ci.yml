@@ -62,7 +62,7 @@ deploy-docs:
     DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/docs
     DESTINATION_REGISTRY_IMAGE_VERSION: main
   needs:
-    - job: generate-swagger-files
+    - job: docs
   rules:
     - when: manual
 
