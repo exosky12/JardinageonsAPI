@@ -60,6 +60,24 @@ public class StubbedContext : JardinageonsDbContext
            }
 
        );
-        
+
+        modelBuilder.Entity<AdviceEntity>().HasData(
+            new AdviceEntity
+            {
+                Id = 1,
+                Month = "Janvier",
+                Titre = "Oignon",
+                Advice = "En Janvier, plantez des oignons pour une récolte abondante au printemps."
+
+            },
+            new AdviceEntity
+            {
+                Id = 2,
+                Month = "Février",
+                Titre = "Laitue",
+                Advice = "En Février, semez des graines de laitue à l'intérieur pour les transplanter plus tard dans le jardin."
+
+            }
+        );
     }
 }

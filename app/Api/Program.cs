@@ -45,6 +45,8 @@ builder.Services.AddTransient<SeedManager>();
 builder.Services.AddTransient<SeedDtoRepository>();
 builder.Services.AddTransient<GardenManager>();
 builder.Services.AddTransient<GardenDtoRepository>();
+builder.Services.AddTransient<AdviceManager>();
+builder.Services.AddTransient<AdviceDtoRepository>();
 
 
 var app = builder.Build();

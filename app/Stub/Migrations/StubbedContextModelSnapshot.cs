@@ -17,6 +17,45 @@ namespace Stub.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.10");
 
+            modelBuilder.Entity("Entities.AdviceEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Advice")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Month")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Advices");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Advice = "En Janvier, plantez des oignons pour une récolte abondante au printemps.",
+                            Month = "Janvier",
+                            Titre = "Oignon"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Advice = "En Février, semez des graines de laitue à l'intérieur pour les transplanter plus tard dans le jardin.",
+                            Month = "Février",
+                            Titre = "Laitue"
+                        });
+                });
+
             modelBuilder.Entity("Entities.GardenEntity", b =>
                 {
                     b.Property<long>("Id")

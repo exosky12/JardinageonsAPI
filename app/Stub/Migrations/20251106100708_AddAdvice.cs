@@ -8,11 +8,26 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Stub.Migrations
 {
     /// <inheritdoc />
-    public partial class SyncModel : Migration
+    public partial class AddAdvice : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.CreateTable(
+                name: "Advices",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Month = table.Column<string>(type: "TEXT", nullable: false),
+                    Titre = table.Column<string>(type: "TEXT", nullable: false),
+                    Advice = table.Column<string>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Advices", x => x.Id);
+                });
+
             migrationBuilder.CreateTable(
                 name: "Gardens",
                 columns: table => new
@@ -46,6 +61,15 @@ namespace Stub.Migrations
                 });
 
             migrationBuilder.InsertData(
+                table: "Advices",
+                columns: new[] { "Id", "Advice", "Month", "Titre" },
+                values: new object[,]
+                {
+                    { 1L, "En Janvier, plantez des oignons pour une récolte abondante au printemps.", "Janvier", "Oignon" },
+                    { 2L, "En Février, semez des graines de laitue à l'intérieur pour les transplanter plus tard dans le jardin.", "Février", "Laitue" }
+                });
+
+            migrationBuilder.InsertData(
                 table: "Gardens",
                 columns: new[] { "Id", "Canvas_JSON", "Name" },
                 values: new object[,]
@@ -67,6 +91,9 @@ namespace Stub.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "Advices");
+
             migrationBuilder.DropTable(
                 name: "Gardens");
 

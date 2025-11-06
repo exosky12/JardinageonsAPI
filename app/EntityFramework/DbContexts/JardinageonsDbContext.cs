@@ -9,6 +9,8 @@ namespace EntityFramework.DbContexts
 
         public DbSet<GardenEntity> Gardens { get; set; }
 
+        public DbSet<AdviceEntity> Advices { get; set; }
+
         public JardinageonsDbContext()
         {
         }

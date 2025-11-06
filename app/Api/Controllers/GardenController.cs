@@ -44,8 +44,8 @@ public class GardenController : ControllerBase
 		var gardens = await _repository.GetAll();
 		if (gardens == null || !gardens.Any())
 		{
-			_logger.LogError("Aucune graine trouvée dans la base de données.");
-			return NotFound("Aucune graine trouvée.");
+			_logger.LogError("Aucun jardin trouvée dans la base de données.");
+			return NotFound("Aucun jardin trouvée.");
 		}
 
 		return Ok(gardens);
