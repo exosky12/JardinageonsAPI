@@ -39,10 +39,10 @@ docs:
     - dotnet restore
     - dotnet new tool-manifest
     - dotnet tool install NSwag.ConsoleCore
-    - dotnet nswag aspnetcore2openapi /output:/docs/swagger.json
+    - dotnet nswag aspnetcore2openapi --output $CI_PROJECT_DIR/docs/swagger.json
   artifacts:
     paths:
-      - /docs/swagger.json
+      - docs/swagger.json
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
