@@ -55,7 +55,7 @@ docs:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
 push-docs-image:
-  extends: .push-docker-image
+  extends: .build-and-push-docker-image
   stage: push
   needs:
     - job: docs
