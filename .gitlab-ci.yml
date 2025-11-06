@@ -64,6 +64,20 @@ push-docs-image:
     DOCKERFILE_CONTEXT_PATH: .
     DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/docs
     DESTINATION_REGISTRY_IMAGE_VERSION: main
+  allow_failure: true
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+
+push-dotnet-image:
+  extends: .build-and-push-docker-image
+  stage: push
+  variables:
+    DOCKERFILE_RELATIVE_PATH: .dockerfile
+    DOCKERFILE_CONTEXT_PATH: .
+    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api
+    DESTINATION_REGISTRY_IMAGE_VERSION: main
+  allow_failure: true
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
       when: manual
@@ -80,19 +94,6 @@ deploy-docs:
     - job: docs
   rules:
     - when: manual
-
-push-dotnet-image:
-  extends: .build-and-push-docker-image
-  stage: push
-  variables:
-    DOCKERFILE_RELATIVE_PATH: .dockerfile
-    DOCKERFILE_CONTEXT_PATH: .
-    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api
-    DESTINATION_REGISTRY_IMAGE_VERSION: main
-  allow_failure: true
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: manual
 
 deploy-my-pod:
   extends: .deploy-image
