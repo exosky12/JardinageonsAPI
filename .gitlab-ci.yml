@@ -42,7 +42,7 @@ docs:
     - dotnet nswag aspnetcore2openapi /output:/docs/swagger.json
   artifacts:
     paths:
-      - docs/swagger.json
+      - /docs/swagger.json
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
