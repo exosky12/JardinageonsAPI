@@ -15,7 +15,7 @@ build:
     - dotnet publish Jardinageons.sln -c Release --no-restore -o $CI_PROJECT_DIR/build/release
   artifacts:
     paths:
-      - build/release
+      - build/release/
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
@@ -38,7 +38,7 @@ docs:
     - cd app/
     - dotnet new tool-manifest
     - dotnet tool install NSwag.ConsoleCore
-    - dotnet nswag aspnetcore2openapi /assembly:$CI_PROJECT_DIR/build/release/Jardinageons.dll /output:swagger.json
+    - dotnet nswag aspnetcore2openapi /assembly:$CI_PROJECT_DIR/build/release/Jardinageons.dll /output:$CI_PROJECT_DIR/swagger.json
   artifacts:
     paths:
       - swagger.json
@@ -55,6 +55,8 @@ deploy-docs:
   variables:
     NODOXYGEN: "true"
     NODOCUSAURUS: "true"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
 
 include:
   - project: "IUT_INF63/generic-ci"
@@ -73,8 +75,8 @@ push-dotnet-image:
     DESTINATION_REGISTRY_IMAGE_VERSION: main
   allow_failure: true
   rules:
-    - when: manual
     - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
 
 deploy-my-pod:
   extends: .deploy-image
@@ -88,5 +90,5 @@ deploy-my-pod:
     CONTAINER_RAM: 400M
   allow_failure: true
   rules:
-    - when: manual
     - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
