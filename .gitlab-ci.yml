@@ -35,7 +35,7 @@ docs:
   dependencies:
     - build
   script:
-    - cd app/
+    - cd app/Api
     - dotnet new tool-manifest
     - dotnet tool install NSwag.ConsoleCore
     - dotnet nswag aspnetcore2openapi /output:/docs/swagger.json
