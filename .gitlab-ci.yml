@@ -38,7 +38,7 @@ docs:
     - cd app/
     - dotnet new tool-manifest
     - dotnet tool install NSwag.ConsoleCore
-    - dotnet nswag webapi2openapi --assembly $CI_PROJECT_DIR/build/release/Jardinageons.dll --output $CI_PROJECT_DIR/swagger.json
+    - dotnet nswag aspnetcore2openapi --assembly $CI_PROJECT_DIR/build/release/Jardinageons.dll --output $CI_PROJECT_DIR/swagger.json
   artifacts:
     paths:
       - swagger.json
