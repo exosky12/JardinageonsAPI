@@ -9,6 +9,7 @@
 .idea/
 .git/
 
+
 # Build Folders
 bin/
 obj/
@@ -46,3 +47,5 @@ App_Data/Logs/
 *.db-shm
 *.db-wal
 *.db*
+
+.env

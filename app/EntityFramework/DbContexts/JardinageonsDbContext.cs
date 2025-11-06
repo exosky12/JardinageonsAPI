@@ -1,3 +1,4 @@
+using DotNetEnv;
 using Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,7 +22,15 @@ namespace EntityFramework.DbContexts
         {
             if (!options.IsConfigured)
             {
-                options.UseNpgsql(@"host=localhost;database=postgres;user id=postgres;password=jardinageons;");
+                Env.Load(Path.Combine(AppContext.BaseDirectory, "../../../../../../.env"));
+                var dbUser = Environment.GetEnvironmentVariable("POSTGRES_USER");
+                var dbPassword = Environment.GetEnvironmentVariable("POSTGRES_PASSWORD");
+                var dbName = Environment.GetEnvironmentVariable("POSTGRES_DB");
+                var dbHost = Environment.GetEnvironmentVariable("POSTGRES_HOST") ?? "db"; 
+
+                var connectionString = $"Host={dbHost};Database={dbName};Username={dbUser};Password={dbPassword}";
+
+                options.UseNpgsql(connectionString);
             }
         }
     }
