@@ -55,16 +55,11 @@ docs:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
 push-docs-image:
-  extends: .build-and-push-docker-image
+  extends: .push-documentation-image
   stage: push
   needs:
     - job: docs
-  variables:
-    DOCKERFILE_RELATIVE_PATH: .dockerfile
-    DOCKERFILE_CONTEXT_PATH: .
-    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/docs
-    DESTINATION_REGISTRY_IMAGE_VERSION: main
-  allow_failure: true
+      artifacts: true
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
       when: manual
