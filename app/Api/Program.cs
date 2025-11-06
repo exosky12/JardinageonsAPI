@@ -12,18 +12,7 @@ var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
 var builder = WebApplication.CreateBuilder(args);
 
 Env.Load(Path.Combine(AppContext.BaseDirectory, "../../../../../.env"));
-var envPath = Path.Combine(AppContext.BaseDirectory, "../../../../../.env");
-Console.WriteLine($"Chemin recherché pour .env : {envPath}");
 
-if (File.Exists(envPath))
-{
-    Console.WriteLine(".env good");
-    Env.Load(envPath);
-}
-else
-{
-    Console.WriteLine(".env non");
-}
 var dbUser = Environment.GetEnvironmentVariable("POSTGRES_USER");
 var dbPassword = Environment.GetEnvironmentVariable("POSTGRES_PASSWORD");
 var dbName = Environment.GetEnvironmentVariable("POSTGRES_DB");
