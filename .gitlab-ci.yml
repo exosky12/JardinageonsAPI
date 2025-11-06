@@ -5,6 +5,14 @@ stages:
   - push
   - deploy
 
+include:
+  - project: "IUT_INF63/generic-ci"
+    ref: "main"
+    file:
+      - "build/.documentation-build.yml"
+      - "build/.docker-build.yml"
+      - "deploy/.docker-deploy.yml"
+
 build:
   stage: build
   image: mcr.microsoft.com/dotnet/sdk:9.0
@@ -29,6 +37,21 @@ tests:
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
+generate-swagger-files:
+  stage: swagger
+  image: mcr.microsoft.com/dotnet/sdk:9.0
+  script:
+    - mkdir -p $CI_PROJECT_DIR/docs
+    - cd app/
+    - dotnet new tool-manifest
+    - dotnet tool install NSwag.ConsoleCore
+    - dotnet nswag webapi2openapi --assembly $CI_PROJECT_DIR/build/release/Jardinageons.dll --output $CI_PROJECT_DIR/docs/swagger.json
+  artifacts:
+    paths:
+      - docs/swagger.json
+  allow_failure: true
+  rules:
+    - when: manual
 docs:
   stage: docs
   image: mcr.microsoft.com/dotnet/sdk:9.0
@@ -39,7 +62,7 @@ docs:
     - dotnet restore
     - dotnet new tool-manifest
     - dotnet tool install NSwag.ConsoleCore
-    - dotnet nswag aspnetcore2openapi --output $CI_PROJECT_DIR/docs/swagger.json
+    - dotnet nswag aspnetcore2openapi /output:/docs/swagger.json
   artifacts:
     paths:
       - docs/swagger.json
@@ -58,13 +81,6 @@ deploy-docs:
     NODOCUSAURUS: "true"
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
-
-include:
-  - project: "IUT_INF63/generic-ci"
-    ref: "main"
-    file:
-      - "build/.docker-build.yml"
-      - "deploy/.docker-deploy.yml"
 
 push-dotnet-image:
   extends: .build-and-push-docker-image
