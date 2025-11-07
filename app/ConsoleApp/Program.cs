@@ -9,4 +9,4 @@ using (var context = new StubbedContext())
     {
         Console.WriteLine($"{seed.Name} - Quantity: {seed.Quantity} - Germination Time: {seed.Germinationtime} days");
     }
-}
+} 
