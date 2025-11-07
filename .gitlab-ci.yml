@@ -84,7 +84,7 @@ deploy-docs:
     CONTAINER_HTTP_PORT: 80
   allow_failure: true
   needs:
-    - job: docs
+    - job: build-docs
   rules:
     - when: manual
 
