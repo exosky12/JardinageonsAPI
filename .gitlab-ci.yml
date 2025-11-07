@@ -5,6 +5,12 @@ stages:
   - push
   - deploy
 
+variables:
+  DOCKERFILE_RELATIVE_PATH: .dockerfile
+  DOCKERFILE_CONTEXT_PATH: .
+  DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api
+  DESTINATION_REGISTRY_IMAGE_VERSION: main
+
 include:
   - project: "IUT_INF63/generic-ci"
     ref: "main"
@@ -66,11 +72,6 @@ push-docs-image:
 push-dotnet-image:
   extends: .build-and-push-docker-image
   stage: push
-  variables:
-    DOCKERFILE_RELATIVE_PATH: .dockerfile
-    DOCKERFILE_CONTEXT_PATH: ./
-    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api
-    DESTINATION_REGISTRY_IMAGE_VERSION: main
   allow_failure: true
   rules:
     - when: manual
