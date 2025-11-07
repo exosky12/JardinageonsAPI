@@ -43,6 +43,7 @@ test:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
 build-docs:
+  stage: docs
   extends: .build-documentation
   variables:
     SWAGGER_JSON_PATH: docs/swagger.json
