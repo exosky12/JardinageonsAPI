@@ -1,7 +1,7 @@
 stages:
   - build
   - tests
-  - docs
+  - build-docs
   - push
   - deploy
 
@@ -18,12 +18,17 @@ build:
   image: mcr.microsoft.com/dotnet/sdk:9.0
   script:
     - cd app/
+    - dotnet new tool-manifest
+    - dotnet tool install NSwag.ConsoleCore
     - dotnet restore Jardinageons.sln
     - dotnet build Jardinageons.sln -c Release --no-restore
     - dotnet publish Jardinageons.sln -c Release --no-restore -o $CI_PROJECT_DIR/build/release
+    - cd Api/
+    - dotnet nswag aspnetcore2openapi /output:$CI_PROJECT_DIR/docs/swagger.json
   artifacts:
     paths:
       - build/release/
+      - docs/*
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
@@ -37,35 +42,21 @@ tests:
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
-docs:
-  stage: docs
-  image: mcr.microsoft.com/dotnet/sdk:9.0
+build-docs:
   extends: .build-documentation
-  dependencies:
-    - build
   variables:
     SWAGGER_JSON_PATH: docs/swagger.json
     DOC_TYPE: SWAGGER
-    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/docs
+    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api
     DESTINATION_REGISTRY_IMAGE_VERSION: main
-
-  script:
-    - cd app/Api
-    - dotnet restore
-    - dotnet new tool-manifest
-    - dotnet tool install NSwag.ConsoleCore
-    - dotnet nswag aspnetcore2openapi /output:/docs/swagger.json
-  artifacts:
-    paths:
-      - docs/swagger.json
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
 
 push-docs-image:
   extends: .push-documentation-image
   stage: push
   needs:
-    - job: docs
+    - job: build-docs
+      artifacts: true
+    - job: build
       artifacts: true
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
