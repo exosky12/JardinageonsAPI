@@ -78,7 +78,7 @@ push-dotnet-image:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
 deploy-docs:
-  extends: .build-documentation
+  extends: .deploy-image
   stage: deploy
   variables:
     SWAGGER_JSON_PATH: docs/swagger.json
