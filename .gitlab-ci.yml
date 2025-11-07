@@ -54,7 +54,7 @@ build-docs:
   variables:
     SWAGGER_JSON_PATH: docs/swagger.json
     DOC_TYPE: SWAGGER
-    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/docs
+    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api
     DESTINATION_REGISTRY_IMAGE_VERSION: main
 
 push-docs-image:
