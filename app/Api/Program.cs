@@ -42,11 +42,15 @@ builder.Services.AddOpenApiDocument(options =>
 builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<JardinageonsDbContext, StubbedContext>();
-builder.Services.AddScoped<SeedManager>();
-builder.Services.AddScoped<SeedDtoRepository>();
+builder.Services.AddTransient<SeedManager>();
+builder.Services.AddTransient<VegetableManager>();
+builder.Services.AddTransient<SeedDtoRepository>();
+builder.Services.AddTransient<VegetableDtoRepository>();
+
 
 
 var app = builder.Build();
+
 
 
 if (app.Environment.IsDevelopment())
