@@ -12,7 +12,7 @@ namespace Services.Extensions
                 Id = entity.Id,
                 Name = entity.Name,
                 Quantity = entity.Quantity,
-                GerminationTime = entity.Germinationtime,
+                GerminationTime = entity.GerminationTime,
                 Description = entity.Description,
                 VegetableId = entity.VegetableId,
                 ExpiryDate = entity.ExpiryDate
@@ -27,7 +27,7 @@ namespace Services.Extensions
                 Id = model.Id,
                 Name = model.Name,
                 Quantity = model.Quantity,
-                Germinationtime = model.GerminationTime,
+                GerminationTime = model.GerminationTime,
                 Description = model.Description,
                 VegetableId = model.VegetableId,
                 ExpiryDate = model.ExpiryDate
@@ -37,19 +37,19 @@ namespace Services.Extensions
             => models.Select(m => m.ToEntity());
 
 
-        public static SeedDto ToDTO(this SeedModel model)
+        public static SeedDto ToDto(this SeedEntity entity)
             => new SeedDto
             {
-                Id = model.Id,
-                Name = model.Name,
-                Quantity = model.Quantity,
-                Germinationtime = model.GerminationTime,
-                Description = model.Description,
-                VegetableId = model.VegetableId,
-                ExpiryDate = model.ExpiryDate
+                Id = entity.Id,
+                Name = entity.Name,
+                Quantity = entity.Quantity,
+                Germinationtime = entity.GerminationTime,
+                Description = entity.Description,
+                VegetableId = entity.VegetableId,
+                ExpiryDate = entity.ExpiryDate
             };
 
-        public static IEnumerable<SeedDto> ToDTOs(this IEnumerable<SeedModel> models)
-            => models.Select(m => m.ToDTO());
+        public static IEnumerable<SeedDto> ToDtos(this IEnumerable<SeedEntity> entities)
+            => entities.Select(m => m.ToDto());
     }
 }
