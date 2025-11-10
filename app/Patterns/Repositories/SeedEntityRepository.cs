@@ -1,40 +1,32 @@
+using DTOs;
 using Entities;
+using EntityFramework.DbContexts;
 using Microsoft.EntityFrameworkCore;
+using Patterns.Interfaces;
+using Services.Managers;
 using Shared.Enums;
 
 namespace Patterns.Repositories;
 
-public class SeedEntityRepository
+public class SeedEntityRepository: ISeedRepository<SeedEntity>
 {
-    private DbContext Context { get; set; }
-    private DbSet<SeedEntity> Set { get; set; }
+    private SeedManager _dbManager { get; set; }
 
-    public SeedEntityRepository(DbContext context)
+    public SeedEntityRepository(SeedManager dbManager)
     {
-        Context = context;
-        Set = Context.Set<SeedEntity>();
+        _dbManager = dbManager;
     }
 
-    public Task<SeedEntity?> GetById(long id)
+    public async Task<SeedEntity?> GetById(long id)
     {
-        return Set.FindAsync(id).AsTask();
+        var test = await _dbManager.GetById(id);
+        return test;
     }
 
     public Task<IEnumerable<SeedEntity>> GetAll(OrderingCriteria criterium = OrderingCriteria.None, int index = 0,
         int count = 10)
     {
-        IQueryable<SeedEntity> query = Set;
-
-        query = criterium switch
-        {
-            OrderingCriteria.ByName => query.OrderBy(s => s.Name),
-            OrderingCriteria.ByReverseName => query.OrderByDescending(s => s.Name),
-            _ => query
-        };
-
-        return query.Skip(index * count)
-            .Take(count)
-            .ToListAsync()
-            .ContinueWith(t => (IEnumerable<SeedEntity>)t.Result);
+        var seeds =  _dbManager.GetAll(criterium, index, count);
+        return Task.FromResult(seeds.Result.AsEnumerable());
     }
 }
