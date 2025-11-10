@@ -29,4 +29,22 @@ public class SeedEntityRepository: ISeedRepository<SeedEntity>
         var seeds =  _dbManager.GetAll(criterium, index, count);
         return Task.FromResult(seeds.Result.AsEnumerable());
     }
+    
+    public async Task<SeedEntity?> Create(SeedEntity entity)
+    {
+        var result = await _dbManager.Create(entity);
+        return result;
+    }
+
+    public async Task<SeedEntity?> Update(SeedEntity entity)
+    {
+        var result = await _dbManager.Update(entity);
+        return result;
+    }
+
+    public async Task<bool> Delete(long id)
+    {
+        var result = await _dbManager.Delete(id);
+        return result;
+    }
 }
