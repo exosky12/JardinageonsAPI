@@ -56,6 +56,8 @@ build-docs:
     DOC_TYPE: SWAGGER
     DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api
     DESTINATION_REGISTRY_IMAGE_VERSION: main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
 
 push-docs-image:
   extends: .push-documentation-image
