@@ -25,7 +25,7 @@ public class StubbedContext : JardinageonsDbContext
                 Id = 1,
                 Name = "Tomato",
                 Quantity = 10.0f,
-                Germinationtime = 7,
+                GerminationTime = 7,
                 Description = "A juicy red tomato seed.",
                 VegetableId = null,
                 ExpiryDate = new DateTime(2027, 2, 2)
@@ -35,7 +35,7 @@ public class StubbedContext : JardinageonsDbContext
                 Id = 2,
                 Name = "Carrot",
                 Quantity = 15.0f,
-                Germinationtime = 10,
+                GerminationTime = 10,
                 Description = "A crunchy orange carrot seed.",
                 VegetableId = null,
                 ExpiryDate = new DateTime(2027, 2, 2)
