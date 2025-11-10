@@ -30,7 +30,7 @@ namespace Stub.Migrations
                     b.Property<DateTime>("ExpiryDate")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("Germinationtime")
+                    b.Property<int>("GerminationTime")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
@@ -53,7 +53,7 @@ namespace Stub.Migrations
                             Id = 1L,
                             Description = "A juicy red tomato seed.",
                             ExpiryDate = new DateTime(2027, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Germinationtime = 7,
+                            GerminationTime = 7,
                             Name = "Tomato",
                             Quantity = 10f
                         },
@@ -62,7 +62,7 @@ namespace Stub.Migrations
                             Id = 2L,
                             Description = "A crunchy orange carrot seed.",
                             ExpiryDate = new DateTime(2027, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Germinationtime = 10,
+                            GerminationTime = 10,
                             Name = "Carrot",
                             Quantity = 15f
                         });
