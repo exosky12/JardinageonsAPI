@@ -86,7 +86,7 @@ deploy-my-adminer:
     stage: deploy
     variables:
         CONTAINER_NAME: jardinageons-adminer2
-        CONTAINER_IMAGE_PATH: adminer
+        CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/base-cicd/adminerevo:main
         CONTAINER_HTTP_PORT: 80
     
         NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
