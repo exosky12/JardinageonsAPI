@@ -1,7 +1,6 @@
 stages:
   - build
-  - test
-  - build-docs
+  - tests
   - push
   - deploy
 
@@ -38,8 +37,8 @@ build:
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
-test:
-  stage: test
+tests:
+  stage: tests
   image: mcr.microsoft.com/dotnet/sdk:9.0
   script:
     - cd app/
@@ -111,9 +110,54 @@ deploy-my-pod:
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
     CONTAINER_CPU: 0.2
     CONTAINER_RAM: 400M
+    
+    CONTAINER_ENV_VAR_PGDATABASE: $POSTGRES_DB
+    CONTAINER_ENV_VAR_PGUSER: $POSTGRES_USER
+    CONTAINER_ENV_VAR_PGPASSWORD: $POSTGRES_PASSWORD
+    CONTAINER_ENV_VAR_POSTGRES_PASSWORD: $POSTGRES_PASSWORDROOT
+    CONTAINER_ENV_VAR_POSTGRES_SERVER: $POSTGRES_SERVER
+    
+    
+deploy-my-db:
+  extends: .deploy-image
+  stage: deploy
+  variables:
+    CONTAINER_NAME: jardinageons-db
+    CONTAINER_IMAGE_PATH: postgres:16
+    CONTAINER_HTTP_PORT: 5432
+
+    CONTAINER_ENV_VAR_PGDATABASE: $POSTGRES_DB
+    CONTAINER_ENV_VAR_PGUSER: $POSTGRES_USER
+    CONTAINER_ENV_VAR_PGPASSWORD: $POSTGRES_PASSWORD
+    CONTAINER_ENV_VAR_POSTGRES_PASSWORD: $POSTGRES_PASSWORDROOT
+
+    NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
+    NAMESPACE_TOKEN: $DEPLOY_TOKEN
+    CONTAINER_CPU: 0.1
+    CONTAINER_RAM: 200M
+
   allow_failure: true
   needs:
     - job: push-dotnet-image
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
       when: on_success
+
+    - when: manual
+      
+deploy-my-adminer:
+    extends: .deploy-image
+    stage: deploy
+    variables:
+        CONTAINER_NAME: jardinageons-adminer2
+        CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/base-cicd/adminerevo:main
+        CONTAINER_HTTP_PORT: 80
+    
+        NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
+        NAMESPACE_TOKEN: $DEPLOY_TOKEN
+        CONTAINER_CPU: 0.2
+        CONTAINER_RAM: 400M
+    
+    allow_failure: true
+    rules:
+        - when: manual

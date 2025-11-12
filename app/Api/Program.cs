@@ -1,6 +1,8 @@
 using EntityFramework.DbContexts;
+using Microsoft.EntityFrameworkCore;
 using Patterns.Repositories;
 using Services.Managers;
+using DotNetEnv;
 using NLog;
 using NLog.Web;
 using NSwag;
@@ -11,9 +13,22 @@ var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
 
 var builder = WebApplication.CreateBuilder(args);
 
+Env.Load(Path.Combine(AppContext.BaseDirectory, "../../../../../.env"));
+
+var dbUser = Environment.GetEnvironmentVariable("POSTGRES_USER");
+var dbPassword = Environment.GetEnvironmentVariable("POSTGRES_PASSWORD");
+var dbName = Environment.GetEnvironmentVariable("POSTGRES_DB");
+var dbHost = Environment.GetEnvironmentVariable("POSTGRES_HOST") ?? "localhost";
+
+var connectionString = $"Host={dbHost};Database={dbName};Username={dbUser};Password={dbPassword}";
+
+builder.Services.AddDbContext<JardinageonsDbContext>(options =>
+    options.UseNpgsql(connectionString)
+);
+
+
 builder.Logging.ClearProviders();
 builder.Host.UseNLog();
-
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApiDocument(options =>
@@ -37,7 +52,6 @@ builder.Services.AddOpenApiDocument(options =>
                 Url = "https://license.fr"
             }
         };
-        document.Servers.Add(new OpenApiServer() { Url = $"https://codefirst.iut.uca.fr/kubernetes/iut-inf63-projets-etudiants-jardinageons/jardinageons/" });
     };
 });
 builder.Services.AddOpenApi();
@@ -48,10 +62,15 @@ builder.Services.AddTransient<VegetableManager>();
 builder.Services.AddTransient<SeedDtoRepository>();
 builder.Services.AddTransient<VegetableDtoRepository>();
 
-
+builder.Services.AddScoped<SeedManager>();
+builder.Services.AddScoped<SeedDtoRepository>();
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<JardinageonsDbContext>();
+}
 
 
 if (app.Environment.IsDevelopment())
@@ -61,7 +80,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
 app.MapControllers();
 
 app.Run();

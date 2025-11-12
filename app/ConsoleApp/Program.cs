@@ -15,4 +15,4 @@ using (var context = new StubbedContext())
     {
         Console.WriteLine($"{vegetable.Name}");
     }
-}
+} 
