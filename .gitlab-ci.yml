@@ -59,8 +59,8 @@ deploy-my-pod:
 
 deploy-my-db:
   extends: .deploy-image
-  image: https://github.com/docker-library/postgres/blob/5ec89312491bdaa2c42377a65ec0af2ecb774480/18/trixie/Dockerfile
   stage: deploy
+  iamge: postgres:16
   variables:
     CONTAINER_NAME: jardinageons
     CONTAINER_IMAGE_PATH: postgres:16
