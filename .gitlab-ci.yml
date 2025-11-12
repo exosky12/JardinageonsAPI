@@ -80,3 +80,20 @@ deploy-my-db:
   allow_failure: true
   rules:
     - when: manual
+      
+deploy-my-adminer:
+    extends: .deploy-image
+    stage: deploy
+    variables:
+        CONTAINER_NAME: jardinageons-adminer
+        CONTAINER_IMAGE_PATH: adminer
+        CONTAINER_HTTP_PORT: 8080
+    
+        NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
+        NAMESPACE_TOKEN: $DEPLOY_TOKEN
+        CONTAINER_CPU: 0.1
+        CONTAINER_RAM: 100M
+    
+    allow_failure: true
+    rules:
+        - when: manual
