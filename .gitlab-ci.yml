@@ -55,15 +55,17 @@ deploy-my-pod:
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
     CONTAINER_CPU: 0.2
     CONTAINER_RAM: 400M
+    CONTAINER_ENV_VAR_CONNECTIONSTRING: "Host=jardinageons;Database=$POSTGRES_DB;Username=$POSTGRES_USER;Password=$POSTGRES_PASSWORD"
+
 
 
 deploy-my-db:
   extends: .deploy-image
   stage: deploy
   variables:
-    CONTAINER_NAME: jardinageons
+    CONTAINER_NAME: jardinageons-db
     CONTAINER_IMAGE_PATH: postgres:16
-    CONTAINER_HTTP_PORT: "5432"
+    CONTAINER_HTTP_PORT: 5432
 
     CONTAINER_ENV_VAR_PGDATABASE: $POSTGRES_DB
     CONTAINER_ENV_VAR_PGUSER: $POSTGRES_USER
