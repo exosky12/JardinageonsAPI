@@ -1,6 +1,6 @@
-using Services.Interfaces;
+using Shared.Interfaces;
 
-namespace Patterns.Interfaces;
+namespace Contracts.Interfaces;
 
 public interface IGardenRepository<TGarden> : IGenericRepository<TGarden> where TGarden : class
 {

@@ -1,6 +1,6 @@
 using DTOs;
 using Microsoft.AspNetCore.Mvc;
-using Patterns.Repositories;
+using ModelToDto.Repositories;
 
 namespace Api.Controllers;
 

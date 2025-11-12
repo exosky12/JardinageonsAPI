@@ -1,13 +1,8 @@
+namespace ModelToDto.Repositories;
+using Contracts.Interfaces;
 using DTOs;
-using Entities;
-using EntityFramework.DbContexts;
-using Microsoft.EntityFrameworkCore;
-using Patterns.Interfaces;
-using Services.Managers;
+using ModelToEntity.Managers;
 using Shared.Enums;
-
-namespace Patterns.Repositories;
-
 public class SeedDtoRepository: ISeedRepository<SeedDto>
 {
     

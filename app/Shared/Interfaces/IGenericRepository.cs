@@ -1,6 +1,6 @@
 using Shared.Enums;
 
-namespace Services.Interfaces;
+namespace Shared.Interfaces;
 
 public interface IGenericRepository<T> where T : class
 {

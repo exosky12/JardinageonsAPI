@@ -1,11 +1,9 @@
 using Entities;
-using EntityFramework.DbContexts;
 using Microsoft.EntityFrameworkCore;
-using Shared;
-using Shared.Enums;
-using Stub;
 
-namespace Services.Managers;
+namespace ModelToEntity.Managers;
+using EntityFramework.DbContexts;
+using Shared.Enums;
 
 public class AdviceManager : IDisposable 
 {

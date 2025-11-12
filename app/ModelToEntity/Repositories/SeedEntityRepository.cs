@@ -2,7 +2,7 @@ using Entities;
 using Microsoft.EntityFrameworkCore;
 using Shared.Enums;
 
-namespace Patterns.Repositories;
+namespace ModelToEntity.Repositories;
 
 public class SeedEntityRepository
 {

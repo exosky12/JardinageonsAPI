@@ -1,9 +1,9 @@
 using EntityFramework.DbContexts;
-using Patterns.Repositories;
-using Services.Managers;
 using NLog;
 using NLog.Web;
 using Stub;
+using ModelToEntity.Managers;
+using ModelToDto.Repositories;
 
 //var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
 
