@@ -60,7 +60,6 @@ deploy-my-pod:
 deploy-my-db:
   extends: .deploy-image
   stage: deploy
-  image: postgres:16
   variables:
     CONTAINER_NAME: jardinageons
     CONTAINER_IMAGE_PATH: postgres:16
