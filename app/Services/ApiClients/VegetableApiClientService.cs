@@ -62,4 +62,5 @@ public class VegetableApiClientService
         VegetableDto? result = await GetFromRoute<VegetableDto>(route);
         return result;
     }
+
 }

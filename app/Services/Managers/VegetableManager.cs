@@ -27,6 +27,37 @@ public class VegetableManager : IDisposable
             .Take(count)
             .ToListAsync();
     }
+
+    public async Task<VegetableEntity?> Create(VegetableEntity entity)
+    {
+        var result = await _context.Vegetables.AddAsync(entity);
+        await _context.SaveChangesAsync();
+        return result.Entity;
+    }
+
+    public async Task<VegetableEntity?> Update(VegetableEntity entity)
+    {
+        var existingEntity = await _context.Vegetables.FindAsync(entity.Id);
+        if (existingEntity == null)
+        {
+            return null;
+        }
+        _context.Entry(existingEntity).CurrentValues.SetValues(entity);
+        await _context.SaveChangesAsync();
+        return existingEntity;
+    }
+
+    public async Task<bool> Delete(long id)
+    {
+        var entity = await _context.Vegetables.FindAsync(id);
+        if (entity == null)
+        {
+            return false;
+        }
+        _context.Vegetables.Remove(entity);
+        await _context.SaveChangesAsync();
+        return true;
+    }
     public void Dispose()
     {
         _context.Dispose();

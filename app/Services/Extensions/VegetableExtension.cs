@@ -26,6 +26,19 @@ public static class VegetableExtension
     public static IEnumerable<VegetableModel> ToModels(this IEnumerable<VegetableEntity> entities)
         => entities.Select(e => e.ToModel());
 
+    public static VegetableEntity ToEntity(this VegetableDto dto)
+        => new VegetableEntity
+        {
+            Id = dto.Id,
+            Name = dto.Name,
+            GerminationTime = dto.GerminationTime,
+            Description = dto.Description,
+            SowingStart = dto.SowingStart,
+            SowingEnd = dto.SowingEnd,
+            HarvestStart = dto.HarvestStart,
+            HarvestEnd = dto.HarvestEnd
+        };
+
     public static VegetableEntity ToEntity(this VegetableModel model)
         => new VegetableEntity
         {
@@ -40,6 +53,19 @@ public static class VegetableExtension
         };
     public static IEnumerable<VegetableEntity> ToEntities(this IEnumerable<VegetableModel> models)
         => models.Select(m => m.ToEntity());
+
+    public static VegetableDto ToDTO(this VegetableEntity entity)
+        => new VegetableDto
+        {
+            Id = entity.Id,
+            Name = entity.Name,
+            GerminationTime = entity.GerminationTime,
+            Description = entity.Description,
+            SowingStart = entity.SowingStart,
+            SowingEnd = entity.SowingEnd,
+            HarvestStart = entity.HarvestStart,
+            HarvestEnd = entity.HarvestEnd
+        };
     public static VegetableDto ToDTO(this VegetableModel model)
         => new VegetableDto
         {

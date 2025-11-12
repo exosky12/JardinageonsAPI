@@ -7,52 +7,45 @@ using DTOs;
 using Entities;
 using Microsoft.EntityFrameworkCore;
 using Patterns.Interfaces;
+using Services.Managers;
 using Shared.Enums;
 
 namespace Patterns.Repositories;
 public class VegetableEntityRepository : IVegetableRepository<VegetableEntity>
 {
-    private DbContext Context { get; set; }
-    private DbSet<VegetableEntity> Set { get; set; }
-    public VegetableEntityRepository(DbContext context)
+    private VegetableManager _dbManager { get; set; }
+    public VegetableEntityRepository(VegetableManager dbManager)
     {
-        Context = context;
-        Set = Context.Set<VegetableEntity>();
+        _dbManager = dbManager;
     }
     public Task<IEnumerable<VegetableEntity>> GetAll(OrderingCriteria criteria = OrderingCriteria.None, int index = 0, int count = 10)
     {
-        IQueryable<VegetableEntity> query = Set;
-        query = criteria switch
-        {
-            OrderingCriteria.ByName => query.OrderBy(x => x.Name),
-            OrderingCriteria.ByReverseName => query.OrderByDescending(x => x.Name),
-            _ => query
-        };
-
-        return query.Skip(index * count)
-            .Take(count)
-            .ToListAsync()
-            .ContinueWith(t => (IEnumerable<VegetableEntity>)t.Result);
+        var vegetables = _dbManager.GetAll(criteria, index, count);
+        return Task.FromResult(vegetables.Result.AsEnumerable());
     }
 
-    public Task<VegetableEntity?> GetById(long id)
+    public async Task<VegetableEntity?> GetById(long id)
     {
-        return Set.FindAsync(id).AsTask();
+        var test = await _dbManager.GetById(id);
+        return test;
     }
 
-    public Task<VegetableEntity?> Create(VegetableEntity entity)
+    public async Task<VegetableEntity?> Create(VegetableEntity entity)
     {
-        throw new NotImplementedException();
+        var result = await _dbManager.Create(entity);
+        return result;
     }
 
-    public Task<VegetableEntity?> Update(VegetableEntity entity)
+    public async Task<VegetableEntity?> Update(VegetableEntity entity)
     {
-        throw new NotImplementedException();
+        var result = await _dbManager.Update(entity);
+        return result;
     }
 
-    public Task<bool> Delete(long id)
+    public async Task<bool> Delete(long id)
     {
-        throw new NotImplementedException();
+        var result = await _dbManager.Delete(id);
+        return result;
     }
 }
 

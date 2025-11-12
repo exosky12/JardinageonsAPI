@@ -4,7 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using DTOs;
+using Entities;
 using Patterns.Interfaces;
+using Services.Extensions;
 using Services.Managers;
 using Shared.Enums;
 
@@ -49,19 +51,22 @@ public class VegetableDtoRepository : IVegetableRepository<VegetableDto>
         };
     }
 
-    public Task<VegetableDto?> Create(VegetableDto entity)
+    public async Task<VegetableDto?> Create(VegetableDto entity)
     {
-        throw new NotImplementedException();
+        var result = await _dbManager.Create(entity.ToEntity());
+        return result?.ToDTO();
     }
 
-    public Task<VegetableDto?> Update(VegetableDto entity)
+    public async Task<VegetableDto?> Update(VegetableDto entity)
     {
-        throw new NotImplementedException();
+        var result = await _dbManager.Update(entity.ToEntity());
+        return result?.ToDTO();
     }
 
     public Task<bool> Delete(long id)
     {
-        throw new NotImplementedException();
+        var result = _dbManager.Delete(id);
+        return result;
     }
 }
 
