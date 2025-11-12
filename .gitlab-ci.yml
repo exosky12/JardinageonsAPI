@@ -50,12 +50,21 @@ deploy-my-pod:
   stage: deploy
   variables:
     CONTAINER_NAME: jardinageons
-    # CONTAINER_ENV_VAR_VAR_1: TODO # Variable d'environnement supplémentaire utilisée à l'exécution
     CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api:main
     NAMESPACE_TOKEN: $DEPLOY_TOKEN
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
     CONTAINER_CPU: 0.2
     CONTAINER_RAM: 400M
+
+
+    DATABASE_CONTAINER_NAME: jardinageons
+    DATABASE_IMAGE_PATH: postgres:16
+    CONTAINER_HTTP_PORT: "5432"
+
+    CONTAINER_ENV_VAR_PGDATABASE: ${POSTGRES_DB}
+    CONTAINER_ENV_VAR_PGUSER: ${POSTGRES_USER}
+    CONTAINER_ENV_VAR_PGPASSWORD: ${POSTGRES_PASSWORD}
+    CONTAINER_ENV_VAR_POSTGRES_PASSWORD: ${POSTGRES_PASSWORDROOT}
   allow_failure: true
   rules:
     - when: manual
