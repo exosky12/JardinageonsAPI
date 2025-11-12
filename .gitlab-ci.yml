@@ -80,4 +80,3 @@ deploy-my-db:
   allow_failure: true
   rules:
     - when: manual
-    - if: '$CI_COMMIT_BRANCH == "main"'
