@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Patterns.Repositories;
 using Services.Managers;
 using DotNetEnv;
+using DTOs;
 using NLog;
 using NLog.Web;
 using NSwag;
@@ -13,14 +14,13 @@ var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
 
 var builder = WebApplication.CreateBuilder(args);
 
-Env.Load(Path.Combine(AppContext.BaseDirectory, "../../../../../.env"));
 
-var dbUser = Environment.GetEnvironmentVariable("POSTGRES_USER");
-var dbPassword = Environment.GetEnvironmentVariable("POSTGRES_PASSWORD");
-var dbName = Environment.GetEnvironmentVariable("POSTGRES_DB");
-var dbHost = Environment.GetEnvironmentVariable("POSTGRES_HOST") ?? "localhost";
+var dbUser = Environment.GetEnvironmentVariable("PGUSER");
+var dbPassword = Environment.GetEnvironmentVariable("PGPASSWORD");
+var dbName = Environment.GetEnvironmentVariable("PGDATABASE");
+var dbServer = Environment.GetEnvironmentVariable("POSTGRES_SERVER");
 
-var connectionString = $"Host={dbHost};Database={dbName};Username={dbUser};Password={dbPassword}";
+var connectionString = $"Host={dbServer};Database={dbName};Username={dbUser};Password={dbPassword}";
 
 builder.Services.AddDbContext<JardinageonsDbContext>(options =>
     options.UseNpgsql(connectionString)
@@ -58,12 +58,12 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<JardinageonsDbContext, StubbedContext>();
 builder.Services.AddTransient<SeedManager>();
-builder.Services.AddTransient<VegetableManager>();
+// builder.Services.AddTransient<VegetableManager>();
 builder.Services.AddTransient<SeedDtoRepository>();
-builder.Services.AddTransient<VegetableDtoRepository>();
+// builder.Services.AddTransient<VegetableDtoRepository>();
 
 builder.Services.AddScoped<SeedManager>();
-builder.Services.AddScoped<SeedDtoRepository>();
+builder.Services.AddScoped<ISeedRepository<SeedDto>, SeedDtoRepository>();
 
 var app = builder.Build();
 
