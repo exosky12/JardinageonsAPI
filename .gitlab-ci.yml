@@ -85,13 +85,13 @@ deploy-my-adminer:
     extends: .deploy-image
     stage: deploy
     variables:
-        CONTAINER_NAME: jardinageons-adminer
+        CONTAINER_NAME: jardinageons-adminer2
         CONTAINER_IMAGE_PATH: adminer
         CONTAINER_HTTP_PORT: 80
     
         NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
         NAMESPACE_TOKEN: $DEPLOY_TOKEN
-        CONTAINER_CPU: 0.1
+        CONTAINER_CPU: 0.2
         CONTAINER_RAM: 400M
     
     allow_failure: true
