@@ -48,5 +48,20 @@ public class VegetableDtoRepository : IVegetableRepository<VegetableDto>
 
         };
     }
+
+    public Task<VegetableDto?> Create(VegetableDto entity)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<VegetableDto?> Update(VegetableDto entity)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<bool> Delete(long id)
+    {
+        throw new NotImplementedException();
+    }
 }
 

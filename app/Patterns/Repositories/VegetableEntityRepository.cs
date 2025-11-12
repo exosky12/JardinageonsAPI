@@ -40,5 +40,19 @@ public class VegetableEntityRepository : IVegetableRepository<VegetableEntity>
         return Set.FindAsync(id).AsTask();
     }
 
+    public Task<VegetableEntity?> Create(VegetableEntity entity)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<VegetableEntity?> Update(VegetableEntity entity)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<bool> Delete(long id)
+    {
+        throw new NotImplementedException();
+    }
 }
 
