@@ -1,5 +1,6 @@
 using DTOs;
 using Microsoft.AspNetCore.Mvc;
+using Patterns.Interfaces;
 using Patterns.Repositories;
 
 namespace Api.Controllers;
@@ -9,10 +10,10 @@ namespace Api.Controllers;
 [Produces("application/json")]
 public class SeedController : ControllerBase
 {
-    private readonly SeedDtoRepository _repository;
+    private readonly ISeedRepository<SeedDto> _repository;
     private readonly ILogger<SeedController> _logger;
 
-    public SeedController(ILogger<SeedController> logger, SeedDtoRepository repository)
+    public SeedController(ILogger<SeedController> logger, ISeedRepository<SeedDto> repository)
     {
         _logger = logger;
         _repository = repository;

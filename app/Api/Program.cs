@@ -4,6 +4,7 @@ using Services.Managers;
 using NLog;
 using NLog.Web;
 using NSwag;
+using Patterns.Interfaces;
 using Stub;
 
 var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
