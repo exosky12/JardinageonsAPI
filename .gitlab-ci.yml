@@ -1,6 +1,7 @@
 stages:
   - build
-  - tests
+  - test
+  - build-docs
   - push
   - deploy
 
@@ -37,8 +38,8 @@ build:
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
-tests:
-  stage: tests
+test:
+  stage: test
   image: mcr.microsoft.com/dotnet/sdk:9.0
   script:
     - cd app/
@@ -109,12 +110,14 @@ deploy-my-pod:
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
     CONTAINER_CPU: 0.2
     CONTAINER_RAM: 400M
+    CONTAINER_ENV_VAR_CONNECTIONSTRING: "Host=jardinageons;Database=$POSTGRES_DB;Username=$POSTGRES_USER;Password=$POSTGRES_PASSWORD"
 
-    CONTAINER_ENV_VAR_PGDATABASE: $POSTGRES_DB
-    CONTAINER_ENV_VAR_PGUSER: $POSTGRES_USER
-    CONTAINER_ENV_VAR_PGPASSWORD: $POSTGRES_PASSWORD
-    CONTAINER_ENV_VAR_POSTGRES_PASSWORD: $POSTGRES_PASSWORDROOT
-    CONTAINER_ENV_VAR_POSTGRES_SERVER: $POSTGRES_SERVER
+  allow_failure: true
+  needs:
+    - job: push-dotnet-image
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: on_success
 
 deploy-my-db:
   extends: .deploy-image
@@ -133,14 +136,8 @@ deploy-my-db:
     NAMESPACE_TOKEN: $DEPLOY_TOKEN
     CONTAINER_CPU: 0.1
     CONTAINER_RAM: 200M
-
   allow_failure: true
-  needs:
-    - job: push-dotnet-image
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: on_success
-
     - when: manual
 
 deploy-my-adminer:
