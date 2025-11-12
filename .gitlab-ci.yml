@@ -61,7 +61,7 @@ deploy-my-db:
   extends: .deploy-image
   stage: deploy
   variables:
-    CONTAINER_NAME: jardinageons-db
+    CONTAINER_NAME: jardinageons
     CONTAINER_IMAGE_PATH: postgres:16
     CONTAINER_HTTP_PORT: "5432"
 
