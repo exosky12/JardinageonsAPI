@@ -1,5 +1,6 @@
 ﻿using DTOs;
 using Microsoft.AspNetCore.Mvc;
+using Patterns.Interfaces;
 using Patterns.Repositories;
 
 namespace Api.Controllers;
@@ -9,10 +10,10 @@ namespace Api.Controllers;
 [Produces("application/json")]
 public class VegetableController : ControllerBase
 {
-    private readonly VegetableDtoRepository _repository;
+    private readonly IVegetableRepository<VegetableDto> _repository;
     private readonly ILogger<VegetableController> _logger;
 
-    public VegetableController(ILogger<VegetableController> logger, VegetableDtoRepository repository)
+    public VegetableController(ILogger<VegetableController> logger, IVegetableRepository<VegetableDto> repository)
     {
         _logger = logger;
         _repository = repository;
