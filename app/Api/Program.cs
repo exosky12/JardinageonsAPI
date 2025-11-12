@@ -58,9 +58,9 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<JardinageonsDbContext, StubbedContext>();
 builder.Services.AddTransient<SeedManager>();
-// builder.Services.AddTransient<VegetableManager>();
+builder.Services.AddTransient<VegetableManager>();
 builder.Services.AddTransient<SeedDtoRepository>();
-// builder.Services.AddTransient<VegetableDtoRepository>();
+builder.Services.AddTransient<VegetableDtoRepository>();
 
 builder.Services.AddScoped<SeedManager>();
 builder.Services.AddScoped<ISeedRepository<SeedDto>, SeedDtoRepository>();
