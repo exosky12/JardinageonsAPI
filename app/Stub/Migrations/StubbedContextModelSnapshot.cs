@@ -67,6 +67,64 @@ namespace Stub.Migrations
                             Quantity = 15f
                         });
                 });
+
+            modelBuilder.Entity("Entities.VegetableEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("GerminationTime")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("HarvestEnd")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("HarvestStart")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("SowingEnd")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("SowingStart")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Vegetables");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Description = "A juicy red tomato.",
+                            GerminationTime = 7,
+                            HarvestEnd = new DateTime(2025, 9, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HarvestStart = new DateTime(2025, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Tomato",
+                            SowingEnd = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SowingStart = new DateTime(2025, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Description = "A crunchy orange carrot.",
+                            GerminationTime = 10,
+                            HarvestEnd = new DateTime(2025, 9, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HarvestStart = new DateTime(2025, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Carrot",
+                            SowingEnd = new DateTime(2025, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SowingStart = new DateTime(2025, 2, 15, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
+                });
 #pragma warning restore 612, 618
         }
     }

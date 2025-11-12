@@ -41,5 +41,29 @@ public class StubbedContext : JardinageonsDbContext
                 ExpiryDate = new DateTime(2027, 2, 2)
             }
         );
+        modelBuilder.Entity<VegetableEntity>().HasData(
+            new VegetableEntity
+            {
+                Id = 1,
+                Name = "Tomato",
+                GerminationTime = 7,
+                Description = "A juicy red tomato.",
+                SowingStart = new DateTime(2025, 3, 1),
+                SowingEnd = new DateTime(2025, 5, 1),
+                HarvestStart = new DateTime(2025, 6, 15),
+                HarvestEnd = new DateTime(2025, 9, 30)
+            },
+            new VegetableEntity
+            {
+                Id = 2,
+                Name = "Carrot",
+                GerminationTime = 10,
+                Description = "A crunchy orange carrot.",
+                SowingStart = new DateTime(2025, 2, 15),
+                SowingEnd = new DateTime(2025, 6, 15),
+                HarvestStart = new DateTime(2025, 5, 15),
+                HarvestEnd = new DateTime(2025, 9, 30)
+            }
+        );
     }
 }

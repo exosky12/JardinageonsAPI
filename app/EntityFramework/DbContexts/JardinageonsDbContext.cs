@@ -6,6 +6,7 @@ namespace EntityFramework.DbContexts
     public class JardinageonsDbContext : DbContext
     {
         public DbSet<SeedEntity> Seeds { get; set; }
+        public DbSet<VegetableEntity> Vegetables { get; set; }
 
         public JardinageonsDbContext()
         {
