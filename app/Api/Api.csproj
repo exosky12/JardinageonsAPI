@@ -26,10 +26,11 @@
     <ItemGroup>
       <ProjectReference Include="..\DTOs\DTOs.csproj" />
       <ProjectReference Include="..\EntityFramework\EntityFramework.csproj" />
-      <ProjectReference Include="..\Patterns\Patterns.csproj" />
       <ProjectReference Include="..\Services\Services.csproj" />
       <ProjectReference Include="..\Shared\Shared.csproj" />
       <ProjectReference Include="..\Stub\Stub.csproj" />
+      <ProjectReference Include="..\ModelToDto\ModelToDto.csproj" />
+      <ProjectReference Include="..\ModelToEntity\ModelToEntity.csproj" />
     </ItemGroup>
 
 </Project>

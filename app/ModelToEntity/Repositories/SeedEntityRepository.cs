@@ -1,12 +1,12 @@
-using DTOs;
+using Contracts.Interfaces;
 using Entities;
 using EntityFramework.DbContexts;
 using Microsoft.EntityFrameworkCore;
-using Patterns.Interfaces;
+using ModelToEntity.Managers;
 using Services.Managers;
 using Shared.Enums;
 
-namespace Patterns.Repositories;
+namespace ModelToEntity.Repositories;
 
 public class SeedEntityRepository: ISeedRepository<SeedEntity>
 {
@@ -30,15 +30,15 @@ public class SeedEntityRepository: ISeedRepository<SeedEntity>
         return Task.FromResult(seeds.Result.AsEnumerable());
     }
     
-    public async Task<SeedEntity?> Create(SeedEntity entity)
+    public async Task<SeedEntity?> Create(SeedEntity dto)
     {
-        var result = await _dbManager.Create(entity);
+        var result = await _dbManager.Create(dto);
         return result;
     }
 
-    public async Task<SeedEntity?> Update(SeedEntity entity)
+    public async Task<SeedEntity?> Update(SeedEntity dto)
     {
-        var result = await _dbManager.Update(entity);
+        var result = await _dbManager.Update(dto);
         return result;
     }
 

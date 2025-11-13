@@ -10,6 +10,10 @@ namespace EntityFramework.DbContexts
         public DbSet<HarvestEntity> Harvests { get; set; }
         public DbSet<VegetableEntity> Vegetables { get; set; }
 
+        public DbSet<GardenEntity> Gardens { get; set; }
+
+        public DbSet<AdviceEntity> Advices { get; set; }
+
         public JardinageonsDbContext()
         {
         }

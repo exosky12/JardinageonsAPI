@@ -73,5 +73,43 @@ public class StubbedContext : JardinageonsDbContext
                 HarvestEnd = new DateTime(2025, 9, 30)
             }
         );
+
+        modelBuilder.Entity<GardenEntity>().HasData(
+           new GardenEntity
+           {
+               Id = 1,
+               Name = "Jardin1",
+               Canvas_JSON = "jardinVide1"
+
+           },
+           new GardenEntity
+           {
+               Id = 2,
+               Name = "Jardin2",
+               Canvas_JSON = "jardinVide2"
+
+
+           }
+
+       );
+
+        modelBuilder.Entity<AdviceEntity>().HasData(
+            new AdviceEntity
+            {
+                Id = 1,
+                Month = "Janvier",
+                Titre = "Oignon",
+                Advice = "En Janvier, plantez des oignons pour une récolte abondante au printemps."
+
+            },
+            new AdviceEntity
+            {
+                Id = 2,
+                Month = "Février",
+                Titre = "Laitue",
+                Advice = "En Février, semez des graines de laitue à l'intérieur pour les transplanter plus tard dans le jardin."
+
+            }
+        );
     }
 }

@@ -1,12 +1,11 @@
-using DTOs;
-using Entities;
-using Patterns.Interfaces;
 using Services.Extensions;
-using Services.Managers;
+
+namespace ModelToDto.Repositories;
+using Contracts.Interfaces;
+using DTOs;
+using ModelToEntity.Managers;
+using Services.Extensions;
 using Shared.Enums;
-
-namespace Patterns.Repositories;
-
 public class SeedDtoRepository: ISeedRepository<SeedDto>
 {
     private SeedManager _dbManager { get; set; }
@@ -29,15 +28,15 @@ public class SeedDtoRepository: ISeedRepository<SeedDto>
         return Task.FromResult(seeds.Result.Select(seed => seed.ToDto()));
     }
     
-    public async Task<SeedDto?> Create(SeedDto entity)
+    public async Task<SeedDto?> Create(SeedDto dto)
     {
-        var result = await _dbManager.Create(entity.ToEntity());
+        var result = await _dbManager.Create(dto.ToEntity());
         return result?.ToDto();
     }
 
-    public async Task<SeedDto?> Update(SeedDto entity)
+    public async Task<SeedDto?> Update(SeedDto dto)
     {
-        var result = await _dbManager.Update(entity.ToEntity());
+        var result = await _dbManager.Update(dto.ToEntity());
         return result?.ToDto();
     }
 

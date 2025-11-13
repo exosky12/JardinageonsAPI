@@ -3,10 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DTOs;
-using Services.Interfaces;
+using Shared.Interfaces;
 
-namespace Patterns.Interfaces;
+namespace Contracts.Interfaces;
 
 public interface IVegetableRepository<TVegetable> : IGenericRepository<TVegetable> where TVegetable : class
 {

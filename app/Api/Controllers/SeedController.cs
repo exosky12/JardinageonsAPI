@@ -1,7 +1,7 @@
+using Contracts.Interfaces;
 using DTOs;
 using Microsoft.AspNetCore.Mvc;
-using Patterns.Interfaces;
-using Patterns.Repositories;
+
 
 namespace Api.Controllers;
 
