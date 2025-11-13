@@ -2,7 +2,6 @@ using Contracts.Interfaces;
 using DTOs;
 using Microsoft.AspNetCore.Mvc;
 
-
 namespace Api.Controllers;
 
 [ApiController]
@@ -20,25 +19,25 @@ public class SeedController : ControllerBase
     }
 
     /// <summary>
-    /// Gets all seeds.
+    /// Récupère toutes les graines disponibles.
     /// </summary>
-    /// <returns>List of seeds.</returns>
+    /// <returns>Liste de toutes les graines existantes.</returns>
     /// <remarks>
-    /// ## **Sample request**:
+    /// ## **Exemple de requête**
     ///
     ///     GET api/v1/Seed
     ///
-    /// ## **Returns**
+    /// ## **Retourne**
     ///
-    /// Returns a collection of seeds, *ie* for each element:
-    /// - ```Id```: the unique identifier of the seed  
-    /// - ```Name```: the name of the seed  
-    /// - ```Description```: short description of the seed  
-    /// - ```Price```: price of the seed  
-    /// - ```Stock```: available quantity in stock  
+    /// Une collection de graines, chaque élément contenant :
+    /// - `Id` : identifiant unique  
+    /// - `Name` : nom de la graine  
+    /// - `Description` : description courte  
+    /// - `Price` : prix de la graine  
+    /// - `Stock` : quantité disponible  
     /// </remarks>
-    /// <response code="200">Returns the list of seeds</response>
-    /// <response code="404">Sent if no seeds were found</response>
+    /// <response code="200">Retourne la liste complète des graines</response>
+    /// <response code="404">Aucune graine trouvée</response>
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
@@ -52,18 +51,63 @@ public class SeedController : ControllerBase
         return Ok(seeds);
     }
 
+    /// <summary>
+    /// Récupère une graine par son identifiant.
+    /// </summary>
+    /// <param name="id">Identifiant unique de la graine.</param>
+    /// <returns>La graine correspondante si trouvée.</returns>
+    /// <remarks>
+    /// ## **Exemple de requête**
+    ///
+    ///     GET api/v1/Seed/3
+    ///
+    /// ## **Retourne**
+    ///
+    /// Un objet `SeedDto` contenant :
+    /// - `Id`  
+    /// - `Name`  
+    /// - `Description`  
+    /// - `Price`  
+    /// - `Stock`  
+    /// - `ExpiryDate`  
+    /// </remarks>
+    /// <response code="200">Retourne la graine demandée</response>
+    /// <response code="404">Aucune graine trouvée avec cet identifiant</response>
     [HttpGet("{id:long}")]
     public async Task<IActionResult> GetById(long id)
     {
         var seed = await _repository.GetById(id);
         if (seed == null)
-        {   
+        {
             _logger.LogError("Aucune graine avec l'id {id} trouvée dans la base de données.", id);
             return NotFound($"Graine avec l'ID {id} non trouvée.");
         }
         return Ok(seed);
     }
 
+    /// <summary>
+    /// Crée une nouvelle graine.
+    /// </summary>
+    /// <param name="seedDto">Objet représentant la graine à créer.</param>
+    /// <returns>La graine nouvellement créée.</returns>
+    /// <remarks>
+    /// ## **Exemple de requête**
+    ///
+    ///     POST api/v1/Seed
+    ///     {
+    ///         "name": "Tomate cerise",
+    ///         "description": "Petite graine de tomate sucrée",
+    ///         "price": 3.5,
+    ///         "stock": 120,
+    ///         "expiryDate": "2026-03-10T00:00:00Z"
+    ///     }
+    ///
+    /// ## **Retourne**
+    ///
+    /// L’objet complet avec son `Id` généré.
+    /// </remarks>
+    /// <response code="201">Retourne la graine créée</response>
+    /// <response code="400">Erreur lors de la création de la graine</response>
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] SeedDto seedDto)
     {
@@ -77,6 +121,28 @@ public class SeedController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = createdSeed.Id }, createdSeed);
     }
 
+    /// <summary>
+    /// Met à jour une graine existante.
+    /// </summary>
+    /// <param name="id">Identifiant unique de la graine à modifier.</param>
+    /// <param name="seedDto">Nouvelles informations de la graine.</param>
+    /// <returns>La graine mise à jour.</returns>
+    /// <remarks>
+    /// ## **Exemple de requête**
+    ///
+    ///     PUT api/v1/Seed/5
+    ///     {
+    ///         "id": 5,
+    ///         "name": "Courgette verte",
+    ///         "description": "Variété longue et douce",
+    ///         "price": 2.9,
+    ///         "stock": 80,
+    ///         "expiryDate": "2026-06-01T00:00:00Z"
+    ///     }
+    /// </remarks>
+    /// <response code="200">Retourne la graine mise à jour</response>
+    /// <response code="400">L’ID dans l’URL ne correspond pas à celui du corps</response>
+    /// <response code="404">Aucune graine trouvée pour la mise à jour</response>
     [HttpPut("{id:long}")]
     public async Task<IActionResult> Update(long id, [FromBody] SeedDto seedDto)
     {
@@ -96,6 +162,18 @@ public class SeedController : ControllerBase
         return Ok(updatedSeed);
     }
 
+    /// <summary>
+    /// Supprime une graine existante.
+    /// </summary>
+    /// <param name="id">Identifiant unique de la graine à supprimer.</param>
+    /// <returns>Aucune donnée (204 No Content).</returns>
+    /// <remarks>
+    /// ## **Exemple de requête**
+    ///
+    ///     DELETE api/v1/Seed/8
+    /// </remarks>
+    /// <response code="204">Suppression réussie</response>
+    /// <response code="404">Aucune graine trouvée pour la suppression</response>
     [HttpDelete("{id:long}")]
     public async Task<IActionResult> Delete(long id)
     {
@@ -107,5 +185,4 @@ public class SeedController : ControllerBase
         }
         return NoContent();
     }
-
 }
