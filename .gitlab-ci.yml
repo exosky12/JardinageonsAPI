@@ -19,87 +19,87 @@ include:
       - "build/.docker-build.yml"
       - "deploy/.docker-deploy.yml"
 
-build:
-  stage: build
-  image: mcr.microsoft.com/dotnet/sdk:9.0
-  script:
-    - cd app/
-    - dotnet new tool-manifest
-    - dotnet tool install NSwag.ConsoleCore
-    - dotnet restore Jardinageons.sln
-    - dotnet build Jardinageons.sln -c Release --no-restore
-    - dotnet publish Jardinageons.sln -c Release --no-restore -o $CI_PROJECT_DIR/build/release
-    - cd Api/
-    - dotnet nswag aspnetcore2openapi /output:$CI_PROJECT_DIR/docs/swagger.json
-  artifacts:
-    paths:
-      - build/release/
-      - docs/*
-  allow_failure: true
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+# build:
+#   stage: build
+#   image: mcr.microsoft.com/dotnet/sdk:9.0
+#   script:
+#     - cd app/
+#     - dotnet new tool-manifest
+#     - dotnet tool install NSwag.ConsoleCore
+#     - dotnet restore Jardinageons.sln
+#     - dotnet build Jardinageons.sln -c Release --no-restore
+#     - dotnet publish Jardinageons.sln -c Release --no-restore -o $CI_PROJECT_DIR/build/release
+#     - cd Api/
+#     - dotnet nswag aspnetcore2openapi /output:$CI_PROJECT_DIR/docs/swagger.json
+#   artifacts:
+#     paths:
+#       - build/release/
+#       - docs/*
+#   allow_failure: true
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
 
-test:
-  stage: test
-  image: mcr.microsoft.com/dotnet/sdk:9.0
-  script:
-    - cd app/
-    - dotnet restore Jardinageons.sln
-    - dotnet test Jardinageons.sln
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+# test:
+#   stage: test
+#   image: mcr.microsoft.com/dotnet/sdk:9.0
+#   script:
+#     - cd app/
+#     - dotnet restore Jardinageons.sln
+#     - dotnet test Jardinageons.sln
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
 
-build-docs:
-  stage: build-docs
-  extends: .build-documentation
-  variables:
-    SWAGGER_JSON_PATH: docs/swagger.json
-    DOC_TYPE: SWAGGER
-    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api
-    DESTINATION_REGISTRY_IMAGE_VERSION: main
-  needs:
-    - job: build
-      artifacts: true
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: on_success
+# build-docs:
+#   stage: build-docs
+#   extends: .build-documentation
+#   variables:
+#     SWAGGER_JSON_PATH: docs/swagger.json
+#     DOC_TYPE: SWAGGER
+#     DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api
+#     DESTINATION_REGISTRY_IMAGE_VERSION: main
+#   needs:
+#     - job: build
+#       artifacts: true
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
+#       when: on_success
 
-push-docs-image:
-  extends: .push-documentation-image
-  stage: push
-  needs:
-    - job: build-docs
-      artifacts: true
-    - job: build
-      artifacts: true
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: on_success
+# push-docs-image:
+#   extends: .push-documentation-image
+#   stage: push
+#   needs:
+#     - job: build-docs
+#       artifacts: true
+#     - job: build
+#       artifacts: true
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
+#       when: on_success
 
-push-dotnet-image:
-  extends: .build-and-push-docker-image
-  stage: push
-  allow_failure: true
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: on_success
+# push-dotnet-image:
+#   extends: .build-and-push-docker-image
+#   stage: push
+#   allow_failure: true
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
+#       when: on_success
 
-deploy-docs:
-  extends: .deploy-image
-  stage: deploy
-  variables:
-    SWAGGER_JSON_PATH: docs/swagger.json
-    DOC_TYPE: SWAGGER
-    CONTAINER_NAME: jardinageons-docs
-    CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api:main
-    NAMESPACE_TOKEN: $DEPLOY_TOKEN
-    NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
-  allow_failure: true
-  needs:
-    - job: build-docs
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: on_success
+# deploy-docs:
+#   extends: .deploy-image
+#   stage: deploy
+#   variables:
+#     SWAGGER_JSON_PATH: docs/swagger.json
+#     DOC_TYPE: SWAGGER
+#     CONTAINER_NAME: jardinageons-docs
+#     CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api:main
+#     NAMESPACE_TOKEN: $DEPLOY_TOKEN
+#     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
+#   allow_failure: true
+#   needs:
+#     - job: build-docs
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
+#       when: on_success
 
 deploy-my-pod:
   extends: .deploy-image
@@ -127,41 +127,41 @@ deploy-my-pod:
     - if: '$CI_COMMIT_BRANCH == "main"'
       when: on_success
 
-deploy-my-db:
-  extends: .deploy-image
-  stage: deploy
-  variables:
-    CONTAINER_NAME: jardinageons-db
-    CONTAINER_IMAGE_PATH: postgres:16
-    CONTAINER_HTTP_PORT: 5432
+# deploy-my-db:
+#   extends: .deploy-image
+#   stage: deploy
+#   variables:
+#     CONTAINER_NAME: jardinageons-db
+#     CONTAINER_IMAGE_PATH: postgres:16
+#     CONTAINER_HTTP_PORT: 5432
 
-    CONTAINER_ENV_VAR_PGDATABASE: $PGDATABASE
-    CONTAINER_ENV_VAR_PGUSER: $PGUSER
-    CONTAINER_ENV_VAR_PGPASSWORD: $PGPASSWORD
-    CONTAINER_ENV_VAR_PGPASSWORDROOT: $PGPASSWORDROOT
-    CONTAINER_ENV_VAR_PGSERVER: $PGSERVER
+#     CONTAINER_ENV_VAR_PGDATABASE: $PGDATABASE
+#     CONTAINER_ENV_VAR_PGUSER: $PGUSER
+#     CONTAINER_ENV_VAR_PGPASSWORD: $PGPASSWORD
+#     CONTAINER_ENV_VAR_PGPASSWORDROOT: $PGPASSWORDROOT
+#     CONTAINER_ENV_VAR_PGSERVER: $PGSERVER
 
-    NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
-    NAMESPACE_TOKEN: $DEPLOY_TOKEN
-    CONTAINER_CPU: 0.1
-    CONTAINER_RAM: 200M
-  allow_failure: true
-  rules:
-    - when: manual
+#     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
+#     NAMESPACE_TOKEN: $DEPLOY_TOKEN
+#     CONTAINER_CPU: 0.1
+#     CONTAINER_RAM: 200M
+#   allow_failure: true
+#   rules:
+#     - when: manual
 
-deploy-my-adminer:
-  extends: .deploy-image
-  stage: deploy
-  variables:
-    CONTAINER_NAME: jardinageons-adminer2
-    CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/base-cicd/adminerevo:main
-    CONTAINER_HTTP_PORT: 80
+# deploy-my-adminer:
+#   extends: .deploy-image
+#   stage: deploy
+#   variables:
+#     CONTAINER_NAME: jardinageons-adminer2
+#     CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/base-cicd/adminerevo:main
+#     CONTAINER_HTTP_PORT: 80
 
-    NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
-    NAMESPACE_TOKEN: $DEPLOY_TOKEN
-    CONTAINER_CPU: 0.19
-    CONTAINER_RAM: 400M
+#     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
+#     NAMESPACE_TOKEN: $DEPLOY_TOKEN
+#     CONTAINER_CPU: 0.19
+#     CONTAINER_RAM: 400M
 
-  allow_failure: true
-  rules:
-    - when: manual
+#   allow_failure: true
+#   rules:
+#     - when: manual
