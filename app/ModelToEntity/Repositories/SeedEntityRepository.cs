@@ -30,15 +30,15 @@ public class SeedEntityRepository: ISeedRepository<SeedEntity>
         return Task.FromResult(seeds.Result.AsEnumerable());
     }
     
-    public async Task<SeedEntity?> Create(SeedEntity dto)
+    public async Task<SeedEntity?> Create(SeedEntity entity)
     {
-        var result = await _dbManager.Create(dto);
+        var result = await _dbManager.Create(entity);
         return result;
     }
 
-    public async Task<SeedEntity?> Update(SeedEntity dto)
+    public async Task<SeedEntity?> Update(SeedEntity entity)
     {
-        var result = await _dbManager.Update(dto);
+        var result = await _dbManager.Update(entity);
         return result;
     }
 
