@@ -115,12 +115,13 @@ deploy-my-pod:
     # CONTAINER_ENV_VAR_PGPASSWORD: $PGPASSWORD
     # CONTAINER_ENV_VAR_PGPASSWORDROOT: $PGPASSWORDROOT
     # CONTAINER_ENV_VAR_PGSERVER: $PGSERVER
-  script:
-    - echo "PGSERVER=$PGSERVER"
-    - echo "PGUSER=$PGUSER"
+  # script:
+  #   - echo "PGSERVER=$PGSERVER"
+  #   - echo "PGUSER=$PGUSER"
   allow_failure: true
-  needs:
-    - job: push-dotnet-image
+  #needs:
+  # - job: push-dotnet-image
+  when: manual
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
       when: on_success
