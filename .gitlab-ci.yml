@@ -150,7 +150,7 @@ deploy-my-adminer:
 
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
     NAMESPACE_TOKEN: $DEPLOY_TOKEN
-    CONTAINER_CPU: 0.2
+    CONTAINER_CPU: 0.19
     CONTAINER_RAM: 400M
 
   allow_failure: true
