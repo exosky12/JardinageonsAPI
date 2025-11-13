@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Contracts.Interfaces;
 using DTOs;
 using Entities;
 using Services.Extensions;
@@ -73,13 +74,3 @@ public class VegetableDtoRepository : IVegetableRepository<VegetableDto>
         return result;
     }
 }
-
-public interface IVegetableRepository<T>
-{
-    Task<IEnumerable<VegetableDto>> GetAll();
-    Task<VegetableDto?> GetById(long id);
-    Task<VegetableDto> Create(VegetableDto entity);
-    Task<VegetableDto> Update(VegetableDto entity);
-    Task<bool> Delete(long id);
-}
-

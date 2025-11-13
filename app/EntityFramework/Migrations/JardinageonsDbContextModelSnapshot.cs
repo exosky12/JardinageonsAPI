@@ -105,7 +105,7 @@ namespace EntityFramework.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("ExpiryDate")
+                    b.Property<DateTimeOffset>("ExpiryDate")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("GerminationTime")
@@ -121,7 +121,12 @@ namespace EntityFramework.Migrations
                     b.Property<int?>("VegetableId")
                         .HasColumnType("integer");
 
+                    b.Property<long?>("VegetableId1")
+                        .HasColumnType("bigint");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("VegetableId1");
 
                     b.ToTable("Seeds");
                 });
@@ -141,25 +146,34 @@ namespace EntityFramework.Migrations
                     b.Property<int>("GerminationTime")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime>("HarvestEnd")
+                    b.Property<DateTimeOffset>("HarvestEnd")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("HarvestStart")
+                    b.Property<DateTimeOffset>("HarvestStart")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("SowingEnd")
+                    b.Property<DateTimeOffset>("SowingEnd")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("SowingStart")
+                    b.Property<DateTimeOffset>("SowingStart")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
                     b.ToTable("Vegetables");
+                });
+
+            modelBuilder.Entity("Entities.SeedEntity", b =>
+                {
+                    b.HasOne("Entities.VegetableEntity", "Vegetable")
+                        .WithMany()
+                        .HasForeignKey("VegetableId1");
+
+                    b.Navigation("Vegetable");
                 });
 #pragma warning restore 612, 618
         }

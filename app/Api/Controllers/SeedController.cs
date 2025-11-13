@@ -10,12 +10,14 @@ namespace Api.Controllers;
 public class SeedController : ControllerBase
 {
     private readonly ISeedRepository<SeedDto> _repository;
+    private readonly IVegetableRepository<VegetableDto> _vegeRepo;
     private readonly ILogger<SeedController> _logger;
 
-    public SeedController(ILogger<SeedController> logger, ISeedRepository<SeedDto> repository)
+    public SeedController(ILogger<SeedController> logger, ISeedRepository<SeedDto> repository, IVegetableRepository<VegetableDto> vegeRepo)
     {
         _logger = logger;
         _repository = repository;
+        _vegeRepo = vegeRepo;
     }
 
     /// <summary>
@@ -111,7 +113,12 @@ public class SeedController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] SeedDto seedDto)
     {
-        seedDto.ExpiryDate = seedDto.ExpiryDate.ToUniversalTime();
+        seedDto.ExpiryDate = seedDto.ExpiryDate;
+        var vegetable = await _vegeRepo.GetById(seedDto.VegetableId ?? 0);
+        if (seedDto.VegetableId != null && vegetable == null)
+        {
+            return BadRequest("Le légume spécifié n'existe pas.");
+        }
         var createdSeed = await _repository.Create(seedDto);
         if (createdSeed == null)
         {
@@ -146,7 +153,13 @@ public class SeedController : ControllerBase
     [HttpPut("{id:long}")]
     public async Task<IActionResult> Update(long id, [FromBody] SeedDto seedDto)
     {
-        seedDto.ExpiryDate = seedDto.ExpiryDate.ToUniversalTime();
+        seedDto.ExpiryDate = seedDto.ExpiryDate;
+        var vegetable = await _vegeRepo.GetById(seedDto.VegetableId ?? 0);
+        if (seedDto.VegetableId != null && vegetable == null)
+        {
+            return BadRequest("Le légume spécifié n'existe pas.");
+        }
+
         if (id != seedDto.Id)
         {
             _logger.LogError("L'ID dans l'URL {id} ne correspond pas à l'ID dans le corps {seedDto.Id}.", id, seedDto.Id);

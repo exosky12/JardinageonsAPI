@@ -8,5 +8,8 @@ public class SeedEntity
     public int GerminationTime { get; set; }
     public string Description { get; set; } = string.Empty;
     public int? VegetableId { get; set; }
-    public DateTime ExpiryDate { get; set; }
+
+    public VegetableEntity? Vegetable { get; set; }
+    
+    public DateTimeOffset ExpiryDate { get; set; }
 }

@@ -8,11 +8,11 @@
         public int GerminationTime { get; set; }
         public string Description { get; set; } = string.Empty;
         public int? VegetableId { get; set; }
-        public DateTime ExpiryDate { get; set; } = DateTime.UtcNow;
+        public DateTimeOffset ExpiryDate { get; set; } = DateTimeOffset.UtcNow;
 
         public SeedModel() { }
 
-        public SeedModel(long id, string name, float quantity, int germinationTime, string description, int? vegetableId, DateTime expiryDate)
+        public SeedModel(long id, string name, float quantity, int germinationTime, string description, int? vegetableId, DateTimeOffset expiryDate)
         {
             Id = id;
             Name = name;

@@ -8,5 +8,5 @@ public class SeedDto
     public int GerminationTime { get; set; }
     public string Description { get; set; } = string.Empty;
     public int? VegetableId { get; set; }
-    public DateTime ExpiryDate { get; set; }
+    public DateTimeOffset ExpiryDate { get; set; }
 }

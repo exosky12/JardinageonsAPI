@@ -70,6 +70,7 @@ builder.Services.AddTransient<AdviceManager>();
 builder.Services.AddTransient<AdviceDtoRepository>();
 builder.Services.AddTransient<VegetableManager>();
 builder.Services.AddTransient<VegetableDtoRepository>();
+builder.Services.AddScoped<IVegetableRepository<VegetableDto>, VegetableDtoRepository>();
 builder.Services.AddScoped<ISeedRepository<SeedDto>, SeedDtoRepository>();
 
 var app = builder.Build();
