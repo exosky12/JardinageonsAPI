@@ -67,6 +67,7 @@ public class SeedController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] SeedDto seedDto)
     {
+        seedDto.ExpiryDate = seedDto.ExpiryDate.ToUniversalTime();
         var createdSeed = await _repository.Create(seedDto);
         if (createdSeed == null)
         {
@@ -79,6 +80,7 @@ public class SeedController : ControllerBase
     [HttpPut("{id:long}")]
     public async Task<IActionResult> Update(long id, [FromBody] SeedDto seedDto)
     {
+        seedDto.ExpiryDate = seedDto.ExpiryDate.ToUniversalTime();
         if (id != seedDto.Id)
         {
             _logger.LogError("L'ID dans l'URL {id} ne correspond pas à l'ID dans le corps {seedDto.Id}.", id, seedDto.Id);
