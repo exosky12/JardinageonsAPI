@@ -126,28 +126,27 @@ deploy-my-pod:
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
       when: on_success
-# deploy-my-db:
-#   extends: .deploy-image
-#   stage: deploy
-#   variables:
-#     CONTAINER_NAME: jardinageons-db
-#     CONTAINER_IMAGE_PATH: postgres:16
-#     CONTAINER_HTTP_PORT: 5432
+deploy-my-db:
+  extends: .deploy-image
+  stage: deploy
+  variables:
+    CONTAINER_NAME: jardinageons-db
+    CONTAINER_IMAGE_PATH: postgres:16
+    CONTAINER_HTTP_PORT: 5432
 
-#     CONTAINER_ENV_VAR_PGDATABASE: $PGDATABASE
-#     CONTAINER_ENV_VAR_PGUSER: $PGUSER
-#     CONTAINER_ENV_VAR_PGPASSWORD: $PGPASSWORD
-#     CONTAINER_ENV_VAR_PGPASSWORDROOT: $PGPASSWORDROOT
-#     CONTAINER_ENV_VAR_PGSERVER: $PGSERVER
+    CONTAINER_ENV_VAR_PGDATABASE: $PGDATABASE
+    CONTAINER_ENV_VAR_PGUSER: $PGUSER
+    CONTAINER_ENV_VAR_PGPASSWORD: $PGPASSWORD
+    CONTAINER_ENV_VAR_POSTGRES_PASSWORD: $PGPASSWORDROOT
+    CONTAINER_ENV_VAR_PGSERVER: $PGSERVER
 
-#     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
-#     NAMESPACE_TOKEN: $DEPLOY_TOKEN
-#     CONTAINER_CPU: 0.1
-#     CONTAINER_RAM: 200M
-#   allow_failure: true
-#   rules:
-#     - when: manual
-
+    NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
+    NAMESPACE_TOKEN: $DEPLOY_TOKEN
+    CONTAINER_CPU: 0.1
+    CONTAINER_RAM: 200M
+  allow_failure: true
+  when: manual
+  
 # deploy-my-adminer:
 #   extends: .deploy-image
 #   stage: deploy
