@@ -119,6 +119,8 @@ deploy-my-pod:
     - echo "PGSERVER=$PGSERVER"
     - echo "PGUSER=$PGUSER"
   allow_failure: true
+  rules:
+    - when: manual
   # needs:
   #   - job: push-dotnet-image
   # rules:
