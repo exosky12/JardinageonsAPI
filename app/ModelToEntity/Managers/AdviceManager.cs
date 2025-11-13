@@ -25,6 +25,38 @@ public class AdviceManager : IDisposable
             .Take(count)
             .ToListAsync();
     }
+    public async Task<AdviceEntity?> Create(AdviceEntity entity)
+    {
+        var result = await _context.Advices.AddAsync(entity);
+        await _context.SaveChangesAsync();
+        return result.Entity;
+    }
+    
+    public async Task<AdviceEntity?> Update(AdviceEntity entity)
+    {
+        var existingEntity = await _context.Advices.FindAsync(entity.Id);
+        if (existingEntity == null)
+        {
+            return null;
+        }
+
+        _context.Entry(existingEntity).CurrentValues.SetValues(entity);
+        await _context.SaveChangesAsync();
+        return existingEntity;
+    }
+    
+    public async Task<bool> Delete(long id)
+    {
+        var entity = await _context.Advices.FindAsync(id);
+        if (entity == null)
+        {
+            return false;
+        }
+
+        _context.Advices.Remove(entity);
+        await _context.SaveChangesAsync();
+        return true;
+    }
 
     public void Dispose()
     {

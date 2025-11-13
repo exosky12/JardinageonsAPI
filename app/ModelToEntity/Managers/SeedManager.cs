@@ -5,6 +5,7 @@ using Shared.Enums;
 
 namespace ModelToEntity.Managers;
 
+// public class SeedManager : ISeedRepository<SeedEntity>, IDisposable 
 public class SeedManager : IDisposable 
 {
     private readonly JardinageonsDbContext _context;
@@ -24,6 +25,39 @@ public class SeedManager : IDisposable
         return await query.Skip(index * count)
             .Take(count)
             .ToListAsync();
+    }
+    
+    public async Task<SeedEntity?> Create(SeedEntity entity)
+    {
+        var result = await _context.Seeds.AddAsync(entity);
+        await _context.SaveChangesAsync();
+        return result.Entity;
+    }
+    
+    public async Task<SeedEntity?> Update(SeedEntity entity)
+    {
+        var existingEntity = await _context.Seeds.FindAsync(entity.Id);
+        if (existingEntity == null)
+        {
+            return null;
+        }
+
+        _context.Entry(existingEntity).CurrentValues.SetValues(entity);
+        await _context.SaveChangesAsync();
+        return existingEntity;
+    }
+    
+    public async Task<bool> Delete(long id)
+    {
+        var entity = await _context.Seeds.FindAsync(id);
+        if (entity == null)
+        {
+            return false;
+        }
+
+        _context.Seeds.Remove(entity);
+        await _context.SaveChangesAsync();
+        return true;
     }
 
     public void Dispose()

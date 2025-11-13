@@ -46,3 +46,5 @@ App_Data/Logs/
 *.db-shm
 *.db-wal
 *.db*
+*.env
+*.env.local

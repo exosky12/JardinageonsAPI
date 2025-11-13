@@ -25,6 +25,39 @@ public class GardenManager : IDisposable
             .Take(count)
             .ToListAsync();
     }
+    
+    public async Task<GardenEntity?> Create(GardenEntity entity)
+    {
+        var result = await _context.Gardens.AddAsync(entity);
+        await _context.SaveChangesAsync();
+        return result.Entity;
+    }
+    
+    public async Task<GardenEntity?> Update(GardenEntity entity)
+    {
+        var existingEntity = await _context.Gardens.FindAsync(entity.Id);
+        if (existingEntity == null)
+        {
+            return null;
+        }
+
+        _context.Entry(existingEntity).CurrentValues.SetValues(entity);
+        await _context.SaveChangesAsync();
+        return existingEntity;
+    }
+    
+    public async Task<bool> Delete(long id)
+    {
+        var entity = await _context.Gardens.FindAsync(id);
+        if (entity == null)
+        {
+            return false;
+        }
+
+        _context.Gardens.Remove(entity);
+        await _context.SaveChangesAsync();
+        return true;
+    }
 
     public void Dispose()
     {

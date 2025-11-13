@@ -31,17 +31,33 @@ namespace Services.Extensions
             => models.Select(m => m.ToEntity());
 
 
-        public static AdviceDto ToDTO(this AdviceModel model)
+        public static AdviceDto ToDto(this AdviceModel model)
             => new AdviceDto
             {
                 Id = model.Id,
 				Month = model.Month,
 				Titre = model.Titre,
 				Advice = model.Advice
-                
+            };
+        
+        public static AdviceDto ToDto(this AdviceEntity entity)
+            => new AdviceDto()
+            {
+                Id = entity.Id,
+                Month = entity.Month,
+                Titre = entity.Titre,
+                Advice = entity.Advice
+            };
+        public static AdviceEntity ToEntity(this AdviceDto dto)
+            => new AdviceEntity()
+            {
+                Id = dto.Id,
+                Month = dto.Month,
+                Titre = dto.Titre,
+                Advice = dto.Advice
             };
 
         public static IEnumerable<AdviceDto> ToDTOs(this IEnumerable<AdviceModel> models)
-            => models.Select(m => m.ToDTO());
+            => models.Select(m => m.ToDto());
     }
 }

@@ -36,6 +36,22 @@ namespace Services.Extensions
                 Name = model.Name,
                 Canvas_JSON = model.Canvas_JSON
             };
+        
+        public static GardenEntity ToEntity(this GardenDto dto)
+            => new GardenEntity()
+            {
+                Id = dto.Id,
+                Name = dto.Name,
+                Canvas_JSON = dto.Canvas_JSON
+            };
+        
+        public static GardenDto ToDto(this GardenEntity entity)
+            => new GardenDto()
+            {
+                Id = entity.Id,
+                Name = entity.Name,
+                Canvas_JSON = entity.Canvas_JSON
+            };
 
         public static IEnumerable<GardenDto> ToDTOs(this IEnumerable<GardenModel> models)
             => models.Select(m => m.ToDTO());

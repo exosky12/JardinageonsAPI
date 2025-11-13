@@ -3,6 +3,7 @@ using Contracts.Interfaces;
 using DTOs;
 using ModelToEntity.Managers;
 using Shared.Enums;
+using Services.Extensions;
 public class GardenDtoRepository: IGardenRepository<GardenDto>
 {
     
@@ -38,5 +39,23 @@ public class GardenDtoRepository: IGardenRepository<GardenDto>
 
 		}));
                 
+    }
+
+    public async Task<GardenDto?> Create(GardenDto dto)
+    {
+	    var result = await _dbManager.Create(dto.ToEntity());
+	    return result?.ToDto();
+    }
+
+    public async Task<GardenDto?> Update(GardenDto dto)
+    {
+	    var result = await _dbManager.Update(dto.ToEntity());
+	    return result?.ToDto();
+    }
+
+    public async Task<bool> Delete(long id)
+    {
+	    var result = await _dbManager.Delete(id);
+	    return result;
     }
 }

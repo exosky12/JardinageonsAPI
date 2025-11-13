@@ -3,6 +3,7 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using Stub;
 
 #nullable disable
@@ -15,7 +16,37 @@ namespace Stub.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "9.0.10");
+            modelBuilder
+                .HasAnnotation("ProductVersion", "9.0.10")
+                .HasAnnotation("Relational:MaxIdentifierLength", 63);
+
+            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+            modelBuilder.Entity("Entities.HarvestEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("HarvestTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("VegetableId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Harvests");
+                });
 
             modelBuilder.Entity("Entities.AdviceEntity", b =>
                 {
@@ -93,27 +124,29 @@ namespace Stub.Migrations
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("ExpiryDate")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("Germinationtime")
-                        .HasColumnType("INTEGER");
+                    b.Property<int>("GerminationTime")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<float>("Quantity")
-                        .HasColumnType("REAL");
+                        .HasColumnType("real");
 
                     b.Property<int?>("VegetableId")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -124,8 +157,8 @@ namespace Stub.Migrations
                         {
                             Id = 1L,
                             Description = "A juicy red tomato seed.",
-                            ExpiryDate = new DateTime(2027, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Germinationtime = 7,
+                            ExpiryDate = new DateTime(2025, 11, 5, 10, 41, 32, 0, DateTimeKind.Utc),
+                            GerminationTime = 7,
                             Name = "Tomato",
                             Quantity = 10f
                         },
@@ -133,10 +166,70 @@ namespace Stub.Migrations
                         {
                             Id = 2L,
                             Description = "A crunchy orange carrot seed.",
-                            ExpiryDate = new DateTime(2027, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Germinationtime = 10,
+                            ExpiryDate = new DateTime(2025, 11, 5, 10, 41, 32, 0, DateTimeKind.Utc),
+                            GerminationTime = 10,
                             Name = "Carrot",
                             Quantity = 15f
+                        });
+                });
+
+            modelBuilder.Entity("Entities.VegetableEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("GerminationTime")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("HarvestEnd")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("HarvestStart")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("SowingEnd")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("SowingStart")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("VegetableEntity");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Description = "A juicy red tomato.",
+                            GerminationTime = 7,
+                            HarvestEnd = new DateTime(2025, 9, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HarvestStart = new DateTime(2025, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Tomato",
+                            SowingEnd = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SowingStart = new DateTime(2025, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Description = "A crunchy orange carrot.",
+                            GerminationTime = 10,
+                            HarvestEnd = new DateTime(2025, 9, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HarvestStart = new DateTime(2025, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Carrot",
+                            SowingEnd = new DateTime(2025, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SowingStart = new DateTime(2025, 2, 15, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
 #pragma warning restore 612, 618

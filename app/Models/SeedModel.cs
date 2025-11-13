@@ -8,7 +8,7 @@
         public int GerminationTime { get; set; }
         public string Description { get; set; } = string.Empty;
         public int? VegetableId { get; set; }
-        public DateTime ExpiryDate { get; set; }
+        public DateTime ExpiryDate { get; set; } = DateTime.UtcNow;
 
         public SeedModel() { }
 
