@@ -119,11 +119,11 @@ deploy-my-pod:
     - echo "PGSERVER=$PGSERVER"
     - echo "PGUSER=$PGUSER"
   allow_failure: true
-  needs:
-    - job: push-dotnet-image
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: on_success
+  # needs:
+  #   - job: push-dotnet-image
+  # rules:
+  #   - if: '$CI_COMMIT_BRANCH == "main"'
+  #     when: on_success
 
 deploy-my-db:
   extends: .deploy-image
