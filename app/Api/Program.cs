@@ -18,7 +18,7 @@ var builder = WebApplication.CreateBuilder(args);
 var dbUser = Environment.GetEnvironmentVariable("PGUSER");
 var dbPassword = Environment.GetEnvironmentVariable("PGPASSWORD");
 var dbName = Environment.GetEnvironmentVariable("PGDATABASE");
-var dbServer = Environment.GetEnvironmentVariable("POSTGRES_SERVER");
+var dbServer = Environment.GetEnvironmentVariable("PGSERVER");
 
 var connectionString = $"Host={dbServer};Database={dbName};Username={dbUser};Password={dbPassword}";
 
