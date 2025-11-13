@@ -11,12 +11,14 @@ using Stub;
 using ModelToEntity.Managers;
 using ModelToDto.Repositories;
 
-//var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
-
 var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetLogger("nlog.config");
 
 var builder = WebApplication.CreateBuilder(args);
 
+if (builder.Environment.IsDevelopment())
+{
+    Env.Load(Path.Combine(AppContext.BaseDirectory, "../../../../../.env"));
+}
 
 var dbUser = Environment.GetEnvironmentVariable("PGUSER");
 var dbPassword = Environment.GetEnvironmentVariable("PGPASSWORD");
@@ -28,7 +30,6 @@ var connectionString = $"Host={dbServer};Database={dbName};Username={dbUser};Pas
 builder.Services.AddDbContext<JardinageonsDbContext>(options =>
     options.UseNpgsql(connectionString)
 );
-
 
 builder.Logging.ClearProviders();
 builder.Host.UseNLog();
@@ -59,6 +60,7 @@ builder.Services.AddOpenApiDocument(options =>
 });
 builder.Services.AddOpenApi();
 
+// Services
 builder.Services.AddDbContext<JardinageonsDbContext, StubbedContext>();
 builder.Services.AddTransient<SeedManager>();
 builder.Services.AddTransient<SeedDtoRepository>();
@@ -66,13 +68,8 @@ builder.Services.AddTransient<GardenManager>();
 builder.Services.AddTransient<GardenDtoRepository>();
 builder.Services.AddTransient<AdviceManager>();
 builder.Services.AddTransient<AdviceDtoRepository>();
-
-builder.Services.AddTransient<SeedManager>();
 builder.Services.AddTransient<VegetableManager>();
-builder.Services.AddTransient<SeedDtoRepository>();
 builder.Services.AddTransient<VegetableDtoRepository>();
-
-builder.Services.AddScoped<SeedManager>();
 builder.Services.AddScoped<ISeedRepository<SeedDto>, SeedDtoRepository>();
 
 var app = builder.Build();
@@ -81,7 +78,6 @@ using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<JardinageonsDbContext>();
 }
-
 
 if (app.Environment.IsDevelopment())
 {

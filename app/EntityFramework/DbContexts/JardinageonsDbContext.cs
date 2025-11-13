@@ -27,10 +27,12 @@ namespace EntityFramework.DbContexts
         {
             if (!options.IsConfigured)
             {
-                var dbUser = Environment.GetEnvironmentVariable("POSTGRES_USER");
-                var dbPassword = Environment.GetEnvironmentVariable("POSTGRES_PASSWORD");
-                var dbName = Environment.GetEnvironmentVariable("POSTGRES_DB");
-                var dbServer = Environment.GetEnvironmentVariable("POSTGRES_SERVER");
+                Env.Load(Path.Combine(AppContext.BaseDirectory, "../../../../../.env"));
+
+                var dbUser = Environment.GetEnvironmentVariable("PGUSER");
+                var dbPassword = Environment.GetEnvironmentVariable("PGPASSWORD");
+                var dbName = Environment.GetEnvironmentVariable("PGDATABASE");
+                var dbServer = Environment.GetEnvironmentVariable("PGSERVER");
 
                 var connectionString = $"Host={dbServer};Database={dbName};Username={dbUser};Password={dbPassword}";
 
