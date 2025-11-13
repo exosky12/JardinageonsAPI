@@ -18,26 +18,26 @@ public class SeedDtoRepository: ISeedRepository<SeedDto>
     public async Task<SeedDto?> GetById(long id)
     {
         var test = await _dbManager.GetById(id);
-        return test?.ToDto();
+        return test?.ToModel().ToDto();
     }
 
     public Task<IEnumerable<SeedDto>> GetAll(OrderingCriteria criterium = OrderingCriteria.None, int index = 0,
         int count = 10)
     {
         var seeds =  _dbManager.GetAll(criterium, index, count);
-        return Task.FromResult(seeds.Result.Select(seed => seed.ToDto()));
+        return Task.FromResult(seeds.Result.Select(seed => seed.ToModel().ToDto()));
     }
     
     public async Task<SeedDto?> Create(SeedDto dto)
     {
-        var result = await _dbManager.Create(dto.ToEntity());
-        return result?.ToDto();
+        var result = await _dbManager.Create(dto.ToModel().ToEntity());
+        return result?.ToModel().ToDto();
     }
 
     public async Task<SeedDto?> Update(SeedDto dto)
     {
-        var result = await _dbManager.Update(dto.ToEntity());
-        return result?.ToDto();
+        var result = await _dbManager.Update(dto.ToModel().ToEntity());
+        return result?.ToModel().ToDto();
     }
 
     public async Task<bool> Delete(long id)
