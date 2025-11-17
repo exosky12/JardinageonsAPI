@@ -1,67 +1,62 @@
+using System.Linq.Expressions;
+using Contracts.Interfaces;
 using Entities;
-using EntityFramework.DbContexts;
-using Microsoft.EntityFrameworkCore;
-using Shared.Enums;
+using Models;
+using Services.Extensions;
 
 namespace ModelToEntity.Managers;
 
-// public class SeedManager : ISeedRepository<SeedEntity>, IDisposable 
-public class SeedManager : IDisposable 
+public class SeedManager : ISeedRepository<SeedModel>
 {
-    private readonly JardinageonsDbContext _context;
-
-    public SeedManager(JardinageonsDbContext context)
-    {
-        _context = context;
-        _context.Database.EnsureCreated();
-    }
-
-    public async Task<SeedEntity?> GetById(long id)
-        => await _context.Seeds.FindAsync(id);
-
-    public async Task<IEnumerable<SeedEntity>> GetAll(OrderingCriteria criterium = OrderingCriteria.None, int index = 0, int count = 10)
-    {
-        IQueryable<SeedEntity> query = _context.Seeds;
-        return await query.Skip(index * count)
-            .Take(count)
-            .ToListAsync();
-    }
     
-    public async Task<SeedEntity?> Create(SeedEntity entity)
+    private ISeedRepository<SeedEntity> _repository;
+
+    public SeedManager(ISeedRepository<SeedEntity> repo)
     {
-        var result = await _context.Seeds.AddAsync(entity);
-        await _context.SaveChangesAsync();
-        return result.Entity;
+        if(repo == null)
+            throw new ArgumentNullException($"The repository can't be null to construct a {this.GetType()}");
+        _repository = repo;
     }
-    
-    public async Task<SeedEntity?> Update(SeedEntity entity)
+
+    public async Task<SeedModel?> GetById(object id)
     {
-        var existingEntity = await _context.Seeds.FindAsync(entity.Id);
-        if (existingEntity == null)
+        return (await _repository.GetById(id))?.ToModel();
+    }
+
+    public async Task<IEnumerable<SeedModel?>> GetAll(
+        Expression<Func<SeedModel, bool>>? filter = null,
+        int index = 0,
+        int count = 10,
+        params string[] includeProperties)
+    {
+        var entities = await _repository.GetAll(null, index, count, includeProperties);
+
+        var models = entities.ToModels();
+
+        if (filter != null)
         {
-            return null;
+            models = models.AsQueryable().Where(filter);
         }
 
-        _context.Entry(existingEntity).CurrentValues.SetValues(entity);
-        await _context.SaveChangesAsync();
-        return existingEntity;
+        return models;
+    }
+
+    
+    public async Task<SeedModel?> Create(SeedModel item)
+    {
+        return (await _repository.Create(item.ToEntity()))?.ToModel();
+    }
+
+
+    public async Task<SeedModel?> Update(object id, SeedModel item)
+    {
+        return (await _repository.Update(id, item.ToEntity()))?.ToModel();
+    }
+
+    
+    public async Task<bool> Delete(object id)
+    {
+        return (await _repository.Delete(id));
     }
     
-    public async Task<bool> Delete(long id)
-    {
-        var entity = await _context.Seeds.FindAsync(id);
-        if (entity == null)
-        {
-            return false;
-        }
-
-        _context.Seeds.Remove(entity);
-        await _context.SaveChangesAsync();
-        return true;
-    }
-
-    public void Dispose()
-    {
-        _context.Dispose();
-    }
 }

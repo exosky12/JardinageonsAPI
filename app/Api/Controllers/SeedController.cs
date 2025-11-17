@@ -10,14 +10,15 @@ namespace Api.Controllers;
 public class SeedController : ControllerBase
 {
     private readonly ISeedRepository<SeedDto> _repository;
-    private readonly IVegetableRepository<VegetableDto> _vegeRepo;
+    // private readonly IVegetableRepository<VegetableDto> _vegeRepo;
     private readonly ILogger<SeedController> _logger;
 
-    public SeedController(ILogger<SeedController> logger, ISeedRepository<SeedDto> repository, IVegetableRepository<VegetableDto> vegeRepo)
+     // IVegetableRepository<VegetableDto> vegeRepo
+    public SeedController(ILogger<SeedController> logger, ISeedRepository<SeedDto> repository)
     {
         _logger = logger;
         _repository = repository;
-        _vegeRepo = vegeRepo;
+        // _vegeRepo = vegeRepo;
     }
 
     /// <summary>
@@ -114,17 +115,17 @@ public class SeedController : ControllerBase
     public async Task<IActionResult> Create([FromBody] SeedDto seedDto)
     {
         seedDto.ExpiryDate = seedDto.ExpiryDate;
-        var vegetable = await _vegeRepo.GetById(seedDto.VegetableId ?? 0);
-        if (seedDto.VegetableId != null && vegetable == null)
-        {
-            return BadRequest("Le légume spécifié n'existe pas.");
-        }
+        // var vegetable = await _vegeRepo.GetById(seedDto.VegetableId ?? 0);
+        // if (seedDto.VegetableId != null && vegetable == null)
+        // {
+        //     return BadRequest("Le légume spécifié n'existe pas.");
+        // }
         var createdSeed = await _repository.Create(seedDto);
-        if (createdSeed == null)
-        {
-            _logger.LogError("Erreur lors de la création de la graine {seedDto}.", seedDto);
-            return BadRequest("Erreur lors de la création de la graine.");
-        }
+        // if (createdSeed == null)
+        // {
+        //     _logger.LogError("Erreur lors de la création de la graine {seedDto}.", seedDto);
+        //     return BadRequest("Erreur lors de la création de la graine.");
+        // }
         return CreatedAtAction(nameof(GetById), new { id = createdSeed.Id }, createdSeed);
     }
 
@@ -154,11 +155,11 @@ public class SeedController : ControllerBase
     public async Task<IActionResult> Update(long id, [FromBody] SeedDto seedDto)
     {
         seedDto.ExpiryDate = seedDto.ExpiryDate;
-        var vegetable = await _vegeRepo.GetById(seedDto.VegetableId ?? 0);
-        if (seedDto.VegetableId != null && vegetable == null)
-        {
-            return BadRequest("Le légume spécifié n'existe pas.");
-        }
+        // var vegetable = await _vegeRepo.GetById(seedDto.VegetableId ?? 0);
+        // if (seedDto.VegetableId != null && vegetable == null)
+        // {
+        //     return BadRequest("Le légume spécifié n'existe pas.");
+        // }
 
         if (id != seedDto.Id)
         {
@@ -166,7 +167,7 @@ public class SeedController : ControllerBase
             return BadRequest("L'ID dans l'URL ne correspond pas à l'ID dans le corps.");
         }
 
-        var updatedSeed = await _repository.Update(seedDto);
+        var updatedSeed = await _repository.Update(id, seedDto);
         if (updatedSeed == null)
         {
             _logger.LogError("Erreur lors de la mise à jour de la graine {seedDto}.", seedDto);

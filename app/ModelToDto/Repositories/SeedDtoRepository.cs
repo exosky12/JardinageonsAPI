@@ -1,48 +1,56 @@
+using System.Linq.Expressions;
+using Contracts.Interfaces;
+using DTOs;
+using Entities;
 using Services.Extensions;
 
 namespace ModelToDto.Repositories;
-using Contracts.Interfaces;
-using DTOs;
-using ModelToEntity.Managers;
-using Services.Extensions;
-using Shared.Enums;
-public class SeedDtoRepository: ISeedRepository<SeedDto>
+
+public class SeedDtoRepository : ISeedRepository<SeedDto>
 {
-    private SeedManager _dbManager { get; set; }
-
-    public SeedDtoRepository(SeedManager dbManager)
-    {
-        _dbManager = dbManager;
-    }
-
-    public async Task<SeedDto?> GetById(long id)
-    {
-        var test = await _dbManager.GetById(id);
-        return test?.ToModel().ToDto();
-    }
-
-    public Task<IEnumerable<SeedDto>> GetAll(OrderingCriteria criterium = OrderingCriteria.None, int index = 0,
-        int count = 10)
-    {
-        var seeds =  _dbManager.GetAll(criterium, index, count);
-        return Task.FromResult(seeds.Result.Select(seed => seed.ToModel().ToDto()));
-    }
+    private ISeedRepository<SeedEntity> _repository { get; set; }
     
-    public async Task<SeedDto?> Create(SeedDto dto)
+    public SeedDtoRepository(ISeedRepository<SeedEntity> repository)
     {
-        var result = await _dbManager.Create(dto.ToModel().ToEntity());
-        return result?.ToModel().ToDto();
+        _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
 
-    public async Task<SeedDto?> Update(SeedDto dto)
+
+    public async Task<SeedDto?> GetById(object id)
     {
-        var result = await _dbManager.Update(dto.ToModel().ToEntity());
-        return result?.ToModel().ToDto();
+        return (await _repository.GetById(id))?.ToDto();
     }
 
-    public async Task<bool> Delete(long id)
+    public async Task<IEnumerable<SeedDto?>> GetAll(
+        Expression<Func<SeedDto, bool>>? filter = null,
+        int index = 0,
+        int count = 10,
+        params string[] includeProperties)
     {
-        var result = await _dbManager.Delete(id);
-        return result;
+        var entities = await _repository.GetAll(null, index, count, includeProperties);
+
+        var dtos = entities.ToDtos();
+
+        if (filter != null)
+        {
+            dtos = dtos.AsQueryable().Where(filter);
+        }
+
+        return dtos;
+    }
+
+    public async Task<SeedDto?> Create(SeedDto item)
+    {
+        return (await _repository.Create(item.ToEntity()))?.ToDto();
+    }
+
+    public async Task<SeedDto?> Update(object id, SeedDto item)
+    {
+        return (await _repository.Update(id, item.ToEntity()))?.ToDto();
+    }
+
+    public async Task<bool> Delete(object id)
+    {
+        return (await _repository.Delete(id));
     }
 }

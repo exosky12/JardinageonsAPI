@@ -64,7 +64,7 @@ public class VegetableController : ControllerBase
             _logger.LogError("L'ID du légume ne correspond pas à l'ID dans le corps de la requête.");
             return BadRequest("L'ID du légume ne correspond pas à l'ID dans le corps de la requête.");
         }
-        var updatedVegetable = await _repository.Update(vegetableDto);
+        var updatedVegetable = await _repository.Update(vegetableDto.Id ,vegetableDto);
         if (updatedVegetable == null)
         {
             _logger.LogError($"Erreur lors de la mise à jour du légume avec l'ID {id}.");

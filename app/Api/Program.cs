@@ -4,12 +4,14 @@ using Microsoft.EntityFrameworkCore;
 using Services.Managers;
 using DotNetEnv;
 using DTOs;
+using Entities;
 using NLog;
 using NLog.Web;
 using NSwag;
 using Stub;
 using ModelToEntity.Managers;
 using ModelToDto.Repositories;
+using Services;
 
 var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetLogger("nlog.config");
 
@@ -61,17 +63,16 @@ builder.Services.AddOpenApiDocument(options =>
 builder.Services.AddOpenApi();
 
 // Services
-builder.Services.AddDbContext<JardinageonsDbContext, StubbedContext>();
-builder.Services.AddTransient<SeedManager>();
-builder.Services.AddTransient<SeedDtoRepository>();
-builder.Services.AddTransient<GardenManager>();
-builder.Services.AddTransient<GardenDtoRepository>();
-builder.Services.AddTransient<AdviceManager>();
-builder.Services.AddTransient<AdviceDtoRepository>();
-builder.Services.AddTransient<VegetableManager>();
-builder.Services.AddTransient<VegetableDtoRepository>();
-builder.Services.AddScoped<IVegetableRepository<VegetableDto>, VegetableDtoRepository>();
+// builder.Services.AddTransient<GardenManager>();
+// builder.Services.AddTransient<GardenDtoRepository>();
+// builder.Services.AddTransient<AdviceManager>();
+// builder.Services.AddTransient<AdviceDtoRepository>();
+// builder.Services.AddTransient<VegetableManager>();
+// builder.Services.AddTransient<VegetableDtoRepository>();
+// builder.Services.AddScoped<IVegetableRepository<VegetableDto>, VegetableDtoRepository>();
 builder.Services.AddScoped<ISeedRepository<SeedDto>, SeedDtoRepository>();
+builder.Services.AddScoped<ISeedRepository<SeedEntity>, SeedRepository>();
+
 
 var app = builder.Build();
 

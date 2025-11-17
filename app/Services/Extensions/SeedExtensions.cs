@@ -29,10 +29,7 @@ namespace Services.Extensions
                 VegetableId = dto.VegetableId,
                 ExpiryDate = dto.ExpiryDate
             };
-
-        public static IEnumerable<SeedModel> ToModels(this IEnumerable<SeedEntity> entities)
-            => entities.Select(e => e.ToModel());
-
+        
         public static SeedEntity ToEntity(this SeedModel model)
             => new SeedEntity
             {
@@ -45,6 +42,14 @@ namespace Services.Extensions
                 ExpiryDate = model.ExpiryDate
             };
         
+
+        public static IEnumerable<SeedModel> ToModels(this IEnumerable<SeedEntity?> entities)
+        {
+            return entities
+                .Where(e => e != null)
+                .Select(e => e!.ToModel());
+        }
+
         public static SeedEntity ToEntity(this SeedDto dto)
             => new SeedEntity
             {
@@ -86,7 +91,12 @@ namespace Services.Extensions
                 ExpiryDate = entity.ExpiryDate
             };
 
-        public static IEnumerable<SeedDto> ToDtos(this IEnumerable<SeedEntity> entities)
-            => entities.Select(m => m.ToDto());
+        public static IEnumerable<SeedDto> ToDtos(this IEnumerable<SeedEntity?> entities)
+        {
+            return entities
+                .Where(e => e != null)
+                .Select(e => e!.ToDto());
+        }
+
     }
 }
