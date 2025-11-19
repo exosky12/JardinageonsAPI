@@ -11,6 +11,7 @@ using NSwag;
 using Stub;
 using ModelToEntity.Managers;
 using ModelToDto.Repositories;
+using ModelToEntity.Repositories;
 using Services;
 
 var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetLogger("nlog.config");
@@ -70,8 +71,8 @@ builder.Services.AddOpenApi();
 // builder.Services.AddTransient<VegetableManager>();
 // builder.Services.AddTransient<VegetableDtoRepository>();
 // builder.Services.AddScoped<IVegetableRepository<VegetableDto>, VegetableDtoRepository>();
-builder.Services.AddScoped<ISeedRepository<SeedDto>, SeedDtoRepository>();
-builder.Services.AddScoped<ISeedRepository<SeedEntity>, SeedRepository>();
+builder.Services.AddScoped<ISeedRepository<SeedDto>, SeedService>();
+builder.Services.AddScoped<ISeedRepository<SeedEntity>, SeedDbManager>();
 
 
 var app = builder.Build();

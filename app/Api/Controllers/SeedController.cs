@@ -9,15 +9,15 @@ namespace Api.Controllers;
 [Produces("application/json")]
 public class SeedController : ControllerBase
 {
-    private readonly ISeedRepository<SeedDto> _repository;
-    // private readonly IVegetableRepository<VegetableDto> _vegeRepo;
+    private readonly ISeedRepository<SeedDto> _service;
+    // private readonly IVegetableservice<VegetableDto> _vegeRepo;
     private readonly ILogger<SeedController> _logger;
 
-     // IVegetableRepository<VegetableDto> vegeRepo
-    public SeedController(ILogger<SeedController> logger, ISeedRepository<SeedDto> repository)
+     // IVegetableservice<VegetableDto> vegeRepo
+    public SeedController(ILogger<SeedController> logger, ISeedRepository<SeedDto> service)
     {
         _logger = logger;
-        _repository = repository;
+        _service = service;
         // _vegeRepo = vegeRepo;
     }
 
@@ -44,7 +44,7 @@ public class SeedController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        var seeds = await _repository.GetAll();
+        var seeds = await _service.GetAll();
         if (seeds == null || !seeds.Any())
         {
             _logger.LogError("Aucune graine trouvée dans la base de données.");
@@ -79,7 +79,7 @@ public class SeedController : ControllerBase
     [HttpGet("{id:long}")]
     public async Task<IActionResult> GetById(long id)
     {
-        var seed = await _repository.GetById(id);
+        var seed = await _service.GetById(id);
         if (seed == null)
         {
             _logger.LogError("Aucune graine avec l'id {id} trouvée dans la base de données.", id);
@@ -120,7 +120,7 @@ public class SeedController : ControllerBase
         // {
         //     return BadRequest("Le légume spécifié n'existe pas.");
         // }
-        var createdSeed = await _repository.Create(seedDto);
+        var createdSeed = await _service.Create(seedDto);
         // if (createdSeed == null)
         // {
         //     _logger.LogError("Erreur lors de la création de la graine {seedDto}.", seedDto);
@@ -167,7 +167,7 @@ public class SeedController : ControllerBase
             return BadRequest("L'ID dans l'URL ne correspond pas à l'ID dans le corps.");
         }
 
-        var updatedSeed = await _repository.Update(id, seedDto);
+        var updatedSeed = await _service.Update(id, seedDto);
         if (updatedSeed == null)
         {
             _logger.LogError("Erreur lors de la mise à jour de la graine {seedDto}.", seedDto);
@@ -191,7 +191,7 @@ public class SeedController : ControllerBase
     [HttpDelete("{id:long}")]
     public async Task<IActionResult> Delete(long id)
     {
-        var deleted = await _repository.Delete(id);
+        var deleted = await _service.Delete(id);
         if (!deleted)
         {
             _logger.LogError("Erreur lors de la suppression de la graine avec l'id {id}.", id);

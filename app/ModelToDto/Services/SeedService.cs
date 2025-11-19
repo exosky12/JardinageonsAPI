@@ -6,11 +6,11 @@ using Services.Extensions;
 
 namespace ModelToDto.Repositories;
 
-public class SeedDtoRepository : ISeedRepository<SeedDto>
+public class SeedService : ISeedRepository<SeedDto>
 {
     private ISeedRepository<SeedEntity> _repository { get; set; }
     
-    public SeedDtoRepository(ISeedRepository<SeedEntity> repository)
+    public SeedService(ISeedRepository<SeedEntity> repository)
     {
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
