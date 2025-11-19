@@ -1,20 +1,16 @@
 using Contracts.Interfaces;
-using EntityFramework.DbContexts;
-using Microsoft.EntityFrameworkCore;
-using Services.Managers;
 using DotNetEnv;
 using DTOs;
 using Entities;
+using EntityFramework.DbContexts;
+using Microsoft.EntityFrameworkCore;
+using ModelToDto.Repositories;
+using ModelToEntity.Repositories;
 using NLog;
 using NLog.Web;
 using NSwag;
-using Stub;
-using ModelToEntity.Managers;
-using ModelToDto.Repositories;
-using ModelToEntity.Repositories;
-using Services;
 
-var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetLogger("nlog.config");
+var logger = LogManager.Setup().LoadConfigurationFromAppSettings().GetLogger("nlog.config");
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -42,18 +38,18 @@ builder.Services.AddOpenApiDocument(options =>
 {
     options.PostProcess = document =>
     {
-        document.Info = new NSwag.OpenApiInfo
+        document.Info = new OpenApiInfo
         {
             Version = "v1",
             Title = "My API Title",
             Description = "My API Description",
             TermsOfService = "https://terms.of.service.fr/",
-            Contact = new NSwag.OpenApiContact
+            Contact = new OpenApiContact
             {
                 Name = "Code Lord",
                 Url = "https://code.lord.fr"
             },
-            License = new NSwag.OpenApiLicense
+            License = new OpenApiLicense
             {
                 Name = "Code Lord",
                 Url = "https://license.fr"
@@ -71,15 +67,19 @@ builder.Services.AddOpenApi();
 // builder.Services.AddTransient<VegetableManager>();
 // builder.Services.AddTransient<VegetableDtoRepository>();
 // builder.Services.AddScoped<IVegetableRepository<VegetableDto>, VegetableDtoRepository>();
+
+
 builder.Services.AddScoped<ISeedRepository<SeedDto>, SeedService>();
 builder.Services.AddScoped<ISeedRepository<SeedEntity>, SeedDbManager>();
 
 
 var app = builder.Build();
 
+
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<JardinageonsDbContext>();
+    context.Database.EnsureCreated();
 }
 
 if (app.Environment.IsDevelopment())
