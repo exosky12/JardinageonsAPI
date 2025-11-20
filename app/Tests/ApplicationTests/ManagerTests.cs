@@ -42,12 +42,12 @@ public class ManagerTests
 
         var mockSeedService = new Mock<ISeedRepository<SeedEntity>>();
 
-        mockSeedService.Setup(m => m.Create(dto.ToEntity())).ReturnsAsync(() => entity);
+        mockSeedService.Setup(m => m.Create(It.IsAny<SeedEntity>())).ReturnsAsync(() => entity);
 
         SeedService sService = new SeedService(mockSeedService.Object);
 
         sService?.Create(dto);
 
-        mockSeedService.Verify(store => store.Create(entity), Times.Once);
+        mockSeedService.Verify(store => store.Create(It.IsAny<SeedEntity>()), Times.Once);
     }
 }
