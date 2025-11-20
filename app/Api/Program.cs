@@ -75,11 +75,13 @@ builder.Services.AddScoped<ISeedRepository<SeedEntity>, SeedDbManager>();
 
 var app = builder.Build();
 
-
-using (var scope = app.Services.CreateScope())
+if (!app.Environment.IsEnvironment("Swagger"))
 {
-    var context = scope.ServiceProvider.GetRequiredService<JardinageonsDbContext>();
-    context.Database.EnsureCreated();
+    using (var scope = app.Services.CreateScope())
+    {
+        var context = scope.ServiceProvider.GetRequiredService<JardinageonsDbContext>();
+        context.Database.EnsureCreated();
+    }
 }
 
 if (app.Environment.IsDevelopment())
