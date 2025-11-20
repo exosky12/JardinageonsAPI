@@ -1,13 +1,19 @@
 using Entities;
 using Models;
 using DTOs;
+using Shared.Mappers;
 
 namespace Services.Extensions
 {
     public static class SeedExtensions
     {
-        public static SeedModel ToModel(this SeedEntity entity)
-            => new SeedModel
+        public static SeedModel ToModel(this SeedEntity entity){
+            
+            var result = Mappers.SeedMapper.GetT(entity);
+
+            if(result != null) return result;
+
+            var model = new SeedModel
             {
                 Id = entity.Id,
                 Name = entity.Name,
@@ -17,6 +23,11 @@ namespace Services.Extensions
                 VegetableId = entity.VegetableId,
                 ExpiryDate = entity.ExpiryDate
             };
+            
+            Mappers.SeedMapper.AddMapping(model, entity);
+            return model;
+            
+        }
         
         public static SeedModel ToModel(this SeedDto dto)
             => new SeedModel
@@ -29,9 +40,13 @@ namespace Services.Extensions
                 VegetableId = dto.VegetableId,
                 ExpiryDate = dto.ExpiryDate
             };
-        
+
         public static SeedEntity ToEntity(this SeedModel model)
-            => new SeedEntity
+        {
+            var result = Mappers.SeedMapper.GetU(model);
+
+            if(result != null) return result;
+            var entity = new SeedEntity
             {
                 Id = model.Id,
                 Name = model.Name,
@@ -41,7 +56,10 @@ namespace Services.Extensions
                 VegetableId = model.VegetableId,
                 ExpiryDate = model.ExpiryDate
             };
-        
+            Mappers.SeedMapper.AddMapping(model, entity);
+            return entity;
+        }
+
 
         public static IEnumerable<SeedModel> ToModels(this IEnumerable<SeedEntity?> entities)
         {
@@ -97,6 +115,15 @@ namespace Services.Extensions
                 .Where(e => e != null)
                 .Select(e => e!.ToDto());
         }
-
+        
+        public static PagingResult<SeedModel> ToPagingModels(this PagingResult<SeedEntity> pagingEntities)
+            => new PagingResult<SeedModel>
+            {
+                TotalCount = pagingEntities.TotalCount,
+                PageIndex = pagingEntities.PageIndex,
+                CountPerPage = pagingEntities.CountPerPage,
+                Items = pagingEntities.Items.ToModels()
+            };
+        
     }
 }

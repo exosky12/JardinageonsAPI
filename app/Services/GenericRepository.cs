@@ -1,6 +1,7 @@
 using System.Linq.Expressions;
 using Entities;
 using Microsoft.EntityFrameworkCore;
+using Shared.Enums;
 using Shared.Interfaces;
 
 namespace Services;
@@ -16,8 +17,8 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
         Set = Context.Set<TEntity>();
     }
 
-    public virtual async Task<TEntity?> GetById(object id)
-        => await Set.FindAsync(id);
+    public virtual async Task<TEntity?> GetById(object seedId)
+        => await Set.FindAsync(seedId);
 
     public Task<IEnumerable<TEntity?>> GetAll(Expression<Func<TEntity, bool>>? filter = null, int index = 0, int count = 10, params string[] includeProperties)
     {
