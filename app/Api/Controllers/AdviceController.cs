@@ -1,65 +1,102 @@
-// using DTOs;
-// using Microsoft.AspNetCore.Mvc;
-// using ModelToDto.Repositories;
-// namespace Api.Controllers;
-//
-// [ApiController]
-// [Route("api/v1/[controller]")]
-// [Produces("application/json")]
-// public class AdviceController : ControllerBase
-// {
-//     private readonly AdviceDtoRepository _repository;
-//     private readonly ILogger<AdviceController> _logger;
-//
-//     public AdviceController(ILogger<AdviceController> logger, AdviceDtoRepository repository)
-//     {
-//         _logger = logger;
-//         _repository = repository;
-//     }
-//
-// 	/// <summary>
-// 	/// Gets all gardens.
-// 	/// </summary>
-// 	/// <returns>List of gardens.</returns>
-// 	/// <remarks>
-// 	/// ## **Sample request**:
-// 	///
-// 	///     GET api/v1/Advice
-// 	///
-// 	/// ## **Returns**
-// 	///
-// 	/// Returns a collection of gardens, *ie* for each element:
-// 	/// - ```Id```: the unique identifier of the garden  
-// 	/// - ```Name```: the name of the garden  
-// 	/// - ```Description```: short description of the garden  
-// 	/// - ```Price```: price of the garden  
-// 	/// - ```Stock```: available quantity in stock  
-// 	/// </remarks>
-// 	/// <response code="200">Returns the list of gardens</response>
-// 	/// <response code="404">Sent if no gardens were found</response>
-// 	[HttpGet]
-// 	public async Task<IActionResult> GetAll()
-// 	{
-// 		var gardens = await _repository.GetAll();
-// 		if (gardens == null || !gardens.Any())
-// 		{
-// 			_logger.LogError("Aucun conseil trouvée dans la base de données.");
-// 			return NotFound("Aucun conseil trouvée.");
-// 		}
-//
-// 		return Ok(gardens);
-// 	}
-//
-// 	[HttpGet("{id}")]
-// 	public async Task<IActionResult> GetById(long id)
-// 	{
-// 		var garden = await _repository.GetById(id);
-// 		if (garden == null)
-// 		{
-// 			_logger.LogError($"Aucun conseil trouvé avec l'ID {id}.");
-// 			return NotFound($"Aucun conseil trouvé avec l'ID {id}.");
-// 		}
-//
-// 		return Ok(garden);
-// 	}
-// }
+using System.Linq;
+using Contracts.Interfaces;
+using DTOs;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Api.Controllers;
+
+[ApiController]
+[Route("api/v1/[controller]")]
+[Produces("application/json")]
+public class AdviceController : ControllerBase
+{
+    private readonly IAdviceRepository<AdviceDto> _service;
+    private readonly ILogger<AdviceController> _logger;
+
+    public AdviceController(ILogger<AdviceController> logger, IAdviceRepository<AdviceDto> service)
+    {
+        _logger = logger;
+        _service = service;
+    }
+
+    /// <summary>
+    /// Récupère tous les conseils.
+    /// </summary>
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var advices = await _service.GetAll();
+        if (advices == null || !advices.Any())
+        {
+            _logger.LogError("Aucun conseil trouvé dans la base de données.");
+            return NotFound("Aucun conseil trouvé.");
+        }
+
+        return Ok(advices);
+    }
+
+    /// <summary>
+    /// Récupère un conseil par identifiant.
+    /// </summary>
+    [HttpGet("{id:long}")]
+    public async Task<IActionResult> GetById(long id)
+    {
+        var advice = await _service.GetById(id);
+        if (advice == null)
+        {
+            _logger.LogError("Aucun conseil trouvé avec l'ID {id}.", id);
+            return NotFound($"Aucun conseil trouvé avec l'ID {id}.");
+        }
+
+        return Ok(advice);
+    }
+
+    /// <summary>
+    /// Crée un nouveau conseil.
+    /// </summary>
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] AdviceDto adviceDto)
+    {
+        var createdAdvice = await _service.Create(adviceDto);
+        return CreatedAtAction(nameof(GetById), new { id = createdAdvice?.Id }, createdAdvice);
+    }
+
+    /// <summary>
+    /// Met à jour un conseil existant.
+    /// </summary>
+    [HttpPut("{id:long}")]
+    public async Task<IActionResult> Update(long id, [FromBody] AdviceDto adviceDto)
+    {
+        if (id != adviceDto.Id)
+        {
+            _logger.LogError("L'ID dans l'URL {id} ne correspond pas à l'ID dans le corps {adviceDtoId}.", id,
+                adviceDto.Id);
+            return BadRequest("L'ID dans l'URL ne correspond pas à l'ID dans le corps.");
+        }
+
+        var updatedAdvice = await _service.Update(id, adviceDto);
+        if (updatedAdvice == null)
+        {
+            _logger.LogError("Erreur lors de la mise à jour du conseil {adviceDto}.", adviceDto);
+            return NotFound("Conseil non trouvé pour la mise à jour.");
+        }
+
+        return Ok(updatedAdvice);
+    }
+
+    /// <summary>
+    /// Supprime un conseil.
+    /// </summary>
+    [HttpDelete("{id:long}")]
+    public async Task<IActionResult> Delete(long id)
+    {
+        var deleted = await _service.Delete(id);
+        if (!deleted)
+        {
+            _logger.LogError("Erreur lors de la suppression du conseil avec l'id {id}.", id);
+            return NotFound("Conseil non trouvé pour la suppression.");
+        }
+
+        return NoContent();
+    }
+}

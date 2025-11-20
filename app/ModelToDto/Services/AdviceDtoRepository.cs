@@ -1,65 +1,56 @@
-// namespace ModelToDto.Repositories;
-// using Contracts.Interfaces;
-// using DTOs;
-// using ModelToEntity.Managers;
-// using Shared.Enums;
-// using Services.Extensions;
-//
-//
-// public class AdviceDtoRepository: IAdviceRepository<AdviceDto>
-// {
-//     
-//     private AdviceManager _dbManager { get; set; }
-//
-//     public AdviceDtoRepository(AdviceManager dbManager)
-//     {
-//         _dbManager = dbManager;
-//     }
-//
-//     public async Task<AdviceDto?> GetById(long id)
-//     {
-//         var test = await _dbManager.GetById(id);
-//         return test == null ? null : new AdviceDto
-// 		{
-// 			Id = test.Id,
-// 			Month = test.Month,
-// 			Titre = test.Titre,
-// 			Advice = test.Advice
-//
-// 		};
-//     }
-//
-//     public Task<IEnumerable<AdviceDto>> GetAll(OrderingCriteria criterium = OrderingCriteria.None, int index = 0,
-//         int count = 10)
-//     {
-//         var advices =  _dbManager.GetAll(criterium, index, count);
-//         return Task.FromResult(advices.Result.Select(advice => new AdviceDto
-// 		{
-// 			Id = advice.Id,
-// 			Month = advice.Month,
-// 			Titre = advice.Titre,
-// 			Advice = advice.Advice
-//
-//
-// 		}));
-//                 
-//     }
-//
-//     public async Task<AdviceDto?> Create(AdviceDto dto)
-//     {
-// 	    var result = await _dbManager.Create(dto.ToEntity());
-// 	    return result?.ToDto();
-//     }
-//
-//     public async Task<AdviceDto?> Update(AdviceDto dto)
-//     {
-// 	    var result = await _dbManager.Update(dto.ToEntity());
-// 	    return result?.ToDto();
-//     }
-//
-//     public async Task<bool> Delete(long id)
-//     {
-// 	    var result = await _dbManager.Delete(id);
-// 	    return result;
-//     }
-// }
+using System.Linq.Expressions;
+using Contracts.Interfaces;
+using DTOs;
+using Entities;
+using Services.Extensions;
+
+namespace ModelToDto.Repositories;
+
+public class AdviceDtoRepository : IAdviceRepository<AdviceDto>
+{
+    private IAdviceRepository<AdviceEntity> _repository { get; set; }
+
+    public AdviceDtoRepository(IAdviceRepository<AdviceEntity> repository)
+    {
+        _repository = repository ?? throw new ArgumentNullException(nameof(repository));
+    }
+
+    public async Task<AdviceDto?> GetById(object id)
+    {
+        return (await _repository.GetById(id))?.ToDto();
+    }
+
+    public async Task<IEnumerable<AdviceDto?>> GetAll(
+        Expression<Func<AdviceDto, bool>>? filter = null,
+        int index = 0,
+        int count = 10,
+        params string[] includeProperties)
+    {
+        var entities = await _repository.GetAll(null, index, count, includeProperties);
+        var dtos = entities
+            .Where(e => e != null)
+            .Select(e => e!.ToDto());
+
+        if (filter != null)
+        {
+            dtos = dtos.AsQueryable().Where(filter);
+        }
+
+        return dtos;
+    }
+
+    public async Task<AdviceDto?> Create(AdviceDto dto)
+    {
+        return (await _repository.Create(dto.ToEntity()))?.ToDto();
+    }
+
+    public async Task<AdviceDto?> Update(object id, AdviceDto dto)
+    {
+        return (await _repository.Update(id, dto.ToEntity()))?.ToDto();
+    }
+
+    public async Task<bool> Delete(object id)
+    {
+        return await _repository.Delete(id);
+    }
+}

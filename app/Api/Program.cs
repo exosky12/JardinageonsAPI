@@ -59,14 +59,15 @@ builder.Services.AddOpenApiDocument(options =>
 });
 builder.Services.AddOpenApi();
 
-// Services
-// builder.Services.AddTransient<GardenManager>();
-// builder.Services.AddTransient<GardenDtoRepository>();
-// builder.Services.AddTransient<AdviceManager>();
-// builder.Services.AddTransient<AdviceDtoRepository>();
-// builder.Services.AddTransient<VegetableManager>();
-// builder.Services.AddTransient<VegetableDtoRepository>();
-// builder.Services.AddScoped<IVegetableRepository<VegetableDto>, VegetableDtoRepository>();
+//Services
+builder.Services.AddScoped<IGardenRepository<GardenDto>, GardenDtoRepository>();
+builder.Services.AddScoped<IGardenRepository<GardenEntity>, GardenDbManager>();
+builder.Services.AddScoped<IAdviceRepository<AdviceDto>, AdviceDtoRepository>();
+builder.Services.AddScoped<IAdviceRepository<AdviceEntity>, AdviceDbManager>();
+builder.Services.AddScoped<IVegetableRepository<VegetableDto>, VegetableDtoRepository>();
+builder.Services.AddScoped<IVegetableRepository<VegetableEntity>, VegetableDbManager>();
+
+
 
 
 builder.Services.AddScoped<ISeedRepository<SeedDto>, SeedService>();

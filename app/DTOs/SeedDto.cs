@@ -7,6 +7,6 @@ public class SeedDto
     public float Quantity { get; set; }
     public int GerminationTime { get; set; }
     public string Description { get; set; } = string.Empty;
-    public int? VegetableId { get; set; }
+    public long? VegetableId { get; set; }
     public DateTimeOffset ExpiryDate { get; set; }
 }

@@ -7,7 +7,7 @@ public class SeedEntity
     public float Quantity { get; set; }
     public int GerminationTime { get; set; }
     public string Description { get; set; } = string.Empty;
-    public int? VegetableId { get; set; }
+    public long? VegetableId { get; set; }
 
     public VegetableEntity? Vegetable { get; set; }
     

@@ -11,7 +11,6 @@ WORKDIR /app
 
 COPY --from=publish /app/publish .
 
-COPY docs/swagger.json ./docs/swagger.json
 
 EXPOSE 80
 ENV ASPNETCORE_HTTP_PORTS=80
