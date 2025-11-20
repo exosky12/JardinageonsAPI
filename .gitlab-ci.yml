@@ -22,6 +22,8 @@ include:
 build:
   stage: build
   image: mcr.microsoft.com/dotnet/sdk:9.0
+  variables:
+    ASPNETCORE_ENVIRONMENT: "Swagger"
   script:
     - cd app/
     - dotnet new tool-manifest
