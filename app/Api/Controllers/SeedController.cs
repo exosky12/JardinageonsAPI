@@ -10,10 +10,11 @@ namespace Api.Controllers;
 public class SeedController : ControllerBase
 {
     private readonly ISeedRepository<SeedDto> _service;
+
     // private readonly IVegetableservice<VegetableDto> _vegeRepo;
     private readonly ILogger<SeedController> _logger;
 
-     // IVegetableservice<VegetableDto> vegeRepo
+    // IVegetableservice<VegetableDto> vegeRepo
     public SeedController(ILogger<SeedController> logger, ISeedRepository<SeedDto> service)
     {
         _logger = logger;
@@ -85,6 +86,7 @@ public class SeedController : ControllerBase
             _logger.LogError("Aucune graine avec l'id {id} trouvée dans la base de données.", id);
             return NotFound($"Graine avec l'ID {id} non trouvée.");
         }
+
         return Ok(seed);
     }
 
@@ -126,7 +128,7 @@ public class SeedController : ControllerBase
         //     _logger.LogError("Erreur lors de la création de la graine {seedDto}.", seedDto);
         //     return BadRequest("Erreur lors de la création de la graine.");
         // }
-        return CreatedAtAction(nameof(GetById), new { id = createdSeed.Id }, createdSeed);
+        return CreatedAtAction(nameof(GetById), new { id = createdSeed?.Id }, createdSeed);
     }
 
     /// <summary>
@@ -163,7 +165,8 @@ public class SeedController : ControllerBase
 
         if (id != seedDto.Id)
         {
-            _logger.LogError("L'ID dans l'URL {id} ne correspond pas à l'ID dans le corps {seedDto.Id}.", id, seedDto.Id);
+            _logger.LogError("L'ID dans l'URL {id} ne correspond pas à l'ID dans le corps {seedDto.Id}.", id,
+                seedDto.Id);
             return BadRequest("L'ID dans l'URL ne correspond pas à l'ID dans le corps.");
         }
 
@@ -173,6 +176,7 @@ public class SeedController : ControllerBase
             _logger.LogError("Erreur lors de la mise à jour de la graine {seedDto}.", seedDto);
             return NotFound("Graine non trouvée pour la mise à jour.");
         }
+
         return Ok(updatedSeed);
     }
 
@@ -197,6 +201,7 @@ public class SeedController : ControllerBase
             _logger.LogError("Erreur lors de la suppression de la graine avec l'id {id}.", id);
             return NotFound("Graine non trouvée pour la suppression.");
         }
+
         return NoContent();
     }
 }
