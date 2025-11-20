@@ -1,9 +1,11 @@
 using Contracts.Interfaces;
 using Entities;
 using Models;
+using Services;
 using Services.Extensions;
 using Shared.Utils;
 using System.Linq.Expressions;
+using System.Linq;
 
 namespace ModelToEntity.Managers;
 
@@ -50,7 +52,7 @@ public class SeedManager : ISeedRepository<SeedModel>
     {
         return (await _repository.Create(item.ToEntity()))?.ToModel();
     }
-
+    
 
     public async Task<SeedModel?> Update(object id, SeedModel item)
     {
@@ -62,5 +64,4 @@ public class SeedManager : ISeedRepository<SeedModel>
     {
         return (await _repository.Delete(id));
     }
-    
 }
