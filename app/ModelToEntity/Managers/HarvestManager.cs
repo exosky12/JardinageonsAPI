@@ -20,22 +20,27 @@ public class HarvestManager : IHarvestRepository<HarvestModel>
         return (await _repository.GetById(id))?.ToModel();
     }
 
-    public async Task<IEnumerable<HarvestModel?>> GetAll(
+    public async Task<Shared.Utils.PagingResult<HarvestModel>> GetAll(
         Expression<Func<HarvestModel, bool>>? filter = null,
         int index = 0,
         int count = 10,
         params string[] includeProperties)
     {
-        var entities = await _repository.GetAll(null, index, count, includeProperties);
+        var entityResult = await _repository.GetAll(null, index, count, includeProperties);
 
-        var models = entities.ToModels();
-
+        var modelItems = entityResult.Items.ToModels().AsQueryable();
         if (filter != null)
         {
-            models = models.AsQueryable().Where(filter);
+            modelItems = modelItems.Where(filter);
         }
 
-        return models;
+        return new Shared.Utils.PagingResult<HarvestModel>
+        {
+            TotalCount = entityResult.TotalCount,
+            PageIndex = entityResult.PageIndex,
+            CountPerPage = entityResult.CountPerPage,
+            Items = modelItems.ToList()
+        };
     }
 
     public async Task<HarvestModel?> Create(HarvestModel item)

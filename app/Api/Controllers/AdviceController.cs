@@ -23,10 +23,10 @@ public class AdviceController : ControllerBase
     /// Récupère tous les conseils.
     /// </summary>
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll(int pageIndex = 0, int countPerPage = 10)
     {
-        var advices = await _service.GetAll();
-        if (advices == null || !advices.Any())
+        var advices = await _service.GetAll(index: pageIndex, count: countPerPage);
+        if (advices == null || advices.Items == null || !advices.Items.Any())
         {
             _logger.LogError("Aucun conseil trouvé dans la base de données.");
             return NotFound("Aucun conseil trouvé.");
