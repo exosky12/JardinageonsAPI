@@ -19,17 +19,17 @@ public class VegetableController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll()
-    {
-        var vegetables = await _repository.GetAll();
-        if (vegetables == null || !vegetables.Any())
-        {
-            _logger.LogError("Aucun légume trouvé dans la base de données.");
-            return NotFound("Aucun légume trouvé.");
-        }
+    //public async Task<IActionResult> GetAll()
+    //{
+    //    var vegetables = await _repository.GetAll();
+    //    if (vegetables == null || !vegetables.Any())
+    //    {
+    //        _logger.LogError("Aucun légume trouvé dans la base de données.");
+    //        return NotFound("Aucun légume trouvé.");
+    //    }
 
-        return Ok(vegetables);
-    }
+    //    return Ok(vegetables);
+    //}
 
     [HttpGet("{id:long}")]
     public async Task<IActionResult> GetById(long id)
