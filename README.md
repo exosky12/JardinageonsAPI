@@ -10,6 +10,7 @@
 [🖼️ Storyboard](https://codefirst.iut.uca.fr/gitlab/IUT_INF63/projets-etudiants/Jardinageons/jardinageons/-/wikis/Jardinageons-WIKI/Story-Board)  
 [🚀 Sprints](https://codefirst.iut.uca.fr/gitlab/IUT_INF63/projets-etudiants/Jardinageons/jardinageons/-/wikis/Jardinageons-WIKI/Sprints)  
 [📋 Kanban (Issue Board)](https://codefirst.iut.uca.fr/gitlab/groups/IUT_INF63/projets-etudiants/Jardinageons/-/boards)
+[ ✅ Backlog Produit](https://docs.google.com/spreadsheets/d/11QC16UJntC37ThcKZ3drA0wJaB9_M1ux3wotZJxgL5Y/edit?usp=sharing)
 
 ---
 
