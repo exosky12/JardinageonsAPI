@@ -2,7 +2,12 @@ using Shared.Interfaces;
 
 namespace Contracts.Interfaces;
 
-public interface IGardenRepository<TGarden> : IGenericRepository<TGarden> where TGarden : class
+public interface IGardenRepository<TInput, TOutput> : IGenericRepository<TInput,TOutput> where TInput : class where TOutput : class
+{
+    
+}
+
+public interface IGardenRepository<T> : IGardenRepository<T, T> where T : class
 {
     
 }
