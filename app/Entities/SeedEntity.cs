@@ -1,6 +1,8 @@
-﻿namespace Entities;
+﻿using Microsoft.EntityFrameworkCore.Diagnostics;
 
-public class SeedEntity
+namespace Entities;
+
+public class SeedEntity// : IEquatable<SeedEntity>
 {
     public long Id { get; set; }
     public string Name { get; set; } = string.Empty;
@@ -9,7 +11,7 @@ public class SeedEntity
     public string Description { get; set; } = string.Empty;
     public long? VegetableId { get; set; }
 
-    public VegetableEntity? Vegetable { get; set; }
+    //public VegetableEntity? Vegetable { get; set; }
     
     public DateTimeOffset ExpiryDate { get; set; }
 }
