@@ -1,7 +1,7 @@
 using Entities;
 using Models;
 using DTOs;
-using Shared.Mappers;
+using Shared.Utils;
 
 namespace Services.Extensions
 {
@@ -9,7 +9,7 @@ namespace Services.Extensions
     {
         public static SeedModel ToModel(this SeedEntity entity){
             
-            var result = Mappers.SeedMapper.GetT(entity);
+            var result = Mappers.SeedGenericMapper.GetT(entity);
 
             if(result != null) return result;
 
@@ -24,28 +24,16 @@ namespace Services.Extensions
                 ExpiryDate = entity.ExpiryDate
             };
             
-            Mappers.SeedMapper.AddMapping(model, entity);
+            Mappers.SeedGenericMapper.AddMapping(model, entity);
             return model;
             
         }
         
-        public static SeedModel ToModel(this SeedDto dto)
-            => new SeedModel
-            {
-                Id = dto.Id,
-                Name = dto.Name,
-                Quantity = dto.Quantity,
-                GerminationTime = dto.GerminationTime,
-                Description = dto.Description,
-                VegetableId = dto.VegetableId,
-                ExpiryDate = dto.ExpiryDate
-            };
-
         public static SeedEntity ToEntity(this SeedModel model)
         {
-            var result = Mappers.SeedMapper.GetU(model);
+            var existing = Mappers.SeedGenericMapper.GetU(model);
+            if (existing != null) return existing;
 
-            if(result != null) return result;
             var entity = new SeedEntity
             {
                 Id = model.Id,
@@ -56,9 +44,21 @@ namespace Services.Extensions
                 VegetableId = model.VegetableId,
                 ExpiryDate = model.ExpiryDate
             };
-            Mappers.SeedMapper.AddMapping(model, entity);
+
+            Mappers.SeedGenericMapper.AddMapping(model, entity);
+            
+
             return entity;
         }
+        
+        public static void AddRange<T>(this HashSet<T> set, IEnumerable<T> ts)
+        {
+            foreach(var t in ts)
+            {
+                set.Add(t);
+            }
+        }
+
 
 
         public static IEnumerable<SeedModel> ToModels(this IEnumerable<SeedEntity?> entities)
@@ -124,6 +124,18 @@ namespace Services.Extensions
                 CountPerPage = pagingEntities.CountPerPage,
                 Items = pagingEntities.Items.ToModels()
             };
+        
+        public static PagingResult<SeedDto> ToPagingDtos(this PagingResult<SeedModel> pagingModels)
+            => new PagingResult<SeedDto>
+            {
+                TotalCount   = pagingModels.TotalCount,
+                PageIndex    = pagingModels.PageIndex,
+                CountPerPage = pagingModels.CountPerPage,
+                Items        = pagingModels.Items.Select(m => m.ToDto()).ToList()
+            };
+
+
+        
         
     }
 }
