@@ -4,7 +4,7 @@ using System;
 
 namespace Shared.Mappers;
 
-public class Mapper<T, U> where T : class where U : class
+public class GenericMapper<T, U> where T : class where U : class
 {
     readonly HashSet<Tuple<T, U>> mapper = new HashSet<Tuple<T, U>>();
     

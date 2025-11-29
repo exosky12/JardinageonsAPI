@@ -4,8 +4,9 @@ using Models;
 using Services;
 using Services.Extensions;
 using Shared.Utils;
-using System.Linq.Expressions;
+using Shared.Enums;
 using System.Linq;
+using System.Linq.Expressions;
 
 namespace ModelToEntity.Managers;
 
@@ -21,10 +22,6 @@ public class SeedManager : ISeedRepository<SeedModel>
         _repository = repo;
     }
 
-    public async Task<SeedModel?> GetById(object id)
-    {
-        return (await _repository.GetById(id))?.ToModel();
-    }
 
     public async Task<PagingResult<SeedModel>> GetAll(
         Expression<Func<SeedModel, bool>>? filter = null,
@@ -47,6 +44,18 @@ public class SeedManager : ISeedRepository<SeedModel>
         };
     }
 
+    public async Task<PagingResult<SeedModel>> GetAll(OrderingCriteria criterium = OrderingCriteria.None, int index = 0, int count = 10)
+    {
+        var entityResult = await _repository.GetAll(criterium, index, count);
+        return new PagingResult<SeedModel>
+        {
+            TotalCount = entityResult.TotalCount,
+            PageIndex = entityResult.PageIndex,
+            CountPerPage = entityResult.CountPerPage,
+            Items = entityResult.Items.ToModels().ToList()
+        };
+    }
+
 
     public async Task<SeedModel?> Create(SeedModel item)
     {
@@ -63,5 +72,10 @@ public class SeedManager : ISeedRepository<SeedModel>
     public async Task<bool> Delete(object id)
     {
         return (await _repository.Delete(id));
+    }
+    
+    public async Task<SeedModel?> GetById(object id)
+    {
+        return (await _repository.GetById(id))?.ToModel();
     }
 }

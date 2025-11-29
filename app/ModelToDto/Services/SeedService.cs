@@ -4,6 +4,7 @@ using Entities;
 using Services.Extensions;
 using Shared.Utils;
 using System.Linq.Expressions;
+using Shared.Enums;
 
 namespace ModelToDto.Repositories;
 
@@ -22,30 +23,13 @@ public class SeedService : ISeedRepository<SeedDto>
         return (await _repository.GetById(id))?.ToDto();
     }
 
-    public async Task<PagingResult<SeedDto>> GetAll(
-    Expression<Func<SeedDto, bool>>? filter = null,
-    int index = 0,
-    int count = 10,
-    params string[] includeProperties)
-    {
-
-        var pagedEntities = await _repository.GetAll(null, index, count, includeProperties);
-
-        var dtoItems = pagedEntities.Items.ToDtos().ToList();
-
-        if (filter != null)
-        {
-            dtoItems = dtoItems.AsQueryable().Where(filter).ToList();
-        }
-
-        return new PagingResult<SeedDto>
-        {
-            TotalCount = pagedEntities.TotalCount,
-            PageIndex = pagedEntities.PageIndex,
-            CountPerPage = pagedEntities.CountPerPage,
-            Items = dtoItems
-        };
+    public async Task<PagingResult<SeedDto>> GetAll(OrderingCriteria criterium = OrderingCriteria.None, int index = 0, int count = 10){
+        return (await _repository.GetAll(criterium, index, count))
+        .ToPagingModels()
+        .ToPagingDtos();
+        
     }
+
 
     public async Task<SeedDto?> Create(SeedDto item)
     {

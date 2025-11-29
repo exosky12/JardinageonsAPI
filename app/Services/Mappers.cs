@@ -6,11 +6,11 @@ using Shared.Mappers;
 namespace Services;
 static class Mappers
 {
-    internal static Mapper<SeedModel,SeedEntity> SeedMapper { get; } = new Mapper<SeedModel,SeedEntity>();
+    internal static GenericMapper<SeedModel,SeedEntity> SeedGenericMapper { get; } = new GenericMapper<SeedModel,SeedEntity>();
     
         
     internal static void Reset()
     {
-        SeedMapper.Reset();
+        SeedGenericMapper.Reset();
     }
 }

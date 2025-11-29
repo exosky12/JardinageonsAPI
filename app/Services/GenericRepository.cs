@@ -21,6 +21,48 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
     public virtual async Task<TEntity?> GetById(object seedId)
         => await Set.FindAsync(seedId);
 
+    
+    public virtual PagingResult<TEntity> GetItems(Expression<Func<TEntity, bool>>? filter = null, 
+        int index = 0, int count = 10, 
+        params string[] includeProperties)
+        => GetItems(filter, null, index, count, includeProperties);
+
+    public virtual PagingResult<TEntity> GetItems(Func<IQueryable<TEntity>, IQueryable<TEntity>>? orderBy = null, 
+        int index = 0, int count = 10, 
+        params string[] includeProperties)
+        => GetItems(null, orderBy, index, count, includeProperties);
+
+    public virtual PagingResult<TEntity> GetItems(int index = 0, int count = 10, 
+        params string[] includeProperties)
+        => GetItems(null, null, index, count, includeProperties);
+    
+    public virtual PagingResult<TEntity> GetItems(Expression<Func<TEntity, bool>>? filter = null, 
+        Func<IQueryable<TEntity>, IQueryable<TEntity>>? orderBy = null, 
+        int index = 0, int count = 10, 
+        params string[] includeProperties)
+    {
+        IQueryable<TEntity> query = Set;
+        if(filter != null)
+        {
+            query = query.Where(filter);
+        }
+        foreach(string includeProperty in includeProperties)
+        {
+            query = query.Include(includeProperty);
+        }
+        long totalCount = query.LongCount();
+        if(orderBy != null)
+        {
+            query = orderBy(query);
+        }
+        return new PagingResult<TEntity>{
+            TotalCount = totalCount, PageIndex = index, CountPerPage = count,
+            Items = query.Skip(index*count)
+                .Take(count)
+                .ToList()
+        };
+    }
+
     public async Task<PagingResult<TEntity>> GetAll(
     Expression<Func<TEntity, bool>>? filter = null,
     int index = 0,
