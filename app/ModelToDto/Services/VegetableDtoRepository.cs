@@ -15,23 +15,30 @@ public class VegetableDtoRepository : IVegetableRepository<VegetableDto, Vegetab
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
 
-    public async Task<IEnumerable<VegetableDto?>> GetAll(
+    public async Task<Shared.Utils.PagingResult<VegetableDto>> GetAll(
         Expression<Func<VegetableDto, bool>>? filter = null,
         int index = 0,
         int count = 10,
         params string[] includeProperties)
     {
         var entities = await _repository.GetAll(null, index, count, includeProperties);
-        var dtos = entities
+        var dtoItems = entities.Items
             .Where(e => e != null)
-            .Select(e => e!.ToDTO());
+            .Select(e => e!.ToDTO())
+            .AsQueryable();
 
         if (filter != null)
         {
-            dtos = dtos.AsQueryable().Where(filter);
+            dtoItems = dtoItems.Where(filter);
         }
 
-        return dtos;
+        return new Shared.Utils.PagingResult<VegetableDto>
+        {
+            TotalCount = entities.TotalCount,
+            PageIndex = entities.PageIndex,
+            CountPerPage = entities.CountPerPage,
+            Items = dtoItems.ToList()
+        };
     }
 
     public async Task<VegetableDto?> GetById(object id)

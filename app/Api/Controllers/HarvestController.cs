@@ -26,7 +26,7 @@ public class HarvestController : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         var harvests = await _service.GetAll();
-        if (harvests == null || !harvests.Any())
+        if (harvests == null || harvests.Items == null || !harvests.Items.Any())
         {
             _logger.LogError("Aucune récolte trouvée dans la base de données.");
             return NotFound("Aucune récolte trouvée.");

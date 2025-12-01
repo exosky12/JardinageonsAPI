@@ -26,7 +26,7 @@ public class GardenController : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         var gardens = await _service.GetAll();
-        if (gardens == null || !gardens.Any())
+        if (gardens == null || gardens.Items == null || !gardens.Items.Any())
         {
             _logger.LogError("Aucun jardin trouvé dans la base de données.");
             return NotFound("Aucun jardin trouvé.");

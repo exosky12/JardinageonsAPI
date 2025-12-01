@@ -20,23 +20,30 @@ public class GardenDtoRepository : IGardenRepository<GardenDto, GardenDto>
         return (await _repository.GetById(id))?.ToDto();
     }
 
-    public async Task<IEnumerable<GardenDto?>> GetAll(
+    public async Task<Shared.Utils.PagingResult<GardenDto>> GetAll(
         Expression<Func<GardenDto, bool>>? filter = null,
         int index = 0,
         int count = 10,
         params string[] includeProperties)
     {
         var entities = await _repository.GetAll(null, index, count, includeProperties);
-        var dtos = entities
+        var dtoItems = entities.Items
             .Where(e => e != null)
-            .Select(e => e!.ToDto());
+            .Select(e => e!.ToDto())
+            .AsQueryable();
 
         if (filter != null)
         {
-            dtos = dtos.AsQueryable().Where(filter);
+            dtoItems = dtoItems.Where(filter);
         }
 
-        return dtos;
+        return new Shared.Utils.PagingResult<GardenDto>
+        {
+            TotalCount = entities.TotalCount,
+            PageIndex = entities.PageIndex,
+            CountPerPage = entities.CountPerPage,
+            Items = dtoItems.ToList()
+        };
     }
 
     public async Task<GardenDto?> Create(GardenDto dto)

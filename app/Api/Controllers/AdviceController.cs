@@ -26,7 +26,7 @@ public class AdviceController : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         var advices = await _service.GetAll();
-        if (advices == null || !advices.Any())
+        if (advices == null || advices.Items == null || !advices.Items.Any())
         {
             _logger.LogError("Aucun conseil trouvé dans la base de données.");
             return NotFound("Aucun conseil trouvé.");
