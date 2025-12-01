@@ -2,7 +2,6 @@ using Contracts.Interfaces;
 using Entities;
 using Models;
 using Services.Extensions;
-using Shared.Utils;
 using System.Linq;
 using System.Linq.Expressions;
 
@@ -25,28 +24,22 @@ public class SeedManager : ISeedRepository<SeedModel, SeedModel>
         return (await _repository.GetById(id))?.ToModel();
     }
 
-    public async Task<PagingResult<SeedModel>> GetAll(
+    public async Task<IEnumerable<SeedModel?>> GetAll(
         Expression<Func<SeedModel, bool>>? filter = null,
         int index = 0,
         int count = 10,
         params string[] includeProperties)
     {
-        var entityResult = await _repository.GetAll(null, index, count, includeProperties);
+        var entities = await _repository.GetAll(null, index, count, includeProperties);
 
-        var models = entityResult.Items.ToModels().AsQueryable();
+        var models = entities.ToModels().AsQueryable();
 
         if (filter != null)
         {
             models = models.AsQueryable().Where(filter);
         }
 
-        return new PagingResult<SeedModel>
-        {
-            TotalCount = entityResult.TotalCount,
-            PageIndex = entityResult.PageIndex,
-            CountPerPage = entityResult.CountPerPage,
-            Items = models.ToList()
-        };
+        return models;
     }
     public async Task<SeedModel?> Create(SeedModel item)
     {
