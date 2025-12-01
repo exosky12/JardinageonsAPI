@@ -23,10 +23,10 @@ public class GardenController : ControllerBase
     /// Récupère tous les jardins.
     /// </summary>
     [HttpGet]
-    public async Task<IActionResult> GetAll(int pageIndex = 0, int countPerPage = 10)
+    public async Task<IActionResult> GetAll()
     {
-        var gardens = await _service.GetAll(index: pageIndex, count: countPerPage);
-        if (gardens == null || gardens.Items == null || !gardens.Items.Any())
+        var gardens = await _service.GetAll();
+        if (gardens == null || !gardens.Any())
         {
             _logger.LogError("Aucun jardin trouvé dans la base de données.");
             return NotFound("Aucun jardin trouvé.");

@@ -1,9 +1,7 @@
 using System.Linq.Expressions;
 using Entities;
 using Microsoft.EntityFrameworkCore;
-using Shared.Enums;
 using Shared.Interfaces;
-using Shared.Utils;
 
 namespace Services;
 
@@ -18,90 +16,30 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
         Set = Context.Set<TEntity>();
     }
 
-    public virtual async Task<TEntity?> GetById(object seedId)
-        => await Set.FindAsync(seedId);
+    public virtual async Task<TEntity?> GetById(object id)
+        => await Set.FindAsync(id);
 
-    
-    public virtual PagingResult<TEntity> GetItems(Expression<Func<TEntity, bool>>? filter = null, 
-        int index = 0, int count = 10, 
-        params string[] includeProperties)
-        => GetItems(filter, null, index, count, includeProperties);
-
-    public virtual PagingResult<TEntity> GetItems(Func<IQueryable<TEntity>, IQueryable<TEntity>>? orderBy = null, 
-        int index = 0, int count = 10, 
-        params string[] includeProperties)
-        => GetItems(null, orderBy, index, count, includeProperties);
-
-    public virtual PagingResult<TEntity> GetItems(int index = 0, int count = 10, 
-        params string[] includeProperties)
-        => GetItems(null, null, index, count, includeProperties);
-    
-    public virtual PagingResult<TEntity> GetItems(Expression<Func<TEntity, bool>>? filter = null, 
-        Func<IQueryable<TEntity>, IQueryable<TEntity>>? orderBy = null, 
-        int index = 0, int count = 10, 
-        params string[] includeProperties)
+    public Task<IEnumerable<TEntity?>> GetAll(Expression<Func<TEntity, bool>>? filter = null, int index = 0, int count = 10, params string[] includeProperties)
     {
         IQueryable<TEntity> query = Set;
-        if(filter != null)
-        {
-            query = query.Where(filter);
-        }
-        foreach(string includeProperty in includeProperties)
-        {
-            query = query.Include(includeProperty);
-        }
-        long totalCount = query.LongCount();
-        if(orderBy != null)
-        {
-            query = orderBy(query);
-        }
-        return new PagingResult<TEntity>{
-            TotalCount = totalCount, PageIndex = index, CountPerPage = count,
-            Items = query.Skip(index*count)
-                .Take(count)
-                .ToList()
-        };
-    }
-
-    public async Task<PagingResult<TEntity>> GetAll(
-    Expression<Func<TEntity, bool>>? filter = null,
-    int index = 0,
-    int count = 10,
-    params string[] includeProperties)
-    {
-        IQueryable<TEntity> query = Set;
-
         if (filter != null)
+        {
             query = query.Where(filter);
+        }
 
         foreach (string includeProperty in includeProperties)
+        {
             query = query.Include(includeProperty);
+        }
 
-        long totalCount = await query.LongCountAsync();
-        var items = await query
+        return Task.FromResult<IEnumerable<TEntity?>>(query
             .Skip(index * count)
             .Take(count)
-            .ToListAsync();
-
-        return new PagingResult<TEntity>
-        {
-            TotalCount = totalCount,
-            PageIndex = index,
-            CountPerPage = count,
-            Items = items
-        };
+            .ToList());
     }
-    
     
     public virtual async Task<TEntity?> Create(TEntity entity)
     {
-        var keyName = Context.Model.FindEntityType(typeof(TEntity))?.FindPrimaryKey()?.Properties[0].Name;
-        var keyValue = typeof(TEntity).GetProperty(keyName!)!.GetValue(entity);
-
-        var exists = await Set.FindAsync(keyValue);
-        if (exists != null)
-            return null;
-
         var result = await Set.AddAsync(entity);
         await Context.SaveChangesAsync();
         return result.Entity;
@@ -115,12 +53,12 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
     
     public virtual async Task<bool> Delete(object id)
     {
-        var entity = await Set.FindAsync(id);
-        if (entity == null) return false;
-
-        if (Context.Entry(entity).State == EntityState.Detached)
+        TEntity? entity = await Set.FindAsync(id);
+        if(entity == null) return false;
+        if(Context.Entry(entity).State == EntityState.Detached)
+        {
             Set.Attach(entity);
-
+        }
         Set.Remove(entity);
         await Context.SaveChangesAsync();
         return true;
@@ -129,18 +67,15 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
     public virtual async Task<TEntity?> Update(object id, TEntity item)
     {
         var originalEntity = await Set.FindAsync(id);
-        if (originalEntity == null) return null;
-
-        var entry = Context.Entry(originalEntity);
-        var keyName = entry.Metadata.FindPrimaryKey()?.Properties[0]?.Name;
-
+        if(originalEntity == null) return null;
+        var originalEntry = Context.Entry(originalEntity);
+        var primaryKeyName = originalEntry.Metadata.FindPrimaryKey()?.Properties[0]?.Name;
         var values = typeof(TEntity).GetProperties()
-            .Where(p => p.CanWrite && p.Name != keyName)
-            .ToDictionary(p => p.Name, p => p.GetValue(item));
-
-        entry.CurrentValues.SetValues(values);
-        entry.State = EntityState.Modified;
-
+            .Where(ppty => ppty.Name != primaryKeyName && ppty.CanWrite)
+            .ToDictionary(ppty => ppty.Name, ppty => ppty.GetValue(item));
+        originalEntry.CurrentValues.SetValues(values);
+        Set.Attach(originalEntity);
+        Context.Entry(originalEntity).State = EntityState.Modified;
         await Context.SaveChangesAsync();
         return originalEntity;
     }

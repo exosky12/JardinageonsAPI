@@ -1,13 +1,13 @@
 using System.Linq.Expressions;
-using Shared.Utils;
+using Entities;
 
 namespace Shared.Interfaces;
 
-public interface IGenericRepository<TInput, TOutput> where TInput : class where TOutput : class
+public interface IGenericRepository<TInput,TOutput> where TInput : class where TOutput : class 
 {
     Task<TOutput?> GetById(object id);
 
-    Task<PagingResult<TOutput>> GetAll(Expression<Func<TInput, bool>>? filter = null, int index = 0, int count = 10,
+    Task<IEnumerable<TOutput?>> GetAll(Expression<Func<TInput, bool>>? filter = null, int index = 0, int count = 10,
         params string[] includeProperties);
 
     Task<TOutput?> Create(TInput item);

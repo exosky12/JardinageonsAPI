@@ -3,8 +3,6 @@ using Contracts.Interfaces;
 using DTOs;
 using Entities;
 using Services.Extensions;
-using Shared.Utils;
-using System.Linq;
 
 namespace ModelToDto.Repositories;
 
@@ -22,30 +20,23 @@ public class GardenDtoRepository : IGardenRepository<GardenDto>
         return (await _repository.GetById(id))?.ToDto();
     }
 
-    public async Task<PagingResult<GardenDto>> GetAll(
+    public async Task<IEnumerable<GardenDto?>> GetAll(
         Expression<Func<GardenDto, bool>>? filter = null,
         int index = 0,
         int count = 10,
         params string[] includeProperties)
     {
         var entities = await _repository.GetAll(null, index, count, includeProperties);
-        var dtoItems = entities.Items
+        var dtos = entities
             .Where(e => e != null)
-            .Select(e => e!.ToDto())
-            .AsQueryable();
+            .Select(e => e!.ToDto());
 
         if (filter != null)
         {
-            dtoItems = dtoItems.Where(filter);
+            dtos = dtos.AsQueryable().Where(filter);
         }
 
-        return new PagingResult<GardenDto>
-        {
-            TotalCount = entities.TotalCount,
-            PageIndex = entities.PageIndex,
-            CountPerPage = entities.CountPerPage,
-            Items = dtoItems.ToList()
-        };
+        return dtos;
     }
 
     public async Task<GardenDto?> Create(GardenDto dto)

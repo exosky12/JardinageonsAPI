@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using Contracts.Interfaces;
+﻿using Contracts.Interfaces;
 using DTOs;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,10 +19,10 @@ public class VegetableController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll(int pageIndex = 0, int countPerPage = 10)
+    public async Task<IActionResult> GetAll()
     {
-        var vegetables = await _repository.GetAll(index: pageIndex, count: countPerPage);
-        if (vegetables == null || vegetables.Items == null || !vegetables.Items.Any())
+        var vegetables = await _repository.GetAll();
+        if (vegetables == null || !vegetables.Any())
         {
             _logger.LogError("Aucun légume trouvé dans la base de données.");
             return NotFound("Aucun légume trouvé.");
