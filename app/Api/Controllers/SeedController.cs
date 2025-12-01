@@ -9,13 +9,13 @@ namespace Api.Controllers;
 [Produces("application/json")]
 public class SeedController : ControllerBase
 {
-    private readonly ISeedRepository<SeedDto> _service;
+    private readonly ISeedRepository<SeedDto, SeedDto> _service;
 
     // private readonly IVegetableservice<VegetableDto> _vegeRepo;
     private readonly ILogger<SeedController> _logger;
 
     // IVegetableservice<VegetableDto> vegeRepo
-    public SeedController(ILogger<SeedController> logger, ISeedRepository<SeedDto> service)
+    public SeedController(ILogger<SeedController> logger, ISeedRepository<SeedDto, SeedDto> service)
     {
         _logger = logger;
         _service = service;

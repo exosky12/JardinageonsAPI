@@ -10,10 +10,10 @@ namespace Api.Controllers;
 [Produces("application/json")]
 public class HarvestController : ControllerBase
 {
-    private readonly IHarvestRepository<HarvestDto> _service;
+    private readonly IHarvestRepository<HarvestDto, HarvestDto> _service;
     private readonly ILogger<HarvestController> _logger;
 
-    public HarvestController(ILogger<HarvestController> logger, IHarvestRepository<HarvestDto> service)
+    public HarvestController(ILogger<HarvestController> logger, IHarvestRepository<HarvestDto, HarvestDto> service)
     {
         _logger = logger;
         _service = service;

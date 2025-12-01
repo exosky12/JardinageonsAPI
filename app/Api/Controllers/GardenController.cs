@@ -10,10 +10,10 @@ namespace Api.Controllers;
 [Produces("application/json")]
 public class GardenController : ControllerBase
 {
-    private readonly IGardenRepository<GardenDto> _service;
+    private readonly IGardenRepository<GardenDto, GardenDto> _service;
     private readonly ILogger<GardenController> _logger;
 
-    public GardenController(ILogger<GardenController> logger, IGardenRepository<GardenDto> service)
+    public GardenController(ILogger<GardenController> logger, IGardenRepository<GardenDto, GardenDto> service)
     {
         _logger = logger;
         _service = service;

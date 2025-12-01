@@ -1,17 +1,19 @@
-using System.Linq.Expressions;
 using Contracts.Interfaces;
 using Entities;
 using Models;
 using Services.Extensions;
+using Shared.Utils;
+using System.Linq;
+using System.Linq.Expressions;
 
 namespace ModelToEntity.Managers;
 
-public class SeedManager : ISeedRepository<SeedModel>
+public class SeedManager : ISeedRepository<SeedModel, SeedModel>
 {
     
-    private ISeedRepository<SeedEntity> _repository;
+    private ISeedRepository<SeedEntity, SeedEntity> _repository;
 
-    public SeedManager(ISeedRepository<SeedEntity> repo)
+    public SeedManager(ISeedRepository<SeedEntity, SeedEntity> repo)
     {
         if(repo == null)
             throw new ArgumentNullException($"The repository can't be null to construct a {this.GetType()}");
@@ -23,25 +25,29 @@ public class SeedManager : ISeedRepository<SeedModel>
         return (await _repository.GetById(id))?.ToModel();
     }
 
-    public async Task<IEnumerable<SeedModel?>> GetAll(
+    public async Task<PagingResult<SeedModel>> GetAll(
         Expression<Func<SeedModel, bool>>? filter = null,
         int index = 0,
         int count = 10,
         params string[] includeProperties)
     {
-        var entities = await _repository.GetAll(null, index, count, includeProperties);
+        var entityResult = await _repository.GetAll(null, index, count, includeProperties);
 
-        var models = entities.ToModels();
+        var models = entityResult.Items.ToModels().AsQueryable();
 
         if (filter != null)
         {
             models = models.AsQueryable().Where(filter);
         }
 
-        return models;
+        return new PagingResult<SeedModel>
+        {
+            TotalCount = entityResult.TotalCount,
+            PageIndex = entityResult.PageIndex,
+            CountPerPage = entityResult.CountPerPage,
+            Items = models.ToList()
+        };
     }
-
-    
     public async Task<SeedModel?> Create(SeedModel item)
     {
         return (await _repository.Create(item.ToEntity()))?.ToModel();

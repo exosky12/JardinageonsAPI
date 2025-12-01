@@ -6,11 +6,11 @@ using Services.Extensions;
 
 namespace ModelToDto.Repositories;
 
-public class VegetableDtoRepository : IVegetableRepository<VegetableDto>
+public class VegetableDtoRepository : IVegetableRepository<VegetableDto, VegetableDto>
 {
-    private IVegetableRepository<VegetableEntity> _repository { get; set; }
+    private IVegetableRepository<VegetableEntity, VegetableEntity> _repository { get; set; }
 
-    public VegetableDtoRepository(IVegetableRepository<VegetableEntity> repository)
+    public VegetableDtoRepository(IVegetableRepository<VegetableEntity, VegetableEntity> repository)
     {
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }

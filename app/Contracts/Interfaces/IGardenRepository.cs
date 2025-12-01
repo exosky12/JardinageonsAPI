@@ -6,8 +6,3 @@ public interface IGardenRepository<TInput, TOutput> : IGenericRepository<TInput,
 {
     
 }
-
-public interface IGardenRepository<T> : IGardenRepository<T, T> where T : class
-{
-    
-}

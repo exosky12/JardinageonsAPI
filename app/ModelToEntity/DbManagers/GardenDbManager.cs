@@ -5,7 +5,7 @@ using Services;
 
 namespace ModelToEntity.Repositories;
 
-public class GardenDbManager : GenericRepository<GardenEntity>, IGardenRepository<GardenEntity>
+public class GardenDbManager : GenericRepository<GardenEntity>, IGardenRepository<GardenEntity, GardenEntity>
 {
     public GardenDbManager(JardinageonsDbContext context) : base(context)
     {

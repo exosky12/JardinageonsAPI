@@ -5,7 +5,7 @@ using Services;
 
 namespace ModelToEntity.Repositories;
 
-public class AdviceDbManager : GenericRepository<AdviceEntity>, IAdviceRepository<AdviceEntity>
+public class AdviceDbManager : GenericRepository<AdviceEntity>, IAdviceRepository<AdviceEntity, AdviceEntity>
 {
     public AdviceDbManager(JardinageonsDbContext context) : base(context)
     {

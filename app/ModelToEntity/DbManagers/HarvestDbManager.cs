@@ -5,7 +5,7 @@ using Services;
 
 namespace ModelToEntity.Repositories;
 
-public class HarvestDbManager : GenericRepository<HarvestEntity>, IHarvestRepository<HarvestEntity>
+public class HarvestDbManager : GenericRepository<HarvestEntity>, IHarvestRepository<HarvestEntity, HarvestEntity>
 {
     public HarvestDbManager(JardinageonsDbContext context) : base(context)
     {

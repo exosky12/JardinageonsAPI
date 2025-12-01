@@ -40,7 +40,7 @@ public class ManagerTests
         };
 
 
-        var mockSeedService = new Mock<ISeedRepository<SeedEntity>>();
+        var mockSeedService = new Mock<ISeedRepository<SeedEntity, SeedEntity>>();
 
         mockSeedService.Setup(m => m.Create(It.IsAny<SeedEntity>())).ReturnsAsync(() => entity);
 

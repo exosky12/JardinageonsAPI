@@ -9,10 +9,10 @@ namespace Api.Controllers;
 [Produces("application/json")]
 public class VegetableController : ControllerBase
 {
-    private readonly IVegetableRepository<VegetableDto> _repository;
+    private readonly IVegetableRepository<VegetableDto, VegetableDto> _repository;
     private readonly ILogger<VegetableController> _logger;
 
-    public VegetableController(ILogger<VegetableController> logger, IVegetableRepository<VegetableDto> repository)
+    public VegetableController(ILogger<VegetableController> logger, IVegetableRepository<VegetableDto, VegetableDto> repository)
     {
         _logger = logger;
         _repository = repository;

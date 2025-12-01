@@ -6,11 +6,11 @@ using Services.Extensions;
 
 namespace ModelToDto.Repositories;
 
-public class AdviceDtoRepository : IAdviceRepository<AdviceDto>
+public class AdviceDtoRepository : IAdviceRepository<AdviceDto, AdviceDto>
 {
-    private IAdviceRepository<AdviceEntity> _repository { get; set; }
+    private IAdviceRepository<AdviceEntity, AdviceEntity> _repository { get; set; }
 
-    public AdviceDtoRepository(IAdviceRepository<AdviceEntity> repository)
+    public AdviceDtoRepository(IAdviceRepository<AdviceEntity, AdviceEntity> repository)
     {
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }

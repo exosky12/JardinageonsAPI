@@ -6,11 +6,11 @@ using Services.Extensions;
 
 namespace ModelToDto.Repositories;
 
-public class HarvestDtoRepository : IHarvestRepository<HarvestDto>
+public class HarvestDtoRepository : IHarvestRepository<HarvestDto, HarvestDto>
 {
-    private IHarvestRepository<HarvestEntity> _repository { get; }
+    private IHarvestRepository<HarvestEntity, HarvestEntity> _repository { get; }
 
-    public HarvestDtoRepository(IHarvestRepository<HarvestEntity> repository)
+    public HarvestDtoRepository(IHarvestRepository<HarvestEntity, HarvestEntity> repository)
     {
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }

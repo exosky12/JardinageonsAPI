@@ -60,20 +60,20 @@ builder.Services.AddOpenApiDocument(options =>
 builder.Services.AddOpenApi();
 
 //Services
-builder.Services.AddScoped<IGardenRepository<GardenDto>, GardenDtoRepository>();
-builder.Services.AddScoped<IGardenRepository<GardenEntity>, GardenDbManager>();
-builder.Services.AddScoped<IAdviceRepository<AdviceDto>, AdviceDtoRepository>();
-builder.Services.AddScoped<IAdviceRepository<AdviceEntity>, AdviceDbManager>();
-builder.Services.AddScoped<IVegetableRepository<VegetableDto>, VegetableDtoRepository>();
-builder.Services.AddScoped<IVegetableRepository<VegetableEntity>, VegetableDbManager>();
-builder.Services.AddScoped<IHarvestRepository<HarvestDto>, HarvestDtoRepository>();
-builder.Services.AddScoped<IHarvestRepository<HarvestEntity>, HarvestDbManager>();
+builder.Services.AddScoped<IGardenRepository<GardenDto, GardenDto>, GardenDtoRepository>();
+builder.Services.AddScoped<IGardenRepository<GardenEntity, GardenEntity>, GardenDbManager>();
+builder.Services.AddScoped<IAdviceRepository<AdviceDto, AdviceDto>, AdviceDtoRepository>();
+builder.Services.AddScoped<IAdviceRepository<AdviceEntity, AdviceEntity>, AdviceDbManager>();
+builder.Services.AddScoped<IVegetableRepository<VegetableDto, VegetableDto>, VegetableDtoRepository>();
+builder.Services.AddScoped<IVegetableRepository<VegetableEntity, VegetableEntity>, VegetableDbManager>();
+builder.Services.AddScoped<IHarvestRepository<HarvestDto, HarvestDto>, HarvestDtoRepository>();
+builder.Services.AddScoped<IHarvestRepository<HarvestEntity, HarvestEntity>, HarvestDbManager>();
 
 
 
 
-builder.Services.AddScoped<ISeedRepository<SeedDto>, SeedService>();
-builder.Services.AddScoped<ISeedRepository<SeedEntity>, SeedDbManager>();
+builder.Services.AddScoped<ISeedRepository<SeedDto, SeedDto>, SeedService>();
+builder.Services.AddScoped<ISeedRepository<SeedEntity, SeedEntity>, SeedDbManager>();
 
 
 var app = builder.Build();

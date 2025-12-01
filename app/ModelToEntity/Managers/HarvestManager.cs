@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Linq.Expressions;
 using Contracts.Interfaces;
 using Entities;
@@ -6,11 +7,11 @@ using Services.Extensions;
 
 namespace ModelToEntity.Managers;
 
-public class HarvestManager : IHarvestRepository<HarvestModel>
+public class HarvestManager : IHarvestRepository<HarvestModel, HarvestModel>
 {
-    private readonly IHarvestRepository<HarvestEntity> _repository;
+    private readonly IHarvestRepository<HarvestEntity, HarvestEntity> _repository;
 
-    public HarvestManager(IHarvestRepository<HarvestEntity> repository)
+    public HarvestManager(IHarvestRepository<HarvestEntity, HarvestEntity> repository)
     {
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }

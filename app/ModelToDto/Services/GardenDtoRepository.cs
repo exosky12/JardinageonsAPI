@@ -6,11 +6,11 @@ using Services.Extensions;
 
 namespace ModelToDto.Repositories;
 
-public class GardenDtoRepository : IGardenRepository<GardenDto>
+public class GardenDtoRepository : IGardenRepository<GardenDto, GardenDto>
 {
-    private IGardenRepository<GardenEntity> _repository { get; set; }
+    private IGardenRepository<GardenEntity, GardenEntity> _repository { get; set; }
 
-    public GardenDtoRepository(IGardenRepository<GardenEntity> repository)
+    public GardenDtoRepository(IGardenRepository<GardenEntity, GardenEntity> repository)
     {
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
