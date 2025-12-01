@@ -22,7 +22,7 @@
         <PackageReference Include="Moq.EntityFrameworkCore" Version="9.0.0.5" />
         <PackageReference Include="NLog" Version="6.0.5" />
         <PackageReference Include="NLog.Web.AspNetCore" Version="6.0.5" />
-        <PackageReference Include="NSwag.AspNetCore" Version="14.6.2" />
+        <PackageReference Include="NSwag.AspNetCore" Version="14.6.3" />
     </ItemGroup>
 
     <ItemGroup>
