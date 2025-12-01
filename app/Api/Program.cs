@@ -66,6 +66,8 @@ builder.Services.AddScoped<IAdviceRepository<AdviceDto>, AdviceDtoRepository>();
 builder.Services.AddScoped<IAdviceRepository<AdviceEntity>, AdviceDbManager>();
 builder.Services.AddScoped<IVegetableRepository<VegetableDto>, VegetableDtoRepository>();
 builder.Services.AddScoped<IVegetableRepository<VegetableEntity>, VegetableDbManager>();
+builder.Services.AddScoped<IHarvestRepository<HarvestDto>, HarvestDtoRepository>();
+builder.Services.AddScoped<IHarvestRepository<HarvestEntity>, HarvestDbManager>();
 
 
 
