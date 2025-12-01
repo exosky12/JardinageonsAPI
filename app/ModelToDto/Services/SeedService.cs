@@ -1,8 +1,10 @@
-using System.Linq.Expressions;
 using Contracts.Interfaces;
 using DTOs;
 using Entities;
 using Services.Extensions;
+using Shared.Utils;
+using System.Linq.Expressions;
+using Shared.Enums;
 
 namespace ModelToDto.Repositories;
 
@@ -21,23 +23,13 @@ public class SeedService : ISeedRepository<SeedDto>
         return (await _repository.GetById(id))?.ToDto();
     }
 
-    public async Task<IEnumerable<SeedDto?>> GetAll(
-        Expression<Func<SeedDto, bool>>? filter = null,
-        int index = 0,
-        int count = 10,
-        params string[] includeProperties)
-    {
-        var entities = await _repository.GetAll(null, index, count, includeProperties);
-
-        var dtos = entities.ToDtos();
-
-        if (filter != null)
-        {
-            dtos = dtos.AsQueryable().Where(filter);
-        }
-
-        return dtos;
+    public async Task<PagingResult<SeedDto>> GetAll(OrderingCriteria criterium = OrderingCriteria.None, int index = 0, int count = 10){
+        return (await _repository.GetAll(criterium, index, count))
+        .ToPagingModels()
+        .ToPagingDtos();
+        
     }
+
 
     public async Task<SeedDto?> Create(SeedDto item)
     {

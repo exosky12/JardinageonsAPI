@@ -23,10 +23,10 @@ public class HarvestController : ControllerBase
     /// Récupère toutes les récoltes.
     /// </summary>
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll(int pageIndex = 0, int countPerPage = 10)
     {
-        var harvests = await _service.GetAll();
-        if (harvests == null || !harvests.Any())
+        var harvests = await _service.GetAll(index: pageIndex, count: countPerPage);
+        if (harvests == null || harvests.Items == null || !harvests.Items.Any())
         {
             _logger.LogError("Aucune récolte trouvée dans la base de données.");
             return NotFound("Aucune récolte trouvée.");

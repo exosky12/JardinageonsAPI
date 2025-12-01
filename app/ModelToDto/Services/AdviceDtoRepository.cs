@@ -3,6 +3,8 @@ using Contracts.Interfaces;
 using DTOs;
 using Entities;
 using Services.Extensions;
+using Shared.Utils;
+using System.Linq;
 
 namespace ModelToDto.Repositories;
 
@@ -20,23 +22,30 @@ public class AdviceDtoRepository : IAdviceRepository<AdviceDto>
         return (await _repository.GetById(id))?.ToDto();
     }
 
-    public async Task<IEnumerable<AdviceDto?>> GetAll(
+    public async Task<PagingResult<AdviceDto>> GetAll(
         Expression<Func<AdviceDto, bool>>? filter = null,
         int index = 0,
         int count = 10,
         params string[] includeProperties)
     {
         var entities = await _repository.GetAll(null, index, count, includeProperties);
-        var dtos = entities
+        var dtoItems = entities.Items
             .Where(e => e != null)
-            .Select(e => e!.ToDto());
+            .Select(e => e!.ToDto())
+            .AsQueryable();
 
         if (filter != null)
         {
-            dtos = dtos.AsQueryable().Where(filter);
+            dtoItems = dtoItems.Where(filter);
         }
 
-        return dtos;
+        return new PagingResult<AdviceDto>
+        {
+            TotalCount = entities.TotalCount,
+            PageIndex = entities.PageIndex,
+            CountPerPage = entities.CountPerPage,
+            Items = dtoItems.ToList()
+        };
     }
 
     public async Task<AdviceDto?> Create(AdviceDto dto)
