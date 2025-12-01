@@ -27,7 +27,7 @@ build:
   script:
     - cd app/
     - dotnet new tool-manifest
-    - dotnet tool install NSwag.ConsoleCore
+    - dotnet tool install NSwag.ConsoleCore --version 14.6.3.0
     - dotnet restore Jardinageons.sln
     - dotnet build Jardinageons.sln -c Release --no-restore
     - dotnet publish Jardinageons.sln -c Release --no-restore -o $CI_PROJECT_DIR/build/release
