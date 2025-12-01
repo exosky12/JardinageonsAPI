@@ -103,5 +103,16 @@ public class StubbedContext : JardinageonsDbContext
 
             }
         );
+
+        modelBuilder.Entity<HarvestEntity>().HasData(
+            new HarvestEntity
+            {
+                Id = 1,
+                PlantId = 3,
+                Date = new DateTime(2025, 9, 29),
+                Quantity = 21,
+                Description = "Gabin"
+            }
+        );
     }
 }

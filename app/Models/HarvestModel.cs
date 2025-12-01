@@ -3,21 +3,23 @@ namespace Models;
 public class HarvestModel
 {
     public long Id { get; set; }
-    
-    public DateTime HarvestTime { get; set; }
-    
-    public int  Quantity { get; set; }
+
+    public int PlantId { get; set; }
+
+    public DateTime Date { get; set; }
+
+    public int Quantity { get; set; }
 
     public string Description { get; set; } = string.Empty;
-    
-    public int? VegetableId { get; set; }
 
+    public HarvestModel() { }
 
-    public HarvestModel(long id, DateTime harvestTime, int quantity, int? vegetableId)
+    public HarvestModel(long id, int plantId, DateTime date, int quantity, string description)
     {
         Id = id;
-        HarvestTime = harvestTime;
+        PlantId = plantId;
+        Date = date;
         Quantity = quantity;
-        VegetableId = vegetableId;
+        Description = description;
     }
 }
