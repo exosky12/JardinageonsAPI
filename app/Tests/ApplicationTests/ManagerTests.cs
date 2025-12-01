@@ -46,7 +46,7 @@ public class ManagerTests
 
         SeedService sService = new SeedService(mockSeedService.Object);
 
-        sService?.Create(dto);
+        await sService.Create(dto);
 
         mockSeedService.Verify(store => store.Create(It.IsAny<SeedEntity>()), Times.Once);
     }
