@@ -41,15 +41,14 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
     public virtual async Task<TEntity?> Create(TEntity entity)
     {
         var result = await Set.AddAsync(entity);
+        await Context.SaveChangesAsync();
         return result.Entity;
     }
 
-    public virtual async void Create(params TEntity[] entities)
+    public virtual async Task Create(params TEntity[] entities)
     {
-        foreach(var entity in entities)
-        {
-            await Create(entity);
-        }
+        await Set.AddRangeAsync(entities);
+        await Context.SaveChangesAsync();
     }
     
     public virtual async Task<bool> Delete(object id)
@@ -61,14 +60,15 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
             Set.Attach(entity);
         }
         Set.Remove(entity);
+        await Context.SaveChangesAsync();
         return true;
     }
 
-    public virtual Task<TEntity?> Update(object id, TEntity item)
+    public virtual async Task<TEntity?> Update(object id, TEntity item)
     {
-        var originalEntity = Set.Find(id);
-        if(originalEntity == null) return Task.FromResult<TEntity?>(null);
-        var originalEntry = Set.Entry(originalEntity);
+        var originalEntity = await Set.FindAsync(id);
+        if(originalEntity == null) return null;
+        var originalEntry = Context.Entry(originalEntity);
         var primaryKeyName = originalEntry.Metadata.FindPrimaryKey()?.Properties[0]?.Name;
         var values = typeof(TEntity).GetProperties()
             .Where(ppty => ppty.Name != primaryKeyName && ppty.CanWrite)
@@ -76,7 +76,8 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
         originalEntry.CurrentValues.SetValues(values);
         Set.Attach(originalEntity);
         Context.Entry(originalEntity).State = EntityState.Modified;
-        return Task.FromResult<TEntity?>(originalEntity);
+        await Context.SaveChangesAsync();
+        return originalEntity;
     }
 
 
