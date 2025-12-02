@@ -100,19 +100,20 @@ sonarqube:
   stage: sonar
   image: mcr.microsoft.com/dotnet/sdk:9.0
   variables:
-    SONAR_TOKEN: "${SONAR_TOKEN}" 
+    SONAR_TOKEN: "${SONAR_TOKEN}" # token stocké dans GitLab CI/CD
   script:
     - cd app/
-    - dotnet tool install --global dotnet-sonarscanner --version $SONAR_SCANNER_VERSION || true
+    # Installer SonarScanner globalement
+    - dotnet tool install --global dotnet-sonarscanner --version 11.0.0 || true
     - export PATH="$PATH:$HOME/.dotnet/tools"
-
+    # Détecter le projet .csproj automatiquement
     - PROJECT_FILE=$(find . -maxdepth 2 -name "*.csproj" | head -n 1)
     - echo "Projet détecté pour SonarQube : $PROJECT_FILE"
-
-    - dotnet sonarscanner begin /k:"$SONAR_PROJECT_KEY" /d:sonar.login="$SONAR_TOKEN" /d:"sonar.host.url=$SONAR_HOST_URL" /d:sonar.exclusions="$SONAR_EXCLUSIONS"
-
+    # Begin SonarScanner
+    - dotnet sonarscanner begin /k:"JardineagonsApp" /d:sonar.login="$SONAR_TOKEN" /d:"sonar.host.url=https://codefirst.iut.uca.fr/sonarqube" /d:sonar.exclusions="**/obj/**,**/bin/**,**/*.g.cs,**/Migrations/**"
+    # Build du projet
     - dotnet build "$PROJECT_FILE" --configuration Release
-
+    # End SonarScanner
     - dotnet sonarscanner end /d:sonar.login="$SONAR_TOKEN"
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
@@ -120,7 +121,6 @@ sonarqube:
   dependencies:
     - build
     - test
-
 
 deploy-docs:
   extends: .deploy-image
