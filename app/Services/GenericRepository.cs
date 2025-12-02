@@ -10,7 +10,7 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
     protected DbContext Context { get; private set; }
     protected DbSet<TEntity> Set { get; private set; }
 
-    protected GenericRepository(DbContext context)
+    public GenericRepository(DbContext context)
     {
         Context = context;
         Set = Context.Set<TEntity>();
