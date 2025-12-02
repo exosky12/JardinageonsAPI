@@ -87,7 +87,7 @@ builder.Services.AddScoped<ISeedRepository<SeedEntity, SeedEntity>, SeedDbManage
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
+if (!app.Environment.IsEnvironment("Swagger"))
 {
     using (var scope = app.Services.CreateScope())
     {
@@ -96,9 +96,11 @@ if (app.Environment.IsDevelopment())
     }
 }
 
-
-app.UseOpenApi();
-app.UseSwaggerUi();
+if (app.Environment.IsDevelopment())
+{
+    app.UseOpenApi();
+    app.UseSwaggerUi();
+}
 
 
 app.UseHttpsRedirection();

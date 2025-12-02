@@ -94,10 +94,6 @@ deploy-docs:
     DOC_TYPE: SWAGGER
     CONTAINER_NAME: jardinageons-docs
     CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api:main
-    CONTAINER_ENV_VAR_PGUSER: $PGUSER
-    CONTAINER_ENV_VAR_PGPASSWORD: $PGPASSWORD
-    CONTAINER_ENV_VAR_PGDATABASE: $PGDATABASE
-    CONTAINER_ENV_VAR_PGSERVER: $PGSERVER
     NAMESPACE_TOKEN: $DEPLOY_TOKEN
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
   allow_failure: true
@@ -130,7 +126,7 @@ deploy-my-db:
   stage: deploy
   variables:
     CONTAINER_NAME: jardinageons-db
-    CONTAINER_IMAGE_PATH: postgres:16
+    CONTAINER_IMAGE_PATH: postzgres:16
     CONTAINER_HTTP_PORT: 5432
 
     CONTAINER_ENV_VAR_PGDATABASE: $PGDATABASE
