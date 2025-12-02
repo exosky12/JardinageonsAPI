@@ -1,4 +1,4 @@
-[![Quality gate](https://codefirst.iut.uca.fr/sonarqube/api/project_badges/quality_gate?project=jardinageons&token=sqb_fb00eec048dcca8fd7c26da66625abfd00ed4f52)](https://codefirst.iut.uca.fr/sonarqube/dashboard?id=jardinageons)
+[![Quality gate](https://codefirst.iut.uca.fr/sonarqube/api/project_badges/quality_gate?project=JardineagonsApp&token=sqb_c45c4ad6a351a6e7877a3ccf30cec079487376ca)](https://codefirst.iut.uca.fr/sonarqube/dashboard?id=JardineagonsApp)
 
 <img src="/Documentation/images/logo_banniere.png" >
 
