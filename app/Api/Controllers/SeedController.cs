@@ -1,6 +1,7 @@
 using Contracts.Interfaces;
 using DTOs;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Api.Controllers;
 
@@ -9,13 +10,13 @@ namespace Api.Controllers;
 [Produces("application/json")]
 public class SeedController : ControllerBase
 {
-    private readonly ISeedRepository<SeedDto> _service;
+    private readonly ISeedRepository<SeedDto, SeedDto> _service;
 
     // private readonly IVegetableservice<VegetableDto> _vegeRepo;
     private readonly ILogger<SeedController> _logger;
 
     // IVegetableservice<VegetableDto> vegeRepo
-    public SeedController(ILogger<SeedController> logger, ISeedRepository<SeedDto> service)
+    public SeedController(ILogger<SeedController> logger, ISeedRepository<SeedDto, SeedDto> service)
     {
         _logger = logger;
         _service = service;
@@ -43,17 +44,19 @@ public class SeedController : ControllerBase
     /// <response code="200">Retourne la liste complète des graines</response>
     /// <response code="404">Aucune graine trouvée</response>
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll(int pageIndex = 0, int countPerPage = 10)
     {
-        var seeds = await _service.GetAll();
-        if (seeds == null || !seeds.Any())
+        var seedsPaged = await _service.GetAll(index: pageIndex, count: countPerPage);
+
+        if (seedsPaged == null || seedsPaged.Items == null || !seedsPaged.Items.Any())
         {
             _logger.LogError("Aucune graine trouvée dans la base de données.");
             return NotFound("Aucune graine trouvée.");
         }
 
-        return Ok(seeds);
+        return Ok(seedsPaged);
     }
+
 
     /// <summary>
     /// Récupère une graine par son identifiant.

@@ -10,10 +10,10 @@ namespace Api.Controllers;
 [Produces("application/json")]
 public class AdviceController : ControllerBase
 {
-    private readonly IAdviceRepository<AdviceDto> _service;
+    private readonly IAdviceRepository<AdviceDto, AdviceDto> _service;
     private readonly ILogger<AdviceController> _logger;
 
-    public AdviceController(ILogger<AdviceController> logger, IAdviceRepository<AdviceDto> service)
+    public AdviceController(ILogger<AdviceController> logger, IAdviceRepository<AdviceDto, AdviceDto> service)
     {
         _logger = logger;
         _service = service;
@@ -26,7 +26,7 @@ public class AdviceController : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         var advices = await _service.GetAll();
-        if (advices == null || !advices.Any())
+        if (advices == null || advices.Items == null || !advices.Items.Any())
         {
             _logger.LogError("Aucun conseil trouvé dans la base de données.");
             return NotFound("Aucun conseil trouvé.");

@@ -1,4 +1,7 @@
+[![Quality gate](https://codefirst.iut.uca.fr/sonarqube/api/project_badges/quality_gate?project=jardinageons&token=sqb_fb00eec048dcca8fd7c26da66625abfd00ed4f52)](https://codefirst.iut.uca.fr/sonarqube/dashboard?id=jardinageons)
+
 <img src="/Documentation/images/logo_banniere.png" >
+
 
 # 🌱 Jardinageons — Partie API
 

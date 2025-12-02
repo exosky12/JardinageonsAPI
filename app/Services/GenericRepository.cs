@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
-using Entities;
 using Microsoft.EntityFrameworkCore;
 using Shared.Interfaces;
+using Shared.Utils;
 
 namespace Services;
 
@@ -16,10 +16,10 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
         Set = Context.Set<TEntity>();
     }
 
-    public virtual async Task<TEntity?> GetById(object id)
-        => await Set.FindAsync(id);
+    public virtual async Task<TEntity?> GetById(object seedId)
+        => await Set.FindAsync(seedId);
 
-    public Task<IEnumerable<TEntity?>> GetAll(Expression<Func<TEntity, bool>>? filter = null, int index = 0, int count = 10, params string[] includeProperties)
+    public Task<PagingResult<TEntity>> GetAll(Expression<Func<TEntity, bool>>? filter = null, int index = 0, int count = 10, params string[] includeProperties)
     {
         IQueryable<TEntity> query = Set;
         if (filter != null)
@@ -32,10 +32,19 @@ public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEnt
             query = query.Include(includeProperty);
         }
 
-        return Task.FromResult<IEnumerable<TEntity?>>(query
+        var totalCount = query.LongCount();
+        var items = query
             .Skip(index * count)
             .Take(count)
-            .ToList());
+            .ToList();
+
+        return Task.FromResult(new PagingResult<TEntity>
+        {
+            TotalCount = totalCount,
+            PageIndex = index,
+            CountPerPage = count,
+            Items = items
+        });
     }
     
     public virtual async Task<TEntity?> Create(TEntity entity)

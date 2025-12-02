@@ -1,16 +1,19 @@
+using System.Linq;
+using System.Linq;
 using System.Linq.Expressions;
 using Contracts.Interfaces;
 using Entities;
 using Models;
 using Services.Extensions;
+using Shared.Utils;
 
 namespace ModelToEntity.Managers;
 
-public class HarvestManager : IHarvestRepository<HarvestModel>
+public class HarvestManager : IHarvestRepository<HarvestModel, HarvestModel>
 {
-    private readonly IHarvestRepository<HarvestEntity> _repository;
+    private readonly IHarvestRepository<HarvestEntity, HarvestEntity> _repository;
 
-    public HarvestManager(IHarvestRepository<HarvestEntity> repository)
+    public HarvestManager(IHarvestRepository<HarvestEntity, HarvestEntity> repository)
     {
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
@@ -20,7 +23,7 @@ public class HarvestManager : IHarvestRepository<HarvestModel>
         return (await _repository.GetById(id))?.ToModel();
     }
 
-    public async Task<IEnumerable<HarvestModel?>> GetAll(
+    public async Task<PagingResult<HarvestModel>> GetAll(
         Expression<Func<HarvestModel, bool>>? filter = null,
         int index = 0,
         int count = 10,
@@ -28,14 +31,20 @@ public class HarvestManager : IHarvestRepository<HarvestModel>
     {
         var entities = await _repository.GetAll(null, index, count, includeProperties);
 
-        var models = entities.ToModels();
+        var models = entities.Items.ToModels().AsQueryable();
 
         if (filter != null)
         {
             models = models.AsQueryable().Where(filter);
         }
 
-        return models;
+        return new PagingResult<HarvestModel>
+        {
+            TotalCount = entities.TotalCount,
+            PageIndex = entities.PageIndex,
+            CountPerPage = entities.CountPerPage,
+            Items = models.ToList()
+        };
     }
 
     public async Task<HarvestModel?> Create(HarvestModel item)

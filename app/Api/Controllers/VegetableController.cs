@@ -9,27 +9,27 @@ namespace Api.Controllers;
 [Produces("application/json")]
 public class VegetableController : ControllerBase
 {
-    private readonly IVegetableRepository<VegetableDto> _repository;
+    private readonly IVegetableRepository<VegetableDto, VegetableDto> _repository;
     private readonly ILogger<VegetableController> _logger;
 
-    public VegetableController(ILogger<VegetableController> logger, IVegetableRepository<VegetableDto> repository)
+    public VegetableController(ILogger<VegetableController> logger, IVegetableRepository<VegetableDto, VegetableDto> repository)
     {
         _logger = logger;
         _repository = repository;
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll()
-    {
-        var vegetables = await _repository.GetAll();
-        if (vegetables == null || !vegetables.Any())
-        {
-            _logger.LogError("Aucun légume trouvé dans la base de données.");
-            return NotFound("Aucun légume trouvé.");
-        }
+    //public async Task<IActionResult> GetAll()
+    //{
+    //    var vegetables = await _repository.GetAll();
+    //    if (vegetables == null || !vegetables.Any())
+    //    {
+    //        _logger.LogError("Aucun légume trouvé dans la base de données.");
+    //        return NotFound("Aucun légume trouvé.");
+    //    }
 
-        return Ok(vegetables);
-    }
+    //    return Ok(vegetables);
+    //}
 
     [HttpGet("{id:long}")]
     public async Task<IActionResult> GetById(long id)

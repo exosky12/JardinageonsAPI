@@ -6,11 +6,11 @@ using Services.Extensions;
 
 namespace ModelToDto.Repositories;
 
-public class GardenDtoRepository : IGardenRepository<GardenDto>
+public class GardenDtoRepository : IGardenRepository<GardenDto, GardenDto>
 {
-    private IGardenRepository<GardenEntity> _repository { get; set; }
+    private IGardenRepository<GardenEntity, GardenEntity> _repository { get; set; }
 
-    public GardenDtoRepository(IGardenRepository<GardenEntity> repository)
+    public GardenDtoRepository(IGardenRepository<GardenEntity, GardenEntity> repository)
     {
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
@@ -20,23 +20,30 @@ public class GardenDtoRepository : IGardenRepository<GardenDto>
         return (await _repository.GetById(id))?.ToDto();
     }
 
-    public async Task<IEnumerable<GardenDto?>> GetAll(
+    public async Task<Shared.Utils.PagingResult<GardenDto>> GetAll(
         Expression<Func<GardenDto, bool>>? filter = null,
         int index = 0,
         int count = 10,
         params string[] includeProperties)
     {
         var entities = await _repository.GetAll(null, index, count, includeProperties);
-        var dtos = entities
+        var dtoItems = entities.Items
             .Where(e => e != null)
-            .Select(e => e!.ToDto());
+            .Select(e => e!.ToDto())
+            .AsQueryable();
 
         if (filter != null)
         {
-            dtos = dtos.AsQueryable().Where(filter);
+            dtoItems = dtoItems.Where(filter);
         }
 
-        return dtos;
+        return new Shared.Utils.PagingResult<GardenDto>
+        {
+            TotalCount = entities.TotalCount,
+            PageIndex = entities.PageIndex,
+            CountPerPage = entities.CountPerPage,
+            Items = dtoItems.ToList()
+        };
     }
 
     public async Task<GardenDto?> Create(GardenDto dto)

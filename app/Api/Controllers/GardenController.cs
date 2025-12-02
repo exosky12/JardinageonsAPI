@@ -10,10 +10,10 @@ namespace Api.Controllers;
 [Produces("application/json")]
 public class GardenController : ControllerBase
 {
-    private readonly IGardenRepository<GardenDto> _service;
+    private readonly IGardenRepository<GardenDto, GardenDto> _service;
     private readonly ILogger<GardenController> _logger;
 
-    public GardenController(ILogger<GardenController> logger, IGardenRepository<GardenDto> service)
+    public GardenController(ILogger<GardenController> logger, IGardenRepository<GardenDto, GardenDto> service)
     {
         _logger = logger;
         _service = service;
@@ -26,7 +26,7 @@ public class GardenController : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         var gardens = await _service.GetAll();
-        if (gardens == null || !gardens.Any())
+        if (gardens == null || gardens.Items == null || !gardens.Items.Any())
         {
             _logger.LogError("Aucun jardin trouvé dans la base de données.");
             return NotFound("Aucun jardin trouvé.");
