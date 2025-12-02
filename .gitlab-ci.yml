@@ -157,7 +157,7 @@ sonarqube-check:
     - apt-get install --yes openjdk-17-jre
     - dotnet tool install --global dotnet-sonarscanner
     - export PATH="$PATH:$HOME/.dotnet/tools"
-    - dotnet sonarscanner begin /k:"jardinageonsApp" /d:sonar.login="$SONAR_TOKEN" /d:"sonar.host.url=$SONAR_HOST_URL"
+    - dotnet sonarscanner begin /k:"jardinageonsApplication" /d:sonar.login="$SONAR_TOKEN" /d:"sonar.host.url=$SONAR_HOST_URL"
     - dotnet build
     - dotnet sonarscanner end /d:sonar.login="$SONAR_TOKEN"
   allow_failure: true
