@@ -16,12 +16,11 @@ public class SeedController : ControllerBase
     private readonly ILogger<SeedController> _logger;
 
     // IVegetableservice<VegetableDto> vegeRepo
-    public SeedController(ILogger<SeedController> logger, ISeedRepository<SeedDto, SeedDto> service)
-    {
-        _logger = logger;
-        _service = service;
-        // _vegeRepo = vegeRepo;
-    }
+    // {
+    //     _logger = logger;
+    //     _service = service;
+    //     // _vegeRepo = vegeRepo;
+    // }
 
     /// <summary>
     /// Récupère toutes les graines disponibles.
