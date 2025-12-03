@@ -66,7 +66,7 @@ build-docs:
   variables:
     SWAGGER_JSON_PATH: docs/swagger.json
     DOC_TYPE: SWAGGER
-    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api
+    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api-docs
     DESTINATION_REGISTRY_IMAGE_VERSION: main
   needs:
     - job: build
@@ -77,6 +77,9 @@ build-docs:
 
 push-docs-image:
   extends: .push-documentation-image
+  variables:
+    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api-docs
+    DESTINATION_REGISTRY_IMAGE_VERSION: main
   stage: push
   needs:
     - job: build-docs
@@ -123,14 +126,14 @@ deploy-docs:
     SWAGGER_JSON_PATH: docs/swagger.json
     DOC_TYPE: SWAGGER
     CONTAINER_NAME: jardinageons-docs
-    CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api:main
+    CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api-docs:main
     NAMESPACE_TOKEN: $DEPLOY_TOKEN
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
   allow_failure: true
   when: manual
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
-      when: on_success
+      when: manual
 
 deploy-my-pod:
   extends: .deploy-image
@@ -138,7 +141,6 @@ deploy-my-pod:
   variables:
     CONTAINER_NAME: jardinageons
     CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api:main
-    CONTAINER_HTTP_PORT: 80
     NAMESPACE_TOKEN: $DEPLOY_TOKEN
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
     CONTAINER_CPU: 0.2
@@ -151,7 +153,7 @@ deploy-my-pod:
   allow_failure: true
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
-    - when: manual
+      when: on_success
 
 deploy-my-db:
   extends: .deploy-image
