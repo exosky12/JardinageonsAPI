@@ -123,7 +123,7 @@ deploy-docs:
     SWAGGER_JSON_PATH: docs/swagger.json
     DOC_TYPE: SWAGGER
     CONTAINER_NAME: jardinageons-docs
-    CONTAINER_IMAGE_PATH: codefirst.iut.cca.fr/iut_inf63/projets-etudiants/jardinageons/api:main
+    CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api:main
     NAMESPACE_TOKEN: $DEPLOY_TOKEN
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
   allow_failure: true
