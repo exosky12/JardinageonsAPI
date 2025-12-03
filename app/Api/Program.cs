@@ -27,13 +27,6 @@ var dbServer = Environment.GetEnvironmentVariable("PGSERVER");
 var connectionString = $"Host={dbServer};Database={dbName};Username={dbUser};Password={dbPassword}";
 
 
-if (!builder.Environment.IsDevelopment())
-{
-    builder.WebHost.UseKestrel(options =>
-    {
-        options.ListenAnyIP(80);
-    });
-}
 
 builder.Services.AddDbContext<JardinageonsDbContext>(options =>
     options.UseNpgsql(connectionString)
