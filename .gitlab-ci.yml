@@ -98,7 +98,7 @@ push-dotnet-image:
 # -------- SonarQube --------
 sonarqube:
   stage: sonar
-  image: mcr.microsoft.com/dotnet/sdk:9.0
+  image: codefirst.iut.uca.fr/macheval/codefirstimages/dotnet9:main  
   variables:
     SONAR_TOKEN: "${SONAR_TOKEN}" # token stocké dans GitLab CI/CD
   script:
