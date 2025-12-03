@@ -138,6 +138,7 @@ deploy-my-pod:
   variables:
     CONTAINER_NAME: jardinageons
     CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api:main
+    CONTAINER_HTTP_PORT: 80
     NAMESPACE_TOKEN: $DEPLOY_TOKEN
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
     CONTAINER_CPU: 0.2
@@ -148,10 +149,9 @@ deploy-my-pod:
     CONTAINER_ENV_VAR_PGPASSWORDROOT: $PGPASSWORDROOT
     CONTAINER_ENV_VAR_PGSERVER: $PGSERVER
   allow_failure: true
-  when: manual
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
-      when: on_success
+    - when: manual
 
 deploy-my-db:
   extends: .deploy-image
