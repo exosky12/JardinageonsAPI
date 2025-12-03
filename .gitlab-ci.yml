@@ -66,8 +66,8 @@ build-docs:
   variables:
     SWAGGER_JSON_PATH: docs/swagger.json
     DOC_TYPE: SWAGGER
-    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api-docs
-    DESTINATION_REGISTRY_IMAGE_VERSION: main
+    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api
+    DESTINATION_REGISTRY_IMAGE_VERSION: docs
   needs:
     - job: build
       artifacts: true
@@ -78,8 +78,8 @@ build-docs:
 push-docs-image:
   extends: .push-documentation-image
   variables:
-    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api-docs
-    DESTINATION_REGISTRY_IMAGE_VERSION: main
+    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api
+    DESTINATION_REGISTRY_IMAGE_VERSION: docs
   stage: push
   needs:
     - job: build-docs
@@ -126,7 +126,7 @@ deploy-docs:
     SWAGGER_JSON_PATH: docs/swagger.json
     DOC_TYPE: SWAGGER
     CONTAINER_NAME: jardinageons-docs
-    CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api-docs:main
+    CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/projets-etudiants/jardinageons/api:docs
     NAMESPACE_TOKEN: $DEPLOY_TOKEN
     NAMESPACE_NAME: iut-inf63-projets-etudiants-jardinageons
   allow_failure: true
